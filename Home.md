@@ -7,6 +7,7 @@
 * You will need to use some basic markdown and html syntax to embed code, images, gifs, etc. No videos
   - We highly encourage you to use an external markdown editor before copying over into the wiki
 
+
 One line of code: ```2 + 2 = 4```
 
 Block of code:
@@ -14,5 +15,5 @@ Block of code:
 def foo(x):
    y = do_something(x)
    return y
-```](https://github.com/115DAB/WS2024/blob/main/Images/ucla.png)
+```
 
