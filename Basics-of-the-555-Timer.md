@@ -1,0 +1,26 @@
+# Basics of the 555 Timer
+## Introduction and History
+... overview, history, introduction, maybe talk about the name of it, why is it significant
+## Internal Architecture
+talk about the circuit itself; what its made of
+## Pin Configuration
+Pin 1...  
+Pin 2...  
+Pin 3...  
+Pin 4...  
+Pin 5...  
+Pin 6...  
+Pin 7...  
+Pin 8...  
+talk about what each pin is, what typical values are, why its needed?
+## Modes of Operation
+### Monostable
+### Astable
+### Bistable
+## Non-Ideal Characteristics
+## Variants of the Timer
+## Practical Applications and Example Circuits
+
+--
+
+# References
