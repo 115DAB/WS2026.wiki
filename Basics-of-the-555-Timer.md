@@ -21,16 +21,18 @@ talk about the circuit itself; what its made of
 ## Pin Configuration
 <img width="575" height="339" alt="image" src="https://github.com/user-attachments/assets/6b54ced8-a640-4cf1-b4fc-01313e2dac67" />  
 
-source: https://www.ti.com/lit/ds/symlink/ne555.pdf 
+source: https://www.ti.com/lit/ds/symlink/ne555.pdf  
+
 Here, we will talk about the 8-pin DIP package, since it is the more common version of the IC. 
-Pin 1 (GND): Ground reference voltage (0 V) for the chip. All voltage measurements are referenced relative to this pin.
-Pin 2 (Trigger): This pin starts the timing signal, and is connected to the inverting input of the lower comparator within the chip. When the voltage goes under 1/3 VCC, the inner flip-flop activates, pushing pin 3 into a high state.
-Pin 3 (Output): This is the result of the timer's logic state. Output is in a "totem-pole" configuration, meaning it can both push current out and pull current in. The common bipolar 555 stands apart from most logic ICs, since it can supply or absorb as much as 200 mA, allowing it to drive many components without an extra transistor. Typically, this stays near 0V at its low state, or VCC-1.7V (due to internal transistors).
-Pin 4 (Reset): This pin bypasses all other pin conditions, immediately pulling the output to low. This pin is active when the pin is below 0.7V (an active low). If this pin isn't being actively used, it should be connected to VCC. Left floating, it could capture stray signals, triggering unintended resets, causing instability.
-Pin 5...  
-Pin 6...  
-Pin 7...  
-Pin 8...  
+
+**Pin 1 (GND):** Ground reference voltage (0 V) for the chip. All voltage measurements are referenced relative to this pin.  
+**Pin 2 (Trigger):** This pin starts the timing signal, and is connected to the inverting input of the lower comparator within the chip. When the voltage goes under 1/3 VCC, the inner flip-flop activates, pushing pin 3 into a high state.  
+**Pin 3 (Output):** This is the result of the timer's logic state. Output is in a "totem-pole" configuration, meaning it can both push current out and pull current in. The common bipolar 555 stands apart from most logic ICs, since it can supply or absorb as much as 200 mA, allowing it to drive many components without an extra transistor. Typically, this stays near 0V at its low state, or VCC-1.7V (due to internal transistors).  
+**Pin 4 (Reset):** This pin bypasses all other pin conditions, immediately pulling the output to low. This pin is active when the pin is below 0.7V (an active low). If this pin isn't being actively used, it should be connected to VCC. Left floating, it could capture stray signals, triggering unintended resets, causing instability.  
+**Pin 5...**  
+**Pin 6...**  
+**Pin 7...**  
+**Pin 8...**  
 talk about what each pin is, what typical values are, why its needed?
 ## Modes of Operation
 ### Monostable
