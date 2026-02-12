@@ -1,7 +1,9 @@
-**Introduction** 
+# Butterworth Filter 
 
-**History** 
+## **Introduction** 
 
-**Mathematical Foundation**
+## **History** 
 
-**Applications**
+## **Mathematical Foundation**
+
+## **Applications**
