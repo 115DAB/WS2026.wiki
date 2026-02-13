@@ -19,9 +19,9 @@ The primary trade-off between the Butterworth and Chebyshev, Elliptic filters is
 
 ### **vs. Bessel**
 <p align="center">
-<img width="626" height="243" alt="image" src="https://github.com/user-attachments/assets/ab4fe1c4-4132-4911-b7bb-a4e5234c1f6b" />
-
-Figure 1. Butterworth vs. Bessel output waveform for a square wave input.
+  <img width="626" height="243" alt="image" src="https://github.com/user-attachments/assets/ab4fe1c4-4132-4911-b7bb-a4e5234c1f6b" />
+  <br>
+  <em> Figure 1. Butterworth vs. Bessel output waveform for a square wave input.
 </p>
 
 The primary trade-off between the Butterworth and Bessel filters is the time-domain fidelity. Bessel filters are designed to have a maximally flat group delay. This means that all frequency components of a signal are delayed by the same amount, preserving the shape of non-sinusoidal waveforms (eg. square waves, pulses) as can be seen in Figure 1 above. However, keeping the step response linear results in a slower, more gradual roll-off, whereas the Butterworth filter has a faster roll-off. As such, the Butterworth filter is at a disadvantage in applications requiring a smooth step response.
