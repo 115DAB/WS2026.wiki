@@ -9,6 +9,14 @@ $\quad$ At the time, most filters were designed based on the â€œimage-parameterâ
 
 ## **Mathematical Foundation**
 
+Consider a linear two-port network with double termination in the context of network synthesis. This framework allows to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network. 
+
+Maximum power transfer from a source to a load occurs when the source and load resistors are equal ($$R_L$$ = $$R_S$$). Additionally, we recall Ohm's Law, $$V=IR$$, and the corresponding power relationship, $$P=IV=I^2R$$. 
+
+Having defined the transducer function, we know see a class of filters whose frequency response satisfies the attenuation requirements while remaining physically realizable as passive reactance networks. In lossless reciprocal networks, we can express the magnitude of $$H(s)$$ as 
+
+where $$K(s)$$ is a real rational function that completely determines the filter's attenuation behavior. To obtain a response that is maximally flat in the passband and monotonically decreasing with frequency, we choose 
+
 ## **Applications**
 
 ## **Design Trade-offs**
