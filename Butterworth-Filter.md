@@ -21,7 +21,7 @@ $\quad$ The Butterworth filter is widely known for its maximally flat passband, 
   <em> Figure 1. Butterworth vs. Chebyshev frequency response roll-off.
 </p>
 
-The primary trade-off between the Butterworth and Chebyshev, Elliptic filters is the steepness of the roll-off. Chebyshev filters achieve a much steeper roll-off than a Butterworth filter of the same order. However, because the poles of a Chebyshev filter are closer to the imaginary axis, it exhibits a higher Q-factor, introducing ripples in the passband that the Butterworth filter excels in attenuating (this is made apparent in Figure 1 above). For similar reasons, Elliptic filters introduce ripples in the passband and stopband that the Butterworth filter is better at damping. As such, the Butterworth filter is at a disadvantage in applications requiring a sharp cutoff.
+The primary trade-off between the Butterworth and Chebyshev, Elliptic filters is the steepness of the roll-off. Chebyshev filters achieve a much steeper roll-off than a Butterworth filter of the same order. However, because the poles of a Chebyshev filter are closer to the imaginary axis, it exhibits a higher Q-factor, introducing ripples in the passband that the Butterworth filter excels in attenuating as can be seen in Figure 1 above. For similar reasons, Elliptic filters introduce ripples in the passband and stopband that the Butterworth filter is better at damping. As such, the Butterworth filter is at a disadvantage in applications requiring a sharp cutoff.
 
 ### **vs. Bessel**
 <p align="center">
