@@ -14,7 +14,7 @@ $\quad$ At the time, most filters were designed based on the â€œimage-parameterâ
 ## **Design Trade-offs**
 $\quad$ The Butterworth filter is widely known for its maximally flat passband, meaning minimal attenuation and equal sensitivity for all signals within the designed frequency range. As discussed in the Applications section, this characteristic is essential for systems prioritizing signal purity. However, trade-offs to consider are roll-off sharpness, time-domain distortion, and circuit complexity. These trade-offs will be used to compare against other standard filters: Chebyshev, Elliptic, and Bessel.
 
-$\quad$vs. Chebyshev and Elliptic
+$\quad$ vs. Chebyshev and Elliptic
 The primary trade-off between the Butterworth and Chebyshev, Elliptic filters is the steepness of the roll-off. Chebyshev filters achieve a much steeper roll-off than a Butterworth filter of the same order. However, because the poles of a Chebyshev filter are closer to the imaginary axis, it exhibits a higher Q-factor, introducing ripples in the passband that the Butterworth filter excels in attenuating. For similar reasons, Elliptic filters introduce ripples in the passband and stopband that the Butterworth filter is better at damping. As such, the Butterworth filter is at a disadvantage in applications requiring a sharp cutoff.
 
 $\quad$ vs. Bessel
