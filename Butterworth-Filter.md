@@ -28,3 +28,7 @@ $\quad$ By deriving a transfer function that eliminates passband ripple, Stephen
 
 ## **References** 
 [1] S. Butterworth, "On the Theory of Filter Amplifiers," *Exp. Wireless & Wireless Eng.*, vol. 7, pp. 536–541, Oct. 1930. [Online]. Available: [https://www.changpuak.ch/electronics/downloads/On_the_Theory_of_Filter_Amplifiers.pdf](https://www.changpuak.ch/electronics/downloads/On_the_Theory_of_Filter_Amplifiers.pdf)
+
+[2] “Butterworth, Chebyshev & Bessel Filters: Characteristics, design, and applications,” Oct. 16, 2024. https://analogcircuitdesign.com/butterworth-and-chebyshev-filters/
+
+[3] “Butterworth vs. Chebyshev vs. Bessel vs. Elliptic Filters,” RF Wireless World. https://www.rfwireless-world.com/terminology/butterworth-chebyshev-bessel-elliptic-filters
