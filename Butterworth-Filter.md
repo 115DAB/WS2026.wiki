@@ -9,7 +9,7 @@ $\quad$ At the time, most filters were designed based on the â€œimage-parameterâ
 
 ## **Mathematical Foundation**
 
-Consider a linear two-port network with double termination in the context of network synthesis. This framework allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal ($$R_L$$ = $$R_S$$). Additionally, we recall Ohm's Law, $$V=IR$$, and the corresponding power relationship, $$P=IV=I^2R$$. Therefore, we may write 
+$\quad$ Consider a linear two-port network with double termination in the context of network synthesis. This framework allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal ($$R_L$$ = $$R_S$$). Additionally, we recall Ohm's Law, $$V=IR$$, and the corresponding power relationship, $$P=IV=I^2R$$. Therefore, we may write 
 
 $$
 I = \frac{V_s}{R_S + R_L}
@@ -52,7 +52,7 @@ $$
 K(s) = \pm s^n,
 $$ 
 
-In a Butterworth filter, the integer $$n$$ is the filter order. It tells us how many poles there are, how steeply the filter rolls after the cutoff frequency, and the complexity of the physical circuit needed to realize the filter. As $$n$$ increases, the transition from passband to stop band becomes sharper. Substituting the normalized $$K(s)$$ into the transducer-power relation, we obtain 
+In a Butterworth filter, the integer $$n$$ is the filter order. It tells us how many poles there are, how steeply the filter rolls after the cutoff frequency, and the complexity of the physical circuit needed to realize the filter. In other words, as $$n$$ increases, the transition from passband to stop band becomes sharper. Substituting the normalized $$K(s)$$ into the transducer-power relation, we obtain 
 
 $$
 H(s)H(-s) = 1 + K(s)K(-s) = 1 + (\pm s^n)(\pm (-s)^n) = 1 + (-1)^n s^{2n},
@@ -64,7 +64,7 @@ $$
 -(-1)^n = e^{j(\pi + 2\pi k)}, \quad k \in \mathbb{Z},
 $$
 
-Combining the previous steps yields the complete set of roots. We will do so for $$n$$ = 1, 2, and 3. To ensure stability, we retain only those roots whose real parts are negative, meaning they lie in the left half-plane.
+This suggests that the poles lie on a unit circle centered at the origin. This pattern is the defining geometric feature of normalized Butterworth filters. Combining the previous steps yields the complete set of roots. As an example, we will do so for $$n$$ = 3. To ensure stability, we retain only those roots whose real parts are negative, meaning they lie in the left half-plane.
 
 
 $$
@@ -82,8 +82,9 @@ $$
 H_3(s) = {s^3 + 2s^2 + 2s + 1}.
 $$
 
+This polynomial form is what is ultimately used to analyze the frequency response, scale to a real cutoff frequency, and realize the filter with RC or LC ladder circuits. 
 
-
+MISSING: CIRCUIT DIAGRAM, LOSS FUNCTION, AND Ks/Kp Derivations => Choosing n. 
 
 ## **Applications**
 
