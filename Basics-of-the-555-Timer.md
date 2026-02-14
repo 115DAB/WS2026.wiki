@@ -41,7 +41,6 @@ Here, we will talk about the 8-pin DIP package, since it is the more common vers
 **Pin 8 (Supply Voltage)** Pin 8 functions as the positive power supply terminal. Standard 555 timers operate somewhere between 4.5V and 15V, with some CMOS types operating as low as 1V. However, when the output switches, it can draw a massive spike of current, and thus a bypass capacitor is important to Pin 8 and Pin 1 to stabilize the power supply voltage during these spikes.  
 ## Modes of Operation
 ### Monostable  
-Monostable mode  
 There is one stable state, which is usually low.  
 It requires an external trigger signal to leave the stable state.  
 In response to a trigger input, the circuit outputs a single output pulse, whose duration is set by the product of a single resistor and capacitor network.  
@@ -67,6 +66,7 @@ $$T=RC\ln(3)$$
 
 It should be noticed that the trigger width should be narrow (shorter than $T$).  
 In conclusion, a trigger signal is utilized to create a pulse, whose duration is determined by R and C values, which the user can control.
+
 
 
 ### Astable
@@ -148,6 +148,8 @@ $$T = T_{high} + T_{low} = (R_1 + 2R_2) C \ln(2)$$
 $$f = \frac{1}{(R_1 + 2R_2) C \ln(2)}$$  
 
 In conclusion, astable mode continuously generates a square wave. The oscillation is determined by the charging and discharging of the capacitor between $\frac{V_{cc}}{3}$ and $\frac{2V_{cc}}{3}$, and the period is controlled by R1, R2, and C.  
+
+
 
 ### Bistable
 There are two stable states in bistable mode.  
