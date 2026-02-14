@@ -9,7 +9,7 @@ $\quad$ At the time, most filters were designed based on the “image-parameter�
 
 ## **Mathematical Foundation**
 
-$\quad$ Consider a linear two-port network with double termination in the context of network synthesis. This allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal ($$R_L$$ = $$R_S$$). Additionally, we recall Ohm's Law, $$V=IR$$, and the corresponding power relationship, $$P=IV=I^2R$$. Therefore, we may write 
+$\quad$ Consider a linear active two-port double-terminated network. This allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal. Additionally, we recall Ohm's Law, $$V=IR$$, and the corresponding power relationship, $$P=IV=I^2R$$. Therefore, we may write 
 
 $$
 I = \frac{V_s}{R_S + R_L},
@@ -88,7 +88,7 @@ $$
 \alpha(\omega) = 10 \cdot \log_{10}\left(1 + \left(\frac{\omega}{\omega_0}\right)^{2n}\right)
 $$
 
-which describes how much a signal is suppressed in magnitude (in dB) as a function of angular frequency in an n-th order Butterworth filter. Instead of writing the transfer function directly, this form focuses on how much the signal’s energy is reduced at different frequencies, since that is usually what engineering specifications are most concerned with. The passband attenuation $$\alpha(\omega_p)$$ is the maximum allowed loss (in dB) inside the passband. It describes how much the signal is allowed to drop before the cutoff frequency. The stop band attenuation $$\alpha(\omega_s)$$ is the minimum required loss (in dB) in the stop band. It is measured at the stop band edge frequency $$\omega_s$$. Before they can be used in the Butterworth magnitude equation, they need to be converted from dB into linear  form. This is achieved through 
+which describes how much a signal is suppressed in magnitude (in dB) as a function of angular frequency in an n-th order Butterworth filter. This focuses on how much the signal’s energy is reduced at different frequencies, since that is usually what engineering specifications are most concerned with. The passband attenuation $$\alpha(\omega_p)$$ is the maximum allowed loss (in dB) inside the passband. It describes how much the signal is allowed to drop before the cutoff frequency. The stop band attenuation $$\alpha(\omega_s)$$ is the minimum required loss (in dB) in the stop band. It is measured at the stop band edge frequency $$\omega_s$$. Before they can be used in the Butterworth magnitude equation, they need to be converted from dB into linear  form. This is achieved through 
 
 $$
 K_p = \sqrt{10^{\alpha_p/10} - 1},
