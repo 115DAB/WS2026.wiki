@@ -52,7 +52,7 @@ $$
 K(s) = \pm s^n,
 $$ 
 
-The integer $$n$$ is the filter order. It tells us how many poles there are, how steeply the filter rolls after the cutoff frequency, and the complexity of the physical circuit needed to realize the filter. In other words, as $$n$$ increases, the transition from passband to stop band becomes sharper. Substituting the normalized $$K(s)$$ into the transducer-power relation (otherwise known as the Fett-Keller equation), we obtain 
+The integer $$n$$ is the filter order. It tells us how many poles there are and how steeply the filter rolls after the cutoff frequency. In other words, as $$n$$ increases, the transition from passband to stop band becomes sharper. Substituting the normalized $$K(s)$$ into the transducer-power relation (otherwise known as the Fett-Keller equation), we obtain 
 
 $$
 H(s)H(-s) = 1 + K(s)K(-s) = 1 + (\pm s^n)(\pm (-s)^n) = 1 + (-1)^n s^{2n},
