@@ -87,6 +87,17 @@ This polynomial form is what is ultimately used to analyze the frequency respons
 MISSING: CIRCUIT DIAGRAM, LOSS FUNCTION, AND Ks/Kp Derivations => Choosing n. 
 
 ## **Applications**
+The Butterworth filter is widely used in signal processing and electrical engineering applications where a smooth and maximally flat frequency response is desired. Unlike filters that prioritize sharp cutoff characteristics, the Butterworth filter is designed to have no ripples in the passband and a monotonic response from zero frequency up to the cutoff frequency. This makes it especially suitable for applications where signal integrity and amplitude preservation are more important than aggressive attenuation beyond the cutoff.
+
+$\quad$ One of the most common applications of the Butterworth filter is in audio signal processing. Because of its flat passband response, the Butterworth filter introduces minimal amplitude distortion to audio signals, preserving sound quality. It is frequently used in audio equalizers, crossover networks, and noise reduction systems where smooth frequency roll-off is preferred over abrupt transitions that could introduce audible artifacts.
+
+$\quad$ In communications systems, Butterworth filters are employed for bandwidth limiting and noise suppression. They are often used as low-pass or band-pass filters to remove high-frequency noise while maintaining the integrity of the transmitted or received signal. The absence of passband ripple helps prevent amplitude distortion, which is critical in analog communication channels and certain modulation schemes.
+
+$\quad$ Butterworth filters are also commonly used in instrumentation and data acquisition systems. Measurement devices such as oscilloscopes, biomedical sensors, and environmental monitoring equipment rely on Butterworth filters to remove unwanted high-frequency noise without distorting the measured signal. For example, in biomedical applications like ECG or EEG signal processing, preserving the true waveform shape is essential for accurate diagnosis, making the Butterworth filter a strong choice.
+
+$\quad$ In control systems, Butterworth filters are often used to smooth sensor signals before they are fed into controllers. Noisy measurements can degrade system stability and performance, and a Butterworth filter provides effective noise reduction while maintaining a predictable phase response. Although it does introduce phase-shift, the smooth roll-off helps avoid sudden phase changes that could destabilize feedback loops.
+Overall, the Butterworth filter is favored in applications where a balance between simplicity, smooth frequency response, and minimal signal distortion is required. Its versatility and predictable behavior make it a foundational filter type in analog and digital signal processing across many engineering disciplines.
+
 
 ## **Design Trade-offs**
 $\quad$ The Butterworth filter is widely known for its maximally flat passband, meaning minimal attenuation and equal sensitivity for all signals within the designed frequency range. As discussed in the Applications section, this characteristic is essential for systems prioritizing signal purity. However, trade-offs to consider are roll-off sharpness, time-domain distortion, and circuit complexity. These trade-offs will be used to compare against other standard filters: Chebyshev, Elliptic, and Bessel.
