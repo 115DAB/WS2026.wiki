@@ -9,9 +9,7 @@ $\quad$ At the time, most filters were designed based on the â€œimage-parameterâ
 
 ## **Mathematical Foundation**
 
-Consider a linear two-port network with double termination in the context of network synthesis. This framework allows to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). 
-
-Maximum power transfer from a source to a load occurs when the source and load resistors are equal ($$R_L$$ = $$R_S$$). Additionally, we recall Ohm's Law, $$V=IR$$, and the corresponding power relationship, $$P=IV=I^2R$$. Therefore, we may write 
+Consider a linear two-port network with double termination in the context of network synthesis. This framework allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal ($$R_L$$ = $$R_S$$). Additionally, we recall Ohm's Law, $$V=IR$$, and the corresponding power relationship, $$P=IV=I^2R$$. Therefore, we may write 
 
 $$
 I = \frac{V_s}{R_S + R_L}
@@ -22,8 +20,8 @@ P_{\max} = I \cdot V_L = \left(\frac{V_s}{R_S + R_L}\right)^2 R_L
 = \frac{V_s^2}{4R_S}
 $$
 
-From the diagram above, we observe that 
-$$P_L = \frac{|V_L|^2}{R_L}$$. The port voltages $$V_S$$ and $%V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power deliver to the load. This allows us to say 
+We observe that 
+$$P_L = \frac{|V_L|^2}{R_L}$$. The port voltages $$V_S$$ and $$V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power deliver to the load. This allows us to say 
 
 
 $$
@@ -39,7 +37,7 @@ $$
 Having defined the transducer function, we know see a class of filters whose frequency response satisfies the attenuation requirements while remaining physically realizable as passive reactance networks. In lossless reciprocal networks, we can express the magnitude of $$H(s)$$ as 
 
 $$
-|H(j\omega)|^2 = {1 + K(j\omega)K(-j\omega)}
+|H(s)|^2 = {1 + K(s)K(-s)}
 $$
 
 where $$K(s)$$ is a real rational function that completely determines the filter's attenuation behavior. To obtain a response that is maximally flat in the passband and monotonically decreasing with frequency, we choose 
@@ -47,6 +45,45 @@ where $$K(s)$$ is a real rational function that completely determines the filter
 $$
 K(s)^2 = C_n s^{2n},
 $$
+
+Butterworth filters are initially examined in a normalized form to facilitate analysis. Normalization is the process of temporarily setting the cutoff frequency and impedance level to 1 so we can focus only on the shape of the response and the pole locations. For the normalized Butterworth filter, we choose 
+
+$$
+K(s) = \pm s^n,
+$$ 
+
+In a Butterworth filter, the integer $$n$$ is the filter order. It tells us how many poles there are, how steeply the filter rolls after the cutoff frequency, and the complexity of the physical circuit needed to realize the filter. As $$n$$ increases, the transition from passband to stop band becomes sharper. Substituting the normalized $$K(s)$$ into the transducer-power relation, we obtain 
+
+$$
+H(s)H(-s) = 1 + K(s)K(-s) = 1 + (\pm s^n)(\pm (-s)^n) = 1 + (-1)^n s^{2n},
+$$
+
+The poles occur when the aforementioned equation equals zero, but before that, we must recognize the following identity: 
+
+$$
+-(-1)^n = e^{j(\pi + 2\pi k)}, \quad k \in \mathbb{Z},
+$$
+
+Combining the previous steps yields the complete set of roots. We will do so for $$n$$ = 1, 2, and 3. To ensure stability, we retain only those roots whose real parts are negative, meaning they lie in the left half-plane.
+
+
+$$
+s_k = e^{j\frac{\pi(2k + n - 1)}{2n}},
+\quad k = 1,2,\dots,n.
+$$
+
+$$
+s_1 = -1,\qquad s_{2,3} = -\frac{1}{2} \pm j\frac{\sqrt{3}}{2}.
+$$
+
+The complete pair gives 
+
+$$
+H_3(s) = {s^3 + 2s^2 + 2s + 1}.
+$$
+
+
+
 
 ## **Applications**
 
