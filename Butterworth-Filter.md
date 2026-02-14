@@ -9,15 +9,44 @@ $\quad$ At the time, most filters were designed based on the â€œimage-parameterâ
 
 ## **Mathematical Foundation**
 
-Consider a linear two-port network with double termination in the context of network synthesis. This framework allows to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network. 
+Consider a linear two-port network with double termination in the context of network synthesis. This framework allows to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). 
 
 Maximum power transfer from a source to a load occurs when the source and load resistors are equal ($$R_L$$ = $$R_S$$). Additionally, we recall Ohm's Law, $$V=IR$$, and the corresponding power relationship, $$P=IV=I^2R$$. Therefore, we may write 
 
-From the diagram above, we observe that . The port voltages $$V_S$$ and %%V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power deliver to the load. This allows us to say 
+$$
+I = \frac{V_s}{R_S + R_L}
+$$
+
+$$
+P_{\max} = I \cdot V_L = \left(\frac{V_s}{R_S + R_L}\right)^2 R_L
+= \frac{V_s^2}{4R_S}
+$$
+
+From the diagram above, we observe that 
+$$P_L = \frac{|V_L|^2}{R_L}$$. The port voltages $$V_S$$ and $%V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power deliver to the load. This allows us to say 
+
+
+$$
+\frac{P_{\max}}{P_L}
+= \left( \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L} \right)^2
+$$
+
+$$
+H(s) = \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L}.
+$$
+
 
 Having defined the transducer function, we know see a class of filters whose frequency response satisfies the attenuation requirements while remaining physically realizable as passive reactance networks. In lossless reciprocal networks, we can express the magnitude of $$H(s)$$ as 
 
+$$
+|H(j\omega)|^2 = {1 + K(j\omega)K(-j\omega)}
+$$
+
 where $$K(s)$$ is a real rational function that completely determines the filter's attenuation behavior. To obtain a response that is maximally flat in the passband and monotonically decreasing with frequency, we choose 
+
+$$
+K(s)^2 = C_n s^{2n},
+$$
 
 ## **Applications**
 
