@@ -1,3 +1,7 @@
+<p align="center">
+  <strong>Group 6 Authors:</strong> Andy Gonzalez | Adam Amir | Ben Ha | Yash Bhagat
+</p>
+
 # I. Introduction
 
 
