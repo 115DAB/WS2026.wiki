@@ -2,7 +2,7 @@
 
 
 # II. History
-The Gilbert Cell Mixer originally comes from a circuit designed and patented by Howard Jones in 1963, which uses the same triple-stacked differential-pair topology. Barrie Gilbert independently produced an augmented design in 1967 while working for Tektronix, implementing a translinear design. Gilbert’s linearized design is more commonly used in high-precision multipliers rather than RF mixers, with his design being shown in Figure 1 with diode-connected BJTs. However, his publication in the IEEE Journal of Solid-State Circuits became so popularized through his mathematical analysis of the architecture that the circuit topology became universally known as the Gilbert Cell. [7]
+The Gilbert Cell Mixer originally comes from a circuit designed and patented by Howard Jones in 1963, which uses the same triple-stacked differential-pair topology. Barrie Gilbert independently produced an expanded design in 1967 while working for Tektronix, implementing a translinear design. Gilbert’s linearized design is more commonly used in multipliers rather than RF mixers, where his design is shown in Figure 1 with diode-connected BJTs. However, his publication in the IEEE Journal of Solid-State Circuits became so popularized with his mathematical analysis of the architecture that the circuit topology became universally known as the Gilbert Cell [7].
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/5e0c99b8-44e3-4d1d-803a-bcddc97b3b48" width="280" alt="gilbert_multiplier">
