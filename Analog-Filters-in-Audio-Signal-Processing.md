@@ -10,3 +10,17 @@ This article compares two analog filter approaches, passive LC filters and activ
 
 ![alt](https://pae-web.presonusmusic.com/uploads/news/media/images/Simple_Signal_Flow_Diagram.png)
 An example of an audio signal chain, at which filters would be included in the “EQ” module. (https://intl.presonus.com/fr/blogs/technical/getting-started-with-gain-staging)
+
+## Fundamentals of Analog Filters
+
+## Passive LC Filters
+
+## Active RC Filters
+
+## Example Application: 
+
+## Audio Applications and Design Tradeoffs
+
+## Conclusion and Future Extensions
+
+## References
