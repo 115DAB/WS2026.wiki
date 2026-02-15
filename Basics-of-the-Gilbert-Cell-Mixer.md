@@ -1,1 +1,79 @@
-...
+# I. Introduction
+
+
+# II. History
+The Gilbert Cell Mixer originally comes from a circuit designed and patented by Howard Jones in 1963, which uses the same triple-stacked differential-pair topology. Barrie Gilbert independently produced an augmented design in 1967 while working for Tektronix, implementing a translinear design. Gilbert’s linearized design is more commonly used in high-precision multipliers rather than RF mixers, with his design being shown in Figure 1 with diode-connected BJTs. However, his publication in the IEEE Journal of Solid-State Circuits became so popularized through his mathematical analysis of the architecture that the circuit topology became universally known as the Gilbert Cell. [7]
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5e0c99b8-44e3-4d1d-803a-bcddc97b3b48" width="300" alt="gilbert_multiplier">
+  <br>
+  <em>Figure 1: Original Four-Quadrant Multiplier Design by Barrie Gilbert [6]</em>
+</p>
+
+
+# III. Circuit Architecture
+The Gilbert Cell Mixer architecture consists of three vertically stacked stages: the transconductance stage, the switching stage, and the intermediate frequency stage, as shown in Figure 2. The transconductance stage converts input voltage signals into current signals for the switching stage. The switching stage is then driven by a Local Oscillator (LO) signal to produce a reversed-polarity Radio Frequency (RF) signal at the LO frequency [1]. The output is then taken at the intermediate frequency (IF) stage differentially, also known as the load stage.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/88067fad-9bcb-4b9a-8135-56205276e49f" width="300" alt="double_balanced_gilbert_cell">
+  <br>
+  <em>Figure 2: Architecture of a Conventional Double Balanced Gilbert Cell Mixer [1]
+</em>
+</p>
+
+## A. Transconductance Stage
+The transconductance stage serves as the differential bias current for the switching stage. To vary the bias currents with respect to each other, the transconductance stage consists of its own differential pair controlled by the RF input signal. As seen in Figure 3, the currents are balanced with respect to the tail current based on the input voltage difference. This current imbalance is what leads to a differential gain, and without this stage, no modulated signal would be processed.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0dcfe482-0763-4a0e-8dfb-2542f7a58a22" width="500" alt="diff_pair_transfer_characteristics">
+  <br>
+  <em>Figure 3: (a) Differential Pair Schematic (b) Current Transfer Characteristics [2]
+</em>
+</p>
+
+## B. Switching Stage
+The switching stage consists of two cross-connected differential pairs, which allow either an inverting or a non-inverting output relative to the input. This four-transistor stage is driven by the LO and is where the signal multiplication between the LO and RF occurs. If both pairs were to be biased with equal currents, assuming matched transistors, the differential output voltage would be zero. However, a difference in bias currents leads to a differential gain, allowing for a conversion gain proportional to the current difference. Additionally, the phase reversal occurs when the LO signal polarity flips due to the cross connection, allowing for the inverting and non-inverting outputs. Due to this cross-coupled connection, the LO signal itself appears as a common-mode signal that would be ideally removed at the differential output, providing a high LO-IF isolation. [4] This mixing can be seen in Figure 4, where input A represents the RF signal, input B represents the LO signal, and the output signal is taken differentially.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7733011f-6944-4133-b493-4753c0419fa5" width="300" alt="gilbert_cell_waveforms">
+  <br>
+  <em>Figure 4: Input and output waveforms for the Gilbert Cell Mixer [3]
+</em>
+</p>
+
+## C. Intermediate Frequency / Load Stage
+The final stage of the Gilbert Cell is the load stage, whose primary function is to convert the differential currents back into a differential output voltage. The conversion occurs with the load resistors, although the use of passive loads leads to higher conversion losses and noise figures compared to active loads [5]. As mentioned previously, any common-mode noise or LO signal that ‘leaks’ through the switching stage will be rejected due to the differential output. 
+
+
+# IV. Design Limitations & Trade-offs
+## A. Voltage Headroom
+## B. Flicker Noise
+## C. Transistor Mismatch
+
+# V. Modern Applications
+## A. Direct Conversion Receivers
+## B. Variable Gain Amplifiers
+## C. Phase Detector
+
+# VI. Conclusion
+
+# References
+[1] G. Piccinni, G. Avitabile, G. Coviello and C. Talarico, "Gilbert cell mixer design based on a novel systematic approach for nanoscale technologies," 2017 IEEE 18th Wireless and Microwave Technology Conference (WAMICON), Cocoa Beach, FL, USA, 2017, pp. 1-4, 
+doi: 10.1109/WAMICON.2017.7930249
+
+[2] Ghasemian, H., Karami, S., Abiri, E. et al. Design of a Low Power Analog and Multi-shaped Fully Programmable Twin-Cell Membership Function Generator Circuit in 65 nm CMOS Technology. Circuits Syst Signal Process 40, 2–21 (2021),
+[doi: 10.1007/s00034-020-01463-1](https://doi.org/10.1007/s00034-020-01463-1)
+
+[3] K. Fedick and C. Christoffersen, "Effect of Wavelet Selection on Periodic Steady-State Analysis," IEEE Access, vol. 8, pp. 63319–63328, 2020, doi: 10.1109/ACCESS.2020.2983736
+
+[4] B. Patel and A. Mankad, "Design of Gilbert Cell Mixer Using CMOS Technology," International Journal of Advanced in Management, Technology and Engineering Sciences, vol. 8, no. 4, pp. 633-638, Apr. 2018
+
+[5] J. P. Silver, "Gilbert Cell Mixer Design Tutorial," RFIC.co.uk, pp. 1-20. [Online].[ Available: https://picture.iczhiku.com/resource/eetop/sHIgZwqrAFezaBvC.pdf](https://picture.iczhiku.com/resource/eetop/sHIgZwqrAFezaBvC.pdf)
+
+[6] B. Gilbert, "A precise four-quadrant multiplier with subnanosecond response," in IEEE Journal of Solid-State Circuits, vol. 3, no. 4, pp. 365-373, Dec. 1968, 
+doi: 10.1109/JSSC.1968.1049925
+
+[7] P. T. de Boer, "Gilbert Cell Mixers," PA3FWM’s Technical Notes, May 2023. [Online]. Available:[ https://pa3fwm.nl/technotes/tn34-gilbert-cell-mixer.html](https://pa3fwm.nl/technotes/tn34-gilbert-cell-mixer.html)
+
+[8] Abdelghany, Mahmoud & Galal, A.I.A. & Pokharel, R.K. & Kanaya, Haruichi & Yoshida, K.. (2010). A low flicker noise direct conversion receiver for the IEEE 802.11a wireless LAN standard. APMC 2009 - Asia Pacific Microwave Conference 2009. 1647 - 1650. 
+doi: 10.1109/APMC.2009.5384336
