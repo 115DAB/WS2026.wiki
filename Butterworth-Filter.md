@@ -21,7 +21,7 @@ P_{\max} = I \cdot V_L = \left(\frac{V_s}{R_S + R_L}\right)^2 R_L
 $$
 
 We observe that 
-$$P_L = \frac{|V_L|^2}{R_L}$$. The port voltages $$V_S$$ and $$V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power deliver to the load. This allows us to say 
+$$P_L = \frac{|V_L|^2}{R_L}$$. The port voltages $$V_S$$ and $$V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power delivered to the load. This allows us to say 
 
 
 $$
@@ -34,7 +34,7 @@ H(s) = \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L}.
 $$
 
 
-Having defined the transducer function, we know see a class of filters whose frequency response satisfies the attenuation requirements while remaining physically realizable as passive reactance networks. In lossless reciprocal networks, we can express the magnitude of $$H(s)$$ as 
+Having defined the transducer function, we now see a class of filters whose frequency response satisfies the attenuation requirements while remaining physically realizable as passive reactance networks. In lossless reciprocal networks, we can express the magnitude of $$H(s)$$ as 
 
 $$
 |H(s)|^2 = {1 + K(s)K(-s)},
