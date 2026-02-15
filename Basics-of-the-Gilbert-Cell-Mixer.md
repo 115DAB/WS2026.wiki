@@ -57,6 +57,9 @@ The final stage of the Gilbert Cell is the load stage, whose primary function is
 
 # VI. Conclusion
 
+
+### Word Count: ####
+
 # References
 [1] G. Piccinni, G. Avitabile, G. Coviello and C. Talarico, "Gilbert cell mixer design based on a novel systematic approach for nanoscale technologies," 2017 IEEE 18th Wireless and Microwave Technology Conference (WAMICON), Cocoa Beach, FL, USA, 2017, pp. 1-4, 
 doi: 10.1109/WAMICON.2017.7930249
