@@ -144,6 +144,8 @@ $\quad$ By deriving a transfer function that eliminates passband ripple, Stephen
  
 ## **Conclusion**
 
+$\quad$ The Butterworth filter is still a useful tool in signal processing because of its maximally flat frequency response and predictable behavior in both analog and digital implementations. Its smooth passband characteristics make it useful in applications that require low amplitude distortion. Even though it lacks the sharp transitions of other filter types, this trade-off frequently results in greater stability and less ripple, both of which are desirable in several practical systems. The Butterworth design's continued use in modern electronics and communication technologies demonstrates its long-term relevance. As such, the Butterworth filter remains a dependable and widely recognized foundation for filter design.
+
 ## **References** 
 [1] S. Butterworth, "On the Theory of Filter Amplifiers," *Exp. Wireless & Wireless Eng.*, vol. 7, pp. 536–541, Oct. 1930. [Online]. Available: [https://www.changpuak.ch/electronics/downloads/On_the_Theory_of_Filter_Amplifiers.pdf](https://www.changpuak.ch/electronics/downloads/On_the_Theory_of_Filter_Amplifiers.pdf)
 
