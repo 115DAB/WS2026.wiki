@@ -89,6 +89,7 @@ To overcome this, designs commonly use PMOS transistors for the switching stage 
   <em>Figure 8: Waveforms resulting from a square-wave LO: (a) voltage at tail, (b) capacitance current, and (c) output current, indicates Indirect Flicker Noise Mechanism
 </em>
 </p>
+
 ## C. Transistor Mismatch
 While the symmetric nature of the double-balanced Gilbert Cell has the ideal characteristic of suppressing even-order distortion and common-mode noise, physical device imperfections limit this performance. Mismatches in the threshold voltage (Vth) or physical dimensions (W/L) of the switching transistors cause an equivalent input DC offset voltage [13]. This offset effectively unbalances the mixer, and low-frequency flicker noise from the transconductance stage, which should ideally be upconverted to the LO frequency, is allowed to "leak" directly to the baseband output [13]. This leakage may result in the Signal-to-Noise Ratio (SNR) degradation in Zero-IF systems, and this is why careful layout matching is required, and often folded topologies must be used, to reduce the switch bias currents [15].
 
@@ -123,3 +124,23 @@ doi: 10.1109/JSSC.1968.1049925
 
 [8] Abdelghany, Mahmoud & Galal, A.I.A. & Pokharel, R.K. & Kanaya, Haruichi & Yoshida, K.. (2010). A low flicker noise direct conversion receiver for the IEEE 802.11a wireless LAN standard. APMC 2009 - Asia Pacific Microwave Conference 2009. 1647 - 1650. 
 doi: 10.1109/APMC.2009.5384336
+
+[9] Mehta S, Li XJ, Donelli M. Design and Analysis of a Reconfigurable Gilbert Mixer for Software-Defined Radios. Sensors (Basel). 2021 Apr 12;21(8):2711. doi: 10.3390/s21082711. PMID: 33921476; PMCID: PMC8070334.
+
+[9] C. Poole, "Lecture 17: Microwave Mixers," Microwave Electronics, Dept. of Electronic Engineering, Univ. of Nottingham, 2016. [Online]. Available: https://www.clivepoole.com/wp-content/uploads/2016/07/Lecture-17-Microwave-Mixers.pdf
+
+[10] "The Importance of Input Linearity for Optimizing RF Receiver Designs," Qorvo Design Hub Blog, Oct. 2018. [Online]. Available: https://www.qorvo.com/design-hub/blog/the-importance-of-input-linearity-for-optimizing-rf-receiver-designs
+
+[11] "IP3 and Intermodulation Guide," Analog Devices Technical Articles, n.d. [Online]. Available: https://www.analog.com/en/resources/technical-articles/ip3-and-intermodulation-guide.html
+
+[13] H. Darabi and A. A. Abidi, "Noise in RF-CMOS Mixers: A Simple Physical Model," IEEE Journal of Solid-State Circuits, vol. 35, no. 1, pp. 15-25, Jan. 2000. doi: 10.1109/4.818916
+
+[14] "Active vs Passive RF Mixers: Trade-offs," Electronics Notes, n.d. [Online]. Available: https://www.electronics-notes.com/articles/radio/rf-mixer/active-vs-passive-rf-mixers-tradeoffs-advantages-disadvantages.php
+
+[15] S. Samadhiya and R. Khatri, "Design and Analysis of Low-power, Low voltage 3.5-10GHz [16] Folded Gilbert cell Mixer for UWB Application," in 2011 International Conference on Multimedia, Signal Processing and Communication Technologies, 2011, pp. 204-207.
+
+[17] D. Singh and R. Khatri, "Designing of Double Balanced Gilbert Mixer for Direct Conversion Receiver," 2018 4th International Conference for Convergence in Technology (I2CT), Mangalore, India, 2018, pp. 1-5, doi: 10.1109/I2CT42659.2018.9057950. 
+
+[18] S. Palermo, "Lecture 25: Variable Gain Amplifiers (VGAs)," 
+ECEN 474: Analog VLSI Circuit Design, 
+Texas A&M University, Fall 2010.
