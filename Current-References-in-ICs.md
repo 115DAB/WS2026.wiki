@@ -12,7 +12,7 @@ As semiconductor physics developed, the first P-N based reference was introduced
 
 With the invasion of photolithography and the introduction of commercial transistors JFETs and MOSFETs were developed. Soon came monolithic amplifiers and voltage ICs from the designs of Robert J.Widlar using precision current references, although the products still cost around 50$ and were hard to manufacture. Then the final milestone covered in this history section was reached, when in 1969 Widlar and National Semiconductor released the first bandgap-based reference which was a major shift in the industry and helped in the development of monolithic A/D and D/A converters.[6] 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Westoncell_Volt.png" height ="240">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Westoncell_Volt.png" height="240" >
 </p>
 
 <p align="center">
@@ -29,7 +29,15 @@ Early integrated circuits required stable bias currents to ensure amplifier gain
 
 One of the earliest examples of this is the Widlar current mirror, which is usually implemented with bipolar junction transistors (BJTs). Widlar solved the large resistor problem by creating emitter degradation on one branch of the mirror. The degradation (resistor) creates a small voltage drop, resulting in a decreased base-emitter voltage of the output transistor. Because the collector current of a BJT requires exponentially on Vbe, even a tiny reduction produces a huge reduction in current. Due to this, Widlar current mirrors can generate microamp or nanoampere currents while using practical resistor values [1].
 
-https://en.wikipedia.org/wiki/Widlar_current_source
+
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Widlar_Patent.PNG/1280px-Widlar_Patent.PNG">
+</p>
+
+<p align="center">
+  <em>Widlar current source patent diagram
+  <a href="https://commons.wikimedia.org/wiki/File:Widlar_Patent.PNG">Wikimedia Commons</a></em>
+</p>
 
 
 Another important development in current reference technology is self biased design. These circuits establish their own operating point through negative feedback loops, making the output current much more stable in regards to voltage variations. These architectures are the basis for many modern IC design biasing circuits [2].
@@ -50,7 +58,14 @@ As a result of this, modern analog and mixed signal priorities have shifted grea
 
 The need for reliable operation at low power has driven serious innovation in current reference design. A hot spot for this as previously mentioned, is reduction of voltage headroom requirements. Bandgap reference circuits typically require ~1.2V which is extremely incompatible with modern low voltage systems. To address this, designers have developed sub bandgap and low headroom reference architectures that are capable of operation significantly below 1V [3]. 
 
-https://en.wikipedia.org/wiki/Bandgap_voltage_reference
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Bandgap-reference.svg/1280px-Bandgap-reference.svg.png" >
+</p>
+
+<p align="center">
+  <em>Bandgap reference
+  <a href="https://commons.wikimedia.org/wiki/File:Bandgap-reference.svg">Wikimedia Commons</a></em>
+</p>
 
 
 Temperature compensation techniques have also made bounds forwards. Classical references relied on first order cancellation of temperature effects, but modern day designs incorporate complex curvature or additional compensation networks to improve the overall stability and performance across vast temperature ranges. These methods increase circuit complexity, they make up for it by allowing virtually no temperature drift. 
@@ -63,7 +78,7 @@ An important and very relevant application of current mirrors is their critical 
 To meet these harsh requirements, designers virtually always start their designs in the subthreshold domain. Circuit operation taking place in the nanoampere or picoampere range being fed extremely important data, consuming extremely low power. In many of these biomedical applications, current mirrors are used to bias amplifiers, sensor interfaces, or analog to digital converters that view extremely small signals coming from the patient. Any drift or interference can potentially affect the data provided by the patient leading to an incorrect differential diagnosis. Things such as electrocardiograms need to be precise 100% of the time, as an incorrect set of data from a faulty current mirror can have serious complications for the treatment of the patient.
 
 
-## **Conclusions **
+## **Conclusions**
 
 Current references remain fundamental building blocks of analog design. Older, classical architectures like the Widlar mirror have shown us effective methods for stable current, but are no longer used in the modern era. 
 
@@ -71,7 +86,7 @@ The continued shrinking of supply voltages and growing importance of efficiency 
 
 As integrated circuits move towards lower and lower power, current reference design becomes increasingly important, balancing device fabrication, circuit topology, and layout to achieve desired performance. 
 
-## **References **
+## **References**
 [1] B. Razavi, *Design of Analog CMOS Integrated Circuits*. McGraw-Hill.
 
 [2] D. Johns and K. Martin, *Analog Integrated Circuit Design*. Wiley.
