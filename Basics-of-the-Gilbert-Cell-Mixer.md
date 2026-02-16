@@ -104,7 +104,7 @@ While the symmetric nature of the double-balanced Gilbert Cell has the ideal cha
 Direct conversion receivers, also known as zero IF receivers, are widely used and popularized for their ability to eliminate the complexity of converting the input signal into one or more intermediate frequencies, as well as eliminating the use of bulky image-rejection filters and IF filters found in a heterodyne receiver. The function of a zero-IF receiver is that the RF signal is mixed directly down to baseband, placing an immense burden on the mixer used. For a DCR to properly recover the initial signal, it must perform adequate I/Q demodulation. A topology that includes a single mixer would cause spectral folding in which the upper and lower sidebands overlap and collapse on top of each other. A double-balanced Gilbert Cell Mixer is often used for its fully differential property, allowing for phase information to be protected from distortion and orthogonal projections for I and Q signal components. However, using a Gilbert Cell for DCR comes with its own hurdles. Namely, LO leakage from the Gilbert Cell that reflects off the antenna and back into the mixer creates an unwanted DC offset. In addition, a working DCR requires that the two Gilbert Cells be perfectly identical, risking a warping of data if this isn’t the case. 
 <p align="center">
   <br>
-<img width="729" height="648" alt="Screenshot 2026-02-15 220453" src="https://github.com/user-attachments/assets/5ec27a6f-e57e-4a71-b78f-d91170f86294" />
+<img width="385" height="330" alt="Screenshot 2026-02-15 233745" src="https://github.com/user-attachments/assets/2a743183-27d5-470c-9c6b-44dee72d9bc3" />
   <em>Figure 8: A proposed design for the implementation of a Gilbert Cell Mixer that limits the effect of low flicker noise on SNR for a direct conversion receiver. [8]
 </em>
 </p>
@@ -114,6 +114,12 @@ VGA’s are employed in many analog and RF applications to maximize overall syst
 
 ## C. Software Defined Radio
 New research proposes the use of Gilbert Mixers as a reconfigurable block used in making software-defined radios. This use is characterized by its ability to provide wideband performance and a high level of integration, aspects that are essential for modern communication systems. For SDR systems, a single mixer operating within a wideband would be able to convert multiple RF signals to a single IF signal, reducing cost and design complexity. While there are currently no industrial standards defined for SDR’s, their mixers require them to be able to maintain high image rejection ratios, low noise figure, and be able to provide linear operation while maintaining stability [9]. Gilbert mixers are commonly used in SDR’s receiver architecture as they provide high bandwidth and wideband performance without degradation in the performance parameters. 
+<p align="center">
+  <br>
+<img width="729" height="648" alt="Screenshot 2026-02-15 220453" src="https://github.com/user-attachments/assets/46562dc6-dc0f-4132-923e-7ca4cbb198bf" />
+  <em>Figure 9: A proposed design for a reconfigurable Gilbert Mixer for SDR’s. The mixer is merged with an LNA employing gm-boosting and current bleeding techniques, allowing the design to attain high CG, low noise figure, and low power consumption. [9]
+</em>
+</p>
 
 
 
