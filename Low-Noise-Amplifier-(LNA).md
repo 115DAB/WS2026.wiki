@@ -58,6 +58,7 @@ A low-noise input device is required. Due to this constraint, one device should 
 <p align="center"><b>Equ. 1.</b> Noise-Parameter of Linear Noisy Two-Port</p>
 
 **Noise Factor / F**
+
 \[
 F = \frac{\mathrm{SNR}_{in}}{\mathrm{SNR}_{out}}
 \]
