@@ -12,7 +12,7 @@ As semiconductor physics developed, the first P-N based reference was introduced
 
 With the invasion of photolithography and the introduction of commercial transistors JFETs and MOSFETs were developed. Soon came monolithic amplifiers and voltage ICs from the designs of Robert J.Widlar using precision current references, although the products still cost around 50$ and were hard to manufacture. Then the final milestone covered in this history section was reached, when in 1969 Widlar and National Semiconductor released the first bandgap-based reference which was a major shift in the industry and helped in the development of monolithic A/D and D/A converters.[6] 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Westoncell_Volt.png" height="240" >
+  <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Westoncell_Volt.png" height="300" >
 </p>
 
 <p align="center">
@@ -59,11 +59,13 @@ As a result of this, modern analog and mixed signal priorities have shifted grea
 The need for reliable operation at low power has driven serious innovation in current reference design. A hot spot for this as previously mentioned, is reduction of voltage headroom requirements. Bandgap reference circuits typically require ~1.2V which is extremely incompatible with modern low voltage systems. To address this, designers have developed sub bandgap and low headroom reference architectures that are capable of operation significantly below 1V [3]. 
 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Bandgap-reference.svg/1280px-Bandgap-reference.svg.png" height="280" >
+  <span style="background-color:white; padding:12px; display:inline-block;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Bandgap-reference.svg/1280px-Bandgap-reference.svg.png" height="300">
+  </span>
 </p>
 
 <p align="center">
-  <em>Bandgap reference
+  <em>Bandgap reference principle — 
   <a href="https://commons.wikimedia.org/wiki/File:Bandgap-reference.svg">Wikimedia Commons</a></em>
 </p>
 
