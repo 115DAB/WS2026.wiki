@@ -10,7 +10,8 @@ Environmentally, it is important to prevent the buildup of charge in a workplace
 
 ## ESD Classification
 ## Environment Controls
-The risk of ESD damage can be minimized by creating an environment with minimal charge accumulation. This approach works best when the device is in a controlled lab environment, such as board fabrication or testing. Any insulator can accumulate charge, making most regular tools and equipment ESD unsafe. To minimize risk, semi-conductive ESD equipment should be used in as many places as possible.
+The risk of ESD damage can be minimized by creating an environment with minimal charge accumulation. This approach works best when the device is in a controlled lab environment, such as board fabrication or testing. Any insulator can accumulate charge, making most regular tools and equipment ESD unsafe [2]. To minimize risk, semi-conductive ESD equipment should be used in as many places as possible.
+
 ### Grounding Equipment
 Most ESD equipment function by grounding the device and person. They present a path to ground through high resistance, allowing for passive charge dissipation [1]. Low resistance paths, such as metal wires, should not be used to avoid electrocution.
 
