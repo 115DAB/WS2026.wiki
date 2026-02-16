@@ -23,8 +23,7 @@ Filters are classified based on the shape of their magnitude response on a Bode 
 
 <img width="1074" height="274" alt="image" src="https://github.com/user-attachments/assets/529d1ae4-baaf-47c8-8e30-02fc3c4d2a91" />
 Figure 2: ( a ) Low Pass Filter, ( b ) High Pass filter, ( c ) Band Pass Filter 
-Fundamentals of Electric Circuits Fifth Edition Charles K. Alexander | Matthew n. o. Sadiku
-
+Fundamentals of Electric Circuits Fifth Edition Charles K. Alexander | Matthew n. o. Sadiku 
 
 The point between the passband frequency range and attenuated frequency range is defined by the filter's cutoff frequency. This is the frequency where the magnitude of the transfer function drops by 3 dB from the passband magnitude, which corresponds to 70.7% of the passband amplitude.
 
