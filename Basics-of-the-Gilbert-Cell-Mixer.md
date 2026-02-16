@@ -93,13 +93,19 @@ To overcome this, designs commonly use PMOS transistors for the switching stage 
 ## C. Transistor Mismatch
 While the symmetric nature of the double-balanced Gilbert Cell has the ideal characteristic of suppressing even-order distortion and common-mode noise, physical device imperfections limit this performance. Mismatches in the threshold voltage (Vth) or physical dimensions (W/L) of the switching transistors cause an equivalent input DC offset voltage [13]. This offset effectively unbalances the mixer, and low-frequency flicker noise from the transconductance stage, which should ideally be upconverted to the LO frequency, is allowed to "leak" directly to the baseband output [13]. This leakage may result in the Signal-to-Noise Ratio (SNR) degradation in Zero-IF systems, and this is why careful layout matching is required, and often folded topologies must be used, to reduce the switch bias currents [15].
 
-# V. Modern Applications
+# V. Key Performance Metrics
+## A. Conversion Gain
+## B. Linearity
+## C. Noise Figure
+## D. Power Consumption vs. Headroom
+
+# VI. Modern Applications
 ## A. Direct Conversion Receivers
 ## B. Variable Gain Amplifiers
 ## C. Phase Detector
 
-# VI. Conclusion
-The Gilbert Cell Mixer is still the foundation of the contemporary RF integrated circuit design, with its two-sided architecture, it provides better port-port isolation and even-order distortion suppression than many other topologies. While the move to deep submicron technologies in the manufacturing of these chips has presented some challenging issues in terms of restricted headroom for voltage and susceptibility to flicker noise in Direct Conversion Receivers the topology has proven to be very adaptable. The folded Gilbert Cell and the strategic utilization of PMOS switching pairs are innovations that can be used to address these limitations and balance the gain, linearity and noise performance trade-offs. With wireless standards ever moving towards software-defined and wideband systems, the Gilbert Cell has the capability to combine high integration with strong performance which will make it a key building block in the next generation of communication architecture.
+# VII. Conclusion
+The Gilbert Cell Mixer is still the foundation of the contemporary RF integrated circuit design. With its two-sided architecture, it provides better port-port isolation and even-order distortion suppression than many other topologies. While the move to deep submicron technologies in the manufacturing of these chips has presented some challenging issues in terms of restricted headroom for voltage and susceptibility to flicker noise in Direct Conversion Receivers, the topology has proven to be very adaptable. The folded Gilbert Cell and the strategic utilization of PMOS switching pairs are innovations that can be used to address these limitations and balance the gain, linearity, and noise performance trade-offs. With wireless standards ever moving towards software-defined and wideband systems, the Gilbert Cell can combine high integration with strong performance, which will make it a key building block in the next generation of communication architecture.
 
 
 ### Word Count: ####
