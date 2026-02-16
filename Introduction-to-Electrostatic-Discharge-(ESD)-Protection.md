@@ -47,6 +47,8 @@ C5 | 1000 - <1500V
 C6 | 1500 - <2000V
 C7 | >= 2000V
 
+**ESD damage is classified into three main groups.**
+
 ### Catastrophic Damage
 The most explicitly damaging classification, catastrophic damage refers to any type of event which causes the affected device to be completely destroyed. This is usually caused by high energy ESD events, or lower energy discharge on a small integrated circuit. 
 
