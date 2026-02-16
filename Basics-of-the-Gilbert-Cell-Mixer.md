@@ -58,8 +58,7 @@ The conventional Gilbert Cell topology requires the vertical stacking of the tra
 <p align="center">
   <img src="https://github.com/user-attachments/assets/d13be69a-c916-498a-858c-4525008edf35" width="300" alt="Stacked">
   <br>
-  <em>Figure 5: A typical switching active mixer with a noise source shown at the
-transconductor input (Standard Stacked) [13]
+  <em>Figure 5: A typical switching active mixer with a noise source shown at the transconductor input (Standard Stacked) [13]
 </em>
 </p>
 
