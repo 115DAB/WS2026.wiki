@@ -40,7 +40,7 @@ The transconductance stage serves as the differential bias current for the switc
 The switching stage consists of two cross-connected differential pairs, which allow either an inverting or a non-inverting output relative to the input. This four-transistor stage is driven by the LO and is where the signal multiplication between the LO and RF occurs. If both pairs were to be biased with equal currents, assuming matched transistors, the differential output voltage would be zero. However, a difference in bias currents leads to a differential gain, allowing for a conversion gain proportional to the current difference. Additionally, the phase reversal occurs when the LO signal polarity flips due to the cross connection, allowing for the inverting and non-inverting outputs. Due to this cross-coupled connection, the LO signal itself appears as a common-mode signal that would be ideally removed at the differential output, providing a high LO-IF isolation. [4] This mixing can be seen in Figure 4, where input A represents the RF signal, input B represents the LO signal, and the output signal is taken differentially.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7733011f-6944-4133-b493-4753c0419fa5" width="300" alt="gilbert_cell_waveforms">
+  <img src="https://github.com/user-attachments/assets/7733011f-6944-4133-b493-4753c0419fa5" width="400" alt="gilbert_cell_waveforms">
   <br>
   <em>Figure 4: Input and output waveforms for the Gilbert Cell Mixer [3]
 </em>
@@ -56,7 +56,7 @@ The final stage of the Gilbert Cell is the load stage, whose primary function is
 The conventional Gilbert Cell topology requires the vertical stacking of the transconductance stage, the switching quad and the load stage between the supply rails. This architecture has a serious limitation on the voltage headroom, especially in the modern deep submicron technologies of the 1.2V or 1.8V supply voltages [15]. This "stacking" constraint often leads to a trade-off between the linearity and the conversion gain.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d13be69a-c916-498a-858c-4525008edf35" width="300" alt="Stacked">
+  <img src="https://github.com/user-attachments/assets/d13be69a-c916-498a-858c-4525008edf35" width="350" alt="Stacked">
   <br>
   <em>Figure 5: A typical switching active mixer with a noise source shown at the transconductor input (Standard Stacked) [13]
 </em>
@@ -65,7 +65,7 @@ The conventional Gilbert Cell topology requires the vertical stacking of the tra
 In order to overcome this, a folded Gilbert Cell topology is often used. This architecture isolates the DC bias path of the transconductance and switching stage, which enables the RF stage to be biased with high current for linearity while the switching stage is biased with less current for headroom conservation [15].
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9e1aa571-f06b-41dd-b309-d10532b83be1" width="300" alt="Folded">
+  <img src="https://github.com/user-attachments/assets/9e1aa571-f06b-41dd-b309-d10532b83be1" width="350" alt="Folded">
   <br>
   <em>Figure 6: Baseband Folded Gilbert-Cell Mixer [15]
 </em>
@@ -139,7 +139,6 @@ New research proposes the use of Gilbert Mixers as a reconfigurable block used i
   <em>Figure 10: A proposed design for a reconfigurable Gilbert Mixer for SDR’s. The mixer is merged with an LNA employing gm-boosting and current bleeding techniques, allowing the design to attain high CG, low noise figure, and low power consumption. [9]
 </em>
 </p>
-
 
 
 # VII. Conclusion
