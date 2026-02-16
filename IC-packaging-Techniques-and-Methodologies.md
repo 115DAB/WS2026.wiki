@@ -52,3 +52,6 @@ Modern-day advanced packaging techniques include stacking multiple die in a vert
 6. https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps
 7. https://anysilicon.com/the-ultimate-guide-to-semiconductor-packaging/
 8. https://www.mckinsey.com/industries/semiconductors/our-insights/advanced-chip-packaging-how-manufacturers-can-play-to-win
+9. https://en.wikipedia.org/wiki/Integrated_circuit_packaging
+10. EEM216A Packaging, Dejan Markovic
+
