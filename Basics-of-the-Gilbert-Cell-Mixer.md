@@ -56,7 +56,7 @@ The final stage of the Gilbert Cell is the load stage, whose primary function is
 The conventional Gilbert Cell topology requires the vertical stacking of the transconductance stage, the switching quad and the load stage between the supply rails. This architecture has a serious limitation on the voltage headroom, especially in the modern deep submicron technologies of the 1.2V or 1.8V supply voltages [15]. This "stacking" constraint often leads to a trade-off between the linearity and the conversion gain.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d13be69a-c916-498a-858c-4525008edf35" width="350" alt="Stacked">
+  <img src="https://github.com/user-attachments/assets/d13be69a-c916-498a-858c-4525008edf35" width="400" alt="Stacked">
   <br>
   <em>Figure 5: A typical switching active mixer with a noise source shown at the transconductor input (Standard Stacked) [13]
 </em>
@@ -65,7 +65,7 @@ The conventional Gilbert Cell topology requires the vertical stacking of the tra
 In order to overcome this, a folded Gilbert Cell topology is often used. This architecture isolates the DC bias path of the transconductance and switching stage, which enables the RF stage to be biased with high current for linearity while the switching stage is biased with less current for headroom conservation [15].
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9e1aa571-f06b-41dd-b309-d10532b83be1" width="350" alt="Folded">
+  <img src="https://github.com/user-attachments/assets/9e1aa571-f06b-41dd-b309-d10532b83be1" width="400" alt="Folded">
   <br>
   <em>Figure 6: Baseband Folded Gilbert-Cell Mixer [15]
 </em>
