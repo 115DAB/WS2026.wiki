@@ -55,6 +55,15 @@ The final stage of the Gilbert Cell is the load stage, whose primary function is
 ## A. Voltage Headroom
 The conventional Gilbert Cell topology requires the vertical stacking of the transconductance stage, the switching quad and the load stage between the supply rails. This architecture has a serious limitation on the voltage headroom, especially in the modern deep submicron technologies of the 1.2V or 1.8V supply voltages [15]. This "stacking" constraint often leads to a trade-off between the linearity and the conversion gain.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d13be69a-c916-498a-858c-4525008edf35" width="300" alt="Stacked">
+  <br>
+  <em>Figure 5: A typical switching active mixer with a noise source shown at the
+transconductor input (Standard Stacked) [13]
+</em>
+</p>
+
+
 
 ## B. Flicker Noise
 ## C. Transistor Mismatch
