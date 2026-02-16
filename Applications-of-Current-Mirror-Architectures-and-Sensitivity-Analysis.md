@@ -1,8 +1,4 @@
-Prompt
-
-We investigate current mirror architectures used for bias generation and current scaling, focusing on their application in circuits and their sensitivity to device matching, temperature variation, and finite output resistance.
-
-Introduction
+# Introduction
 
 Bias generation is a fundamental requirement in analog circuits in order to have proper gain, bandwidth and linearity. One of the most widely used techniques for bias generation is current mirroring which allows a reference current established in one device to be accurately duplicated or scaled by another.
 
