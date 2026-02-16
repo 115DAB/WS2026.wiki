@@ -1,4 +1,4 @@
-#Introduction
+# Introduction
 
 Integrated circuit (IC) packaging refers to the process in which circuitry fabricated on a die is enclosed in supporting material to protect the device and allow for external electrical signals and power to connect with the chip. The casing is referred to as the “package” and the process, “packaging.” Other functions of packaging include dissipating heat produced on the chip and allowing for mechanical connection of the chip to larger systems. 
 
