@@ -203,7 +203,7 @@ Oscillators are used for timing, general-use pulse generation, pulse-width modul
 Single pulses can be used as an offset for general use. For example a single pulse can be generated after a set period of time as a timing marker when a certain input is detected, giving an accurate reference point.
 Bistable 555 timer operation can be used as a latch to store, read, and reset values for logic operations.
 A fourth use is when it is used as a Schmitt trigger, which converts an analog input to a digital output. It has a high and a low threshold, which when crossed from the center region represent a high and low digital value. The value is retained if in between the two thresholds.  
-Example Circuit  
+###Example Circuit  
 <img width="415" height="225" alt="image" src="https://github.com/user-attachments/assets/da6cb45d-89b6-4ad9-baca-4fecb6a8b2b0" />  
 <img width="415" height="163" alt="image" src="https://github.com/user-attachments/assets/054980f7-3fa2-4e2e-821a-6b152d45a5c4" />  
   
