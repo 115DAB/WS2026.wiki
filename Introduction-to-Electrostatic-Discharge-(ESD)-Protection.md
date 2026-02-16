@@ -10,31 +10,40 @@ Environmentally, it is important to prevent the buildup of charge in a workplace
 
 ## ESD Classification
 ## Environment Controls
-The risk of ESD damage can be minimized by creating an environment where charge cannot accumulate. This approach works best when the device is in a controlled environment, like board fabrication or testing. In some situations, these controls may not be usable, such as portable devices or devices sold to consumers.
+The risk of ESD damage can be minimized by creating an environment with minimal charge accumulation. This approach works best when the device is in a controlled lab environment, such as board fabrication or testing. Any insulator can accumulate charge, making most regular tools and equipment ESD unsafe. To minimize risk, semi-conductive ESD equipment should be used in as many places as possible.
 ### Grounding Equipment
-Most ESD equipment function by grounding the device and person. They present a path to ground through high resistance, allowing for passive charge dissipation.
+Most ESD equipment function by grounding the device and person. They present a path to ground through high resistance, allowing for passive charge dissipation [1]. Low resistance paths, such as metal wires, should not be used to avoid electrocution.
 
 Table n. List of Grounding Equipment
-Equipment | Grounding Point
---|--
-ESD Wristband | Skin
-Smock | Clothing
-Conductive Table Mat or ESD table | Tools and devices
-Conductive Ground Mat | Shoes
-Conductive Foot strap | Skin
-ESD Chair | Clothing
-Grounded Soldering Station | Soldering Iron
+Equipment | Purpose
+-- | --
+Anti-static Wristband | A conductive wristband to ground skin.
+Smock | Conductive outer clothing that dissipates charge on cloth.
+Conductive Table Mat or Table | Table mat or table that grounds tools and devices placed on top.
+Conductive Ground Mat | A mat placed on the floor to ground shoes.
+ESD Shoes | Conductive shoes connect the ground mat to the body.
+ESD Chair | A conductive chair dissipates charge on cloth.
+Grounded Soldering Iron | Grounding ensures charge does not accumulate on soldering tips.
 
-### Humidity and Ionizers
-Humidity levels have a significant influence on the risk of ESD. High humidity increases the conductivity of air, allowing for greater charge dissipation. A relative humidity of 30% to 70% is recommended for ESD safe environments. If humidity is below 30% , additional equipment may be required.
+### Humidity
+Humidity level has a significant impact on the risk of ESD. High humidity increases the conductivity of air, allowing for passive charge dissipation. A relative humidity of 30% to 70% is recommended [1]. If humidity is below 30%, a humidifier may help.
 
-Humidifiers can directly increase humidity.
+### Air Ionizer
+Air ionizers blow positive and negative ions into the air, making the air highly conductive. This allows for significantly faster charge dissipation compared to air. Air ionizers must be well calibrated to ensure objects do not become charged. For highly sensitive devices, an ionizer should be used with caution as it can cause ESD damage.
+
+### Monitoring Equipment
+To ensure ESD equipment is functioning properly, monitoring devices exist.
+
+A continuous monitoring device alerts the user when a piece of equipment is not connected [2]. This is most commonly used for wristbands.
+
+Electrostatic field meter is a non-contact device used to measure static voltage [2]. This device is used to ensure no charges are present on objects.
+
 
 ### Storage
-ESD sensitive devices should be stored in specialized containers made for ESD. Typically, they are made of conductive plastic to dissipate charge.
+ESD sensitive devices should be stored in specialized containers made of conductive plastic. Typically, these containers come as boxes or bags.
 
-### Recommendations based on Severity
-A full set of ESD equipment can be expensive and inconvenient to use. Depending on the use case, device sensitivity, and risk tolerance, different equipment should be used. For low risk scenarios, an ESD wristband can suffice. For moderate risk, grounding equipment with proper humidity could work. In high risk situations, all equipment should be used.
+### Equipment and Severity
+A full set of ESD equipment can be expensive and inconvenient to use. Depending on various factors, including use case, device sensitivity, and risk tolerance, different equipment should be used. For low risk scenarios, an ESD wristband may suffice. In high risk situations, all equipment should be used.
 
 ## Circuit Based Controls
 
