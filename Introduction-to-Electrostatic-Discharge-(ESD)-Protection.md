@@ -47,20 +47,20 @@ C5 | 1000 - <1500V
 C6 | 1500 - <2000V
 C7 | >= 2000V
 
-**ESD damage is classified into three main groups.**
+### **ESD damage is classified into three main groups:**
 
 ### Catastrophic Damage
-The most explicitly damaging classification, catastrophic damage refers to any type of event which causes the affected device to be completely destroyed. This is usually caused by high energy ESD events, or lower energy discharge on a small integrated circuit. 
+The most explicitly damaging classification, catastrophic damage refers to any type of event which causes the affected device to be completely destroyed. This is usually caused by high energy ESD events, or lower energy discharge on a small integrated circuit [1]. 
 
 When a device is completely destroyed, completion of a project is completely halted, and measures need to be taken to prevent such occurences on the next production. This costs time and money to resolve.
 
 ### Parametric Failure
-A parametric failure is one that allows the device to function, however with incorrect behavior. This is most likely caused by medium level events which fail to affect the entire device.
+A parametric failure is one that allows the device to function, however with incorrect behavior. This is most likely caused by medium level events which fail to affect the entire device [1].
 
 These events can be detected easily and can be rectified to prevent future damage, as was the case for catastrophic damage. But still, money and time is lost due to these failures.
 
 ### Latent Failure
-Latent failures are failures which do not occur upon the initial ESD event, but rather after testing or even after being placed into use. These are usually caused by smaller discharges which are even harder to detect during testing.
+Latent failures are failures which do not occur upon the initial ESD event [1], but rather after testing or even after being placed into use. These are usually caused by smaller discharges which are even harder to detect during testing.
 
 
 ## Environment Controls
@@ -84,21 +84,21 @@ Grounded Soldering Iron | Grounding ensures charge does not accumulate on solder
 Humidity level has a significant impact on the risk of ESD. High humidity increases the conductivity of air, allowing for passive charge dissipation. A relative humidity of 30% to 70% is recommended [1]. If humidity is below 30%, a humidifier may help.
 
 ### Air Ionizer
-Air ionizers blow positive and negative ions into the air, making the air highly conductive. This allows for significantly faster charge dissipation compared to air. Air ionizers must be well calibrated to ensure objects do not become charged. For highly sensitive devices, an ionizer should be used with caution as it can cause ESD damage.
+Air ionizers blow positive and negative ions into the air, making the air highly conductive [2]. This allows for significantly faster charge dissipation compared to air. Air ionizers must be well calibrated to ensure objects do not become charged. For highly sensitive devices, an ionizer should be used with caution as it can cause ESD damage [1].
 
 ### Monitoring Equipment
 To ensure ESD equipment is functioning properly, monitoring devices exist.
 
 A continuous monitoring device alerts the user when a piece of equipment is not connected [2]. This is most commonly used for wristbands.
 
-Electrostatic field meter is a non-contact device used to measure static voltage [2]. This device is used to ensure no charges are present on objects.
+An electrostatic field meter is a non-contact device used to measure static voltage [2]. This device is used to ensure no charges are present on objects.
 
 
 ### Storage
 ESD sensitive devices should be stored in specialized containers made of conductive plastic. Typically, these containers come as boxes or bags.
 
 ### Equipment and Severity
-A full set of ESD equipment can be expensive and inconvenient to use. Depending on various factors, including use case, device sensitivity, and risk tolerance, different equipment should be used. For low risk scenarios, an ESD wristband may suffice. In high risk situations, all equipment should be used.
+A full set of ESD equipment can be expensive and inconvenient to use. Depending on various factors, including use case, device sensitivity, and risk tolerance, different equipment should be used. For low risk scenarios, an ESD wristband may suffice. In high risk situations, all equipment should be used [1].
 
 ## Circuit Based Controls
 
