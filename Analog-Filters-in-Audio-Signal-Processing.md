@@ -47,8 +47,8 @@ Below is the LC implementation of a HPF. The cutoff frequency equation is the sa
 
 $f_c = \frac{1}{2\pi\sqrt{LC}}$
 
-<img width="170" height="166" alt="Screenshot 2026-02-15 231859" src="https://github.com/user-attachments/assets/8ae4dd7d-7a52-44c5-8d05-b454bf921859" />
-<img width="326" height="299" alt="tech16-02b_ea" src="https://github.com/user-attachments/assets/b1e6c85f-8165-4c76-a542-7ccf6fc4682b" />
+<img width="368" height="213" alt="Screenshot 2026-02-15 231859" src="https://github.com/user-attachments/assets/8ae4dd7d-7a52-44c5-8d05-b454bf921859" />
+<img width="213" height="213" alt="tech16-02b_ea" src="https://github.com/user-attachments/assets/b1e6c85f-8165-4c76-a542-7ccf6fc4682b" />
 
 
 Bandpass Filter (BPF):
