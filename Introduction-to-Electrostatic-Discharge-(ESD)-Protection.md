@@ -14,6 +14,7 @@ ESD Sensitivity tells us the maximum voltage a device can handle in the case of 
 ### Human Body Model
 This model simulates a static discharge from a human body. Think of the shocks you feel from your finger after moving around on carpet. We model this by a 100 pF capacitor discharging through a 1500 ohm resistor to ground [1].
 
+Table 1. Voltage Levels for Human Body Model
 Class | Voltage Range
 -- | --
 0 | <250V
@@ -27,6 +28,7 @@ Class | Voltage Range
 ### Machine Model
 The machine model is modeled by a 200 pF capacitor discharging to ground directly, and models a low resistance case of the human body model [1].
 
+Table 2. Voltage Levels for Machine Model
 Class | Voltage Range
 -- | --
 M1 | <100V
@@ -37,6 +39,7 @@ M4 | >= 400V
 ### Charged Device Model
 This model considers the case where a device is charged and subsequently discharged through a single pin or connecter directly to ground [1].
 
+Table 3. Voltage Levels for Charged Device Model
 Class | Voltage Range
 -- | --
 C1 | <125V
@@ -70,7 +73,7 @@ The risk of ESD damage can be minimized by creating an environment with minimal 
 ### Grounding Equipment
 Most ESD equipment function by grounding the device and person. They present a path to ground through high resistance, allowing for passive charge dissipation [1]. Low resistance paths, such as metal wires, should not be used to avoid electrocution.
 
-Table n. List of Grounding Equipment
+Table 4. List of Grounding Equipment
 Equipment | Purpose
 -- | --
 Anti-static Wristband | A conductive wristband to ground skin.
@@ -111,4 +114,3 @@ A full set of ESD equipment can be expensive and inconvenient to use. Depending 
 [3] “EOS/ESD Fundamentals Part 1 | EOS/ESD Association, Inc.,” www.esda.org. https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/
 
 [‌4] “ESD Protection Layout Guide | Texas Instruments,” [www.ti.com](http://www.ti.com/). https://www.ti.com/lit/an/slva680a/slva680a.pdf?ts=1771177610834&ref_url=https%253A%252F%252Fwww.google.com%252F
-
