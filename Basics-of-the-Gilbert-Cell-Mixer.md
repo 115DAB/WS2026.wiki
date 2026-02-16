@@ -3,6 +3,7 @@
 </p>
 
 # I. Introduction
+The Gilbert Cell is an active RF mixer that performs frequency translation, or mixing, by multiplying two input signals. In a Gilbert Cell mixer, an input RF signal is multiplied with a Local Oscillator, outputting a signal that contains the sum and difference frequencies. This allows the signal to be up-converted for transmission or down-converted for reception. The symmetrical double-balanced mixer architecture cancels out the LO and RF signals at the output, suppressing even-order frequencies and common-mode noise. The Gilbert Cell is the fundamental building block for virtually all modern communication systems, such as cell phones, Bluetooth, and Wi-Fi. 
 
 
 # II. History
