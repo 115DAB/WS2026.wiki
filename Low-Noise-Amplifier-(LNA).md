@@ -12,24 +12,36 @@ Most low-noise amplifiers are designed for weak signals just above the system no
 ### Transmission Theory
 Every wire behaves like a transmission line if the frequency or the dimensions are high enough. A simple wire needs to be modeled with an inductor and a capacitor if lossless. Realistically, it is usually modeled with an inductor, a capacitor, and a resistor.
 
-<img width="471" height="277" alt="Figure_1" src="https://github.com/user-attachments/assets/d3f6bc63-a37a-4405-8bac-c8b94f16f8eb" />
-**Fig. 1. Transmission Line equivalence**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d3f6bc63-a37a-4405-8bac-c8b94f16f8eb" width="471" />
+</p>
+<p align="center"><b>Fig. 1.</b> Transmission Line equivalence</p>
 
 In radio-frequency (RF) engineering, **scattering parameters (S-parameters)** are used to characterize a system's efficiency.
 
-<img width="609" height="304" alt="Figure_2" src="https://github.com/user-attachments/assets/cc842cd7-6634-4a41-8b67-5327309a26d9" />
-**Fig. 2. Scattering Parameters Matrix Meaning**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/cc842cd7-6634-4a41-8b67-5327309a26d9" width="609" />
+</p>
+<p align="center"><b>Fig. 2.</b> Scattering Parameters Matrix Meaning</p>
 
 Noise in the circuit usually stems from the resistor and the transistor. Resistor noise is modeled as **thermal noise**, and the transistor is modeled using either **thermal** or **flicker noise**.
 
 Thermal noise induces random carrier motion, whereas flicker noise arises from charge-trapping material defects.
 
-<img width="584" height="166" alt="Figure_3" src="https://github.com/user-attachments/assets/3e768313-a393-4aa2-b925-9f3e10893260" />
-- **Fig. 3. Thermal Noise of Resistor**
-<img width="276" height="212" alt="Figure_4" src="https://github.com/user-attachments/assets/be3243af-81ed-4b79-9f30-410d12aa5c6c" />
-- **Fig. 4. Flicker Noise Current Source Parallel with MOSFET**
-<img width="301" height="240" alt="Figure_5" src="https://github.com/user-attachments/assets/13bddd6d-123d-48eb-a5b0-bd192cbe07eb" />
-- **Fig. 5. Flicker Noise Voltage Source in MOSFET Gate**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3e768313-a393-4aa2-b925-9f3e10893260" width="584" />
+</p>
+<p align="center"><b>Fig. 3.</b> Thermal Noise of Resistor</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/be3243af-81ed-4b79-9f30-410d12aa5c6c" width="276" />
+</p>
+<p align="center"><b>Fig. 4.</b> Flicker Noise Current Source Parallel with MOSFET</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/13bddd6d-123d-48eb-a5b0-bd192cbe07eb" width="301" />
+</p>
+<p align="center"><b>Fig. 5.</b> Flicker Noise Voltage Source in MOSFET Gate</p>
 
 In modern IC design, an active filter with a capacitor op-amp introduces too much noise. Instead, an **inductor** is used for low-noise output, but it is very expensive due to geometric constraints that are significantly larger than those of transistors and the second-order effort required to couple with other inductors.
 
@@ -40,8 +52,11 @@ In modern IC design, an active filter with a capacitor op-amp introduces too muc
 ### Noise Figure (NF)
 A low-noise input device is required. Due to this constraint, one device should dominate NF; therefore, there are only a limited number of topologies to choose from. Noise figure helps determine the efficiency of the amplifier design. Generally, a lower NF value indicates better performance.
 
-<img width="484" height="124" alt="EQ_1" src="https://github.com/user-attachments/assets/6fb8745b-2442-4d94-87cc-e45bbee8c5aa" />
-**Equ. 1. Noise-Parameter of Linear Noisy Two-Port**  
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6fb8745b-2442-4d94-87cc-e45bbee8c5aa" width="484" />
+</p>
+<p align="center"><b>Equ. 1.</b> Noise-Parameter of Linear Noisy Two-Port</p>
+
 **Noise Factor / F**
 \[
 F = \frac{\mathrm{SNR}_{in}}{\mathrm{SNR}_{out}}
@@ -80,8 +95,11 @@ If two signals of different fundamental frequencies \(f_1\) and \(f_2\) are adde
 ### Figure of Merit (FoM)
 Achieving low noise is trivial with increasing power consumption; therefore figure of merit (FoM) is employed to measure device performance.
 
-<img width="634" height="193" alt="EQ_2" src="https://github.com/user-attachments/assets/2cf71277-bb5e-4e17-9cc9-da11c4338635" />
-**Equ. 2. Figure of Merit**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2cf71277-bb5e-4e17-9cc9-da11c4338635" width="634" />
+</p>
+<p align="center"><b>Equ. 2.</b> Figure of Merit</p>
+
 - **G:** Gain of device  
 - **IIP3:** Input-Referred 3rd Order Intercept Point (measure linearity)  
 - **F − 1:** Excess noise factor  
@@ -97,14 +115,20 @@ The LNA must match the input device to prevent reflections, per transmission-lin
 ### Stability
 LNA interfaces with real-world elements; it must remain stable with any source impedance and all frequencies. Impedance matching is very important because, according to transmission line theory, reflections can corrupt the incoming signal. The standard of LNA load should be **50 Ω** to match the transmission line.
 
-<img width="303" height="146" alt="EQ_3" src="https://github.com/user-attachments/assets/bee71650-55de-4b11-90fd-82f091564622" />
-**Equ. 3. S11 or Input Return Loss**  
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/bee71650-55de-4b11-90fd-82f091564622" width="303" />
+</p>
+<p align="center"><b>Equ. 3.</b> S11 or Input Return Loss</p>
+
 \(Z_{in}\) should equal \(R_0\), so no reflection.
 
 **Stern Factor to measure stability:**
 
-<img width="957" height="141" alt="EQ_4" src="https://github.com/user-attachments/assets/1dbc7fce-24cd-4774-a2c8-6a5c4eb7743e" />
-**Equ. 4. Stern Factor**  
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1dbc7fce-24cd-4774-a2c8-6a5c4eb7743e" width="957" />
+</p>
+<p align="center"><b>Equ. 4.</b> Stern Factor</p>
+
 If \(K > 1\) and \(|\Delta| < 1\), the amplifier is **unconditionally stable**. Stable means it will not oscillate.
 
 ---
@@ -122,11 +146,15 @@ The device should have minimum power consumption, but there is a trade-off betwe
 ## Topology
 
 ### Common Base / Common Gate with Inductive Load
-<img width="602" height="467" alt="Figure_6" src="https://github.com/user-attachments/assets/377ed21d-74b0-45ed-996a-646e240d3fbf" />
-**Fig. 6. Common Base/Common Gate with Inductive Load**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/377ed21d-74b0-45ed-996a-646e240d3fbf" width="602" />
+</p>
+<p align="center"><b>Fig. 6.</b> Common Base/Common Gate with Inductive Load</p>
 
-<img width="577" height="224" alt="EQ_5" src="https://github.com/user-attachments/assets/5329948b-3b5a-4c65-888d-479454d86425" />
-**Equ. 5. Noise Factor**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5329948b-3b5a-4c65-888d-479454d86425" width="577" />
+</p>
+<p align="center"><b>Equ. 5.</b> Noise Factor</p>
 
 **Pros:**
 - Broadband input matches with \(1/g_m = 50\ \Omega\)  
@@ -147,10 +175,15 @@ The device should have minimum power consumption, but there is a trade-off betwe
 ---
 
 ### Common Source / Common Emitter with Inductive Degeneration
-<img width="532" height="458" alt="Figure_7" src="https://github.com/user-attachments/assets/1bd77f99-ad8a-43b0-8cc7-0d557e217aae" />
-**Fig. 7. Common Source/Common Emitter with Inductive degeneration**
-<img width="418" height="135" alt="EQ_6" src="https://github.com/user-attachments/assets/824a6a8e-70ea-4307-8604-2432f530dbb6" />
-**Equ. 6. NF of Common Source/Common**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1bd77f99-ad8a-43b0-8cc7-0d557e217aae" width="532" />
+</p>
+<p align="center"><b>Fig. 7.</b> Common Source/Common Emitter with Inductive degeneration</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/824a6a8e-70ea-4307-8604-2432f530dbb6" width="418" />
+</p>
+<p align="center"><b>Equ. 6.</b> NF of Common Source/Common</p>
 
 This topology load is tuned at the band to match the input network.
 
@@ -172,10 +205,15 @@ This topology load is tuned at the band to match the input network.
 ---
 
 ### Common Source with Cascode (L or Transformer Feedback)
-<img width="506" height="461" alt="Figure_8" src="https://github.com/user-attachments/assets/6a99056c-7ef7-455a-bffe-32ab6f84b7eb" />
-**Fig. 8. Common Source with Cascode (L or xfmr feedback)**
-<img width="506" height="118" alt="EQ_7" src="https://github.com/user-attachments/assets/86ae3b58-f397-4b8c-a8c3-f4ac92014122" />
-**Equ. 7. Noise Figure**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6a99056c-7ef7-455a-bffe-32ab6f84b7eb" width="506" />
+</p>
+<p align="center"><b>Fig. 8.</b> Common Source with Cascode (L or xfmr feedback)</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/86ae3b58-f397-4b8c-a8c3-f4ac92014122" width="506" />
+</p>
+<p align="center"><b>Equ. 7.</b> Noise Figure</p>
 
 This topology is similar to CS/CB but adds a cascode stage to increase gain and consumes more power.
 
@@ -199,8 +237,10 @@ This topology is similar to CS/CB but adds a cascode stage to increase gain and 
 ---
 
 ### Additional Topologies
-<img width="534" height="142" alt="Figure_9" src="https://github.com/user-attachments/assets/4876d822-90dc-4b5a-933d-e56295152457" />
-**Fig. 9. Noise Figure**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4876d822-90dc-4b5a-933d-e56295152457" width="534" />
+</p>
+<p align="center"><b>Fig. 9.</b> Noise Figure</p>
 
 **Future addition:**  
 There are other topologies, such as broadband topologies, including **noise-cancelling** and **reactance-cancelling** LNAs. There is also a way to design an LNA.
@@ -225,10 +265,6 @@ As discussed, Low Noise Amplifier design is critical in any application due to i
 A LNA’s performance is determined by a combination of noise figure, gain, linearity, input matching, stability, bandwidth, and power. On one hand, the noise figure measures how well the LNA suppresses SNR. On the other hand, the LNA must also present sufficient gain to diminish the noise contribution of future blocks. Input matching is also principal in avoiding reflections and ensuring unconditional stability to prevent oscillations.
 
 The topologies mentioned above address these various tradeoffs. For example, common-gate stages have higher noise figure and power but provide stability and matching whereas inductively degenerated common-source LNAs are narrowband and sensitive to parasitics but have low noise figure and high gain. LNA design is dependent on the application and the environment with which it operates.
-
----
-
-
 
 ---
 
