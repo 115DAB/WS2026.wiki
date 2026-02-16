@@ -31,6 +31,42 @@ The point between the passband frequency range and attenuated frequency range is
 The rate at which attenuation increases past cutoff frequency is determined by the order of the filter. The order of a filter can be determined by the number of energy storing components (capacitors or inductors) or by analyzing the denominator of the transfer function.  Frequency roll off increases by 20 dB/decade per order.  Consequently, first order filters, such as an RL circuit, have a gradual frequency roll off, while higher order filters, such as an RLC circuit, have a steeper roll off.
 
 ## Passive LC Filters
+Early filters were first developed with a focus towards telecommunication applications. Before op-amps were widely used, passive filters using resistors, capacitors, and inductors were the only way to shape the frequency response. A first order filter would have one energy storing element (Capacitor or Inductor) and as result have 20 dB/decade roll off. LC filters have two energy storing elements so they have a 40 dB/decade roll off which lends itself better for cutting off desired frequencies. The ideal second order LC filters discussed in this section act as the building blocks for more complex higher order filters.
+
+Low Pass Filter (LPF):
+Below is an LC implementation of a LPF. The cutoff frequency fc represents the frequency at which the gain is -3dB which corresponds to the “knee” of the bend in the frequency response. It is the same as the resonant frequency of the LC circuit. Before the cutoff frequency is the pass band and after it is the stopband.
+
+$f_c = \frac{1}{2\pi\sqrt{LC}}$
+
+<img width="213" height="123" alt="Screenshot 2026-02-15 231720" src="https://github.com/user-attachments/assets/a29035d6-cb34-4e7b-86d3-1102755ebb27" />
+<img width="326" height="299" alt="tech16-01b_ea" src="https://github.com/user-attachments/assets/cfbac791-aca2-4820-8eb6-a7c1876fc69d" />
+
+
+High Pass Filter (HPF):
+Below is the LC implementation of a HPF. The cutoff frequency equation is the same but unlike the LPF, before the cutoff frequency is the stopband and after it is the pass band.
+
+$f_c = \frac{1}{2\pi\sqrt{LC}}$
+
+<img width="170" height="166" alt="Screenshot 2026-02-15 231859" src="https://github.com/user-attachments/assets/8ae4dd7d-7a52-44c5-8d05-b454bf921859" />
+<img width="326" height="299" alt="tech16-02b_ea" src="https://github.com/user-attachments/assets/b1e6c85f-8165-4c76-a542-7ccf6fc4682b" />
+
+
+Bandpass Filter (BPF):
+A bandpass filter can be constructed from cascading LPF and HPF or with other more complex configurations.
+
+<img width="326" height="266" alt="tech16-03b_ea" src="https://github.com/user-attachments/assets/53410012-da2d-4fb7-bfda-6618ed64113f" />
+
+
+LC Ladder Topology:
+To get a steeper attenuation than that of a second-order filter we can implement an LC ladder filter. LC Ladder filters are composed of LC filter sections cascaded. 
+
+<img width="385" height="131" alt="download" src="https://github.com/user-attachments/assets/6ab2f8d5-5a2b-4e79-acff-b342f8240df0" />
+
+
+
+Advantages and Disadvantages:
+The benefits of passive filters are that they don’t consume any power. They are passive so you don’t need to design a power supply for them. Another benefit is that they can handle higher power relative to active circuits which op-amps have max rating. The disadvantages are that high quality capacitors and inductors in higher order topologies take up more space and cost more than active alternatives. On top of that they are highly sensitive to impedance variation in the load, source, and components. 
+
 
 ## Active RC Filters
 
