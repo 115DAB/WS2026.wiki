@@ -25,6 +25,7 @@ Filters are classified based on the shape of their magnitude response on a Bode 
 Figure 2: ( a ) Low Pass Filter, ( b ) High Pass filter, ( c ) Band Pass Filter 
 Fundamentals of Electric Circuits Fifth Edition Charles K. Alexander | Matthew n. o. Sadiku
 
+
 The point between the passband frequency range and attenuated frequency range is defined by the filter's cutoff frequency. This is the frequency where the magnitude of the transfer function drops by 3 dB from the passband magnitude, which corresponds to 70.7% of the passband amplitude.
 
 The rate at which attenuation increases past cutoff frequency is determined by the order of the filter. The order of a filter can be determined by the number of energy storing components (capacitors or inductors) or by analyzing the denominator of the transfer function.  Frequency roll off increases by 20 dB/decade per order.  Consequently, first order filters, such as an RL circuit, have a gradual frequency roll off, while higher order filters, such as an RLC circuit, have a steeper roll off.
