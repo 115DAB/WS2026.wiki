@@ -31,7 +31,7 @@ One of the earliest examples of this is the Widlar current mirror, which is usua
 
 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Widlar_Patent.PNG/1280px-Widlar_Patent.PNG">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Widlar_Patent.PNG/1280px-Widlar_Patent.PNG" height="280">
 </p>
 
 <p align="center">
@@ -59,7 +59,7 @@ As a result of this, modern analog and mixed signal priorities have shifted grea
 The need for reliable operation at low power has driven serious innovation in current reference design. A hot spot for this as previously mentioned, is reduction of voltage headroom requirements. Bandgap reference circuits typically require ~1.2V which is extremely incompatible with modern low voltage systems. To address this, designers have developed sub bandgap and low headroom reference architectures that are capable of operation significantly below 1V [3]. 
 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Bandgap-reference.svg/1280px-Bandgap-reference.svg.png" >
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Bandgap-reference.svg/1280px-Bandgap-reference.svg.png" height="280" >
 </p>
 
 <p align="center">
