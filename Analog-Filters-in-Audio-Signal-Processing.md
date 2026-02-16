@@ -101,3 +101,7 @@ https://www.guitarpedalx.com/news/gpx-blog/the-key-pedal-enclosure-sizes-you-are
 [5] https://kolegite.com/EE_library/books_and_lectures/%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%B8%D0%BA%D0%B0/_Charles%20Alexander%2C%20Matthew%20Sadiku-Fundamentals%20of%20Electric%20Circuits-McGraw-Hill%20Science_Engineering_Math%20%282012%29.pdf
 
 [6] https://en.wikipedia.org/wiki/Analogue_filter
+
+[7] https://industrial.panasonic.com/ww/ds/ss/technical/b4
+
+[8] https://industrial.panasonic.com/ww/ds/ss/technical/b4
