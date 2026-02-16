@@ -16,7 +16,7 @@ With the invasion of photolithography and the introduction of commercial transis
 </p>
 
 <p align="center">
-  <em> Drawing of Weston standard Cell from the original US patent.
+  <em>Figure 1: Drawing of Weston standard Cell from the original US patent.
   Source: <a href="https://commons.wikimedia.org/wiki/File:Westoncell_Volt.png">Wikimedia Commons</a></em>
 </p>
 
@@ -35,7 +35,7 @@ One of the earliest examples of this is the Widlar current mirror, which is usua
 </p>
 
 <p align="center">
-  <em>Widlar current source patent diagram
+  <em>Figure 2:Widlar current source patent diagram
   <a href="https://commons.wikimedia.org/wiki/File:Widlar_Patent.PNG">Wikimedia Commons</a></em>
 </p>
 
@@ -63,7 +63,7 @@ The need for reliable operation at low power has driven serious innovation in cu
 </p>
 
 <p align="center">
-  <em>Brokaw bandgap reference cell theory — 
+  <em>Figure 3:Bandgap voltage reference
   <a href="https://commons.wikimedia.org/wiki/File:Brokaw_cell_theory.gif">Wikimedia Commons</a></em>
 </p>
 
