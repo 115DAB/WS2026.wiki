@@ -5,11 +5,9 @@ The 555 timer was developed by Swiss engineer Hans Camenzind for a Signetics pro
 
 During the 1970 recession, Signetics had cut off more than half their staff and halted development of the PLL. However, to avoid a salary cut Camenzind had negotiated to work independently to reshape his oscillator design into a broadly applicable timing device, which we now know as the 555 Timer. When Camenzind had originally pitched his idea, the engineering department had dismissed his concept; claiming that similar timing systems were already possible using existing components. However, the marking manager, Art Fury had recognized the potential that others overlooked, and his support kept the project alive.
 
-sources: https://www.eetimes.com/hans-camenzind-555-timer-inventor-dies/
-https://spectrum.ieee.org/25-microchips-that-shook-the-world
 ### Designing Refinements
 Originally, the 555 Timer required 9 pins, however in the summer of 1971, Camenzind had a breakthrough, switching out the constant current source required for a basic resistor. Doing so had trimmed the number of pins required from 9 to 8; thus fitting in the standard 8-pin DIP package. By October of 1971, the final prototypes were completed, and the chip was released under two versions: NE555 for the plastic package, and SE555 for the metal package. After being released to the public, it was an immediate hit, and by 1972, production had spread across 12 different firms.
-https://ieeexplore.ieee.org/document/619384
+
 ### The "555" Naming Myth
 Despite popular thought, the name "555" doesn't come from the three 5 kΩ resistors used in the internal voltage divider. Camenzind later stated that the name came from the marketing manager, Art Fury. The digits 555 stuck by chance, since Fury thought that 555 was a memorable number that would be memorable and sell well. 
 ## Internal Architecture
@@ -19,8 +17,6 @@ source: https://www.ti.com/lit/ds/symlink/ne555.pdf
 talk about the circuit itself; what its made of
 ## Pin Configuration
 <img width="575" height="339" alt="image" src="https://github.com/user-attachments/assets/6b54ced8-a640-4cf1-b4fc-01313e2dac67" />  
-
-source: https://www.ti.com/lit/ds/symlink/ne555.pdf  
 
 Here, we will talk about the 8-pin DIP package, since it is the more common version of the IC. 
 
@@ -193,10 +189,10 @@ In conclusion, bistable mode turns the 555 timer into a simple flip-flop. It has
 ## Non-Ideal Characteristics
 Some non-idealities of the 555 timer include generation of noise and limited frequency ranges for some models. For high precision use-cases, there is noise and distortion. It can additionally be inaccurate for longer periods of time.
 These issues can be mitigated by using matched resistors and capacitors for more accurate timing, using capacitors at the power and ground pin if it is unused to reduce noise, and using general techniques like using short leads.  
-sources:[ https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp](https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp)
+
 ## Variants of the Timer
 The most popular device is the standard NE555, which operates from 4.5 to 15V, suitable for all modes of operation. There are CMOS versions, ICL7555, TLC555, which use less power, operating at lower voltages, down to 2V, making them useful for portable applications. Two 555 timers are combined in the 556, which uses a 14-pin package, and four can be found in the 558 timer, with a 16-pin package. More robust versions are built to withstand vibration, different temperatures, and expected interference.  
-sources:[ https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp](https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp)
+
 ## Practical Applications and Example Circuits
 The 555 timer can be used as a continually operating oscillator in the astable mode, a single pulse output in monostable mode, or as a latch in bistable mode.
 Oscillators are used for timing, general-use pulse generation, pulse-width modulation (PWM), and tone generators. This mode of operation also allows for analog-to-digital conversion. A specific resistance or voltage can be converted into a digital value by generation of a pulse with a certain width based on the value of the component, which can be extended into sensing temperature changes through resistor voltage.
@@ -208,9 +204,18 @@ A fourth use is when it is used as a Schmitt trigger, which converts an analog i
 <img width="415" height="163" alt="image" src="https://github.com/user-attachments/assets/054980f7-3fa2-4e2e-821a-6b152d45a5c4" />  
   
 This example circuit creates an oscillating output at pin 3 connected to an LED. We can adjust R2 and the 470k resistor to alter the timing of the oscillation.  
-sources:[ https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp](https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp)
-https://www.circuits-diy.com/led-flasher-circuit-using-555-timer/
 
 --
 
 # References
+[1] P. Clarke, "Hans Camenzind, 555 timer inventor, dies," EE Times, Aug. 15, 2012. [Online]. Available: https://www.eetimes.com/hans-camenzind-555-timer-inventor-dies/  
+  
+[2] B. Sweetman et al., "25 Microchips That Shook the World," IEEE Spectrum, May 1, 2009. [Online]. Available: https://spectrum.ieee.org/25-microchips-that-shook-the-world  
+  
+[3] H. Camenzind, "Redesigning the 555 timer," IEEE Spectrum, vol. 34, no. 9, pp. 80-85, Sept. 1997, doi: 10.1109/6.619384.  
+  
+[4] Texas Instruments, "NE555 Precision Timers," NE555 datasheet, Sept. 1973 [Revised June 2024]. [Online]. Available: https://www.ti.com/lit/ds/symlink/ne555.pdf  
+  
+[5] IC Components, "Timing Integrated Circuit: Design, Operating Modes and Parameters," IC Components Blog, Jan. 12, 2024. [Online]. Available: https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp  
+  
+[6] "LED Flasher Circuit using 555 Timer," Circuits DIY, Aug. 31, 2023. [Online]. Available: https://www.circuits-diy.com/led-flasher-circuit-using-555-timer/  
