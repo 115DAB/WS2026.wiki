@@ -95,9 +95,26 @@ While the symmetric nature of the double-balanced Gilbert Cell has the ideal cha
 
 # V. Key Performance Metrics
 ## A. Conversion Gain
+Conversion gain is the ratio of the desired intermediate frequency (IF) output amplitude to the radio frequency (RF) input amplitude. Instead of having conversion loss like passive mixers, the Gilbert cell is an active mixer, typically providing gain. For the basic BJT Gilbert Cell, the voltage conversion gain is approximately: 
+<p align="center">
+  $$A_v = \frac{2}{\pi} g_m R_L$$
+</p>
+
+Higher gain reduces the noise of the next stages, but can limit linearity. [10]
+
 ## B. Linearity
+The linearity of the Gilbert Cell is mainly defined by the 1dB compression point. The 1dB Compression Point is the input power level where the output power level drops 1dB. Signals that exceed this level are subject to clipping, causing severe distortion. This metric defines how much headroom the mixer has. [11]
+
 ## C. Noise Figure
+The Noise Figure is defined as the degradation of the signal-to-noise ratio (SNR): 
+<p align="center">
+  $$NF = \frac{SNR_{in}}{SNR_{out}}$$
+</p>
+
+The DSB Noise Figure includes noise from the signal band and the image band. The SSB Noise Figure filters out the image band noise. This results in an NF that is slightly higher than the DSB Noise Figure. For this reason, the DSB NF is commonly cited in datasheets because it appears lower, making the mixer look more effective. Switching the quad transistor also generates noise, called the Flicker Noise. Taking this noise into account is critical in Direct Conversion Receivers and CMOS implementations. [12]
+
 ## D. Power Consumption vs. Headroom
+The Gilbert Cell stacks three layers of active devices: The current source, the RF pair, and the switching quad. This feeds into a subsequent load. Maintaining high linearity usually conflicts with modern low-power and voltage requirements. [13]
 
 # VI. Modern Applications
 ## A. Direct Conversion Receivers
@@ -129,7 +146,7 @@ New research proposes the use of Gilbert Mixers as a reconfigurable block used i
 The Gilbert Cell Mixer is still the foundation of the contemporary RF integrated circuit design. With its two-sided architecture, it provides better port-port isolation and even-order distortion suppression than many other topologies. While the move to deep submicron technologies in the manufacturing of these chips has presented some challenging issues in terms of restricted headroom for voltage and susceptibility to flicker noise in Direct Conversion Receivers, the topology has proven to be very adaptable. The folded Gilbert Cell and the strategic utilization of PMOS switching pairs are innovations that can be used to address these limitations and balance the gain, linearity, and noise performance trade-offs. With wireless standards ever moving towards software-defined and wideband systems, the Gilbert Cell can combine high integration with strong performance, which will make it a key building block in the next generation of communication architecture.
 
 
-### Word Count: ####
+### Word Count: 1775
 
 # References
 [1] G. Piccinni, G. Avitabile, G. Coviello and C. Talarico, "Gilbert cell mixer design based on a novel systematic approach for nanoscale technologies," 2017 IEEE 18th Wireless and Microwave Technology Conference (WAMICON), Cocoa Beach, FL, USA, 2017, pp. 1-4, 
