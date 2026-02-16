@@ -63,4 +63,3 @@ IC development not only involves circuit design and optimization, but also requi
 9. https://en.wikipedia.org/wiki/Integrated_circuit_packaging
 10. EEM216A Packaging, Dejan Markovic
 11. https://www.samaterials.com/blog/thermal-management-materials-for-electronic-packaging.html
-
