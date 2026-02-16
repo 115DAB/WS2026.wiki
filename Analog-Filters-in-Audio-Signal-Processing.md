@@ -13,6 +13,22 @@ An example of an audio signal chain, at which filters would be included in the â
 
 ## Fundamentals of Analog Filters
 
+Analog filters are electronic circuits that process continuous time signals by passing desired frequencies and attenuating others. These filters can be modeled as linear time invariant (LTI) systems, which relate an input signal to an output signal. In analog filter applications, these inputs and outputs are current or voltage continuous time signals. The behavior of these LTI systems is characterized by a transfer function, which defines the ratio of its output to input in the frequency domain. It allows us to see how the system responds as we vary frequency. For example the following represents the voltage gain transfer function which could be used to find the optimal operating frequency.
+
+<img width="586" height="93" alt="image" src="https://github.com/user-attachments/assets/7f7f2ce1-5fdd-42f7-8c9b-c5039d5ac42c" />
+
+The frequency response of the transfer function has a characteristic shape that can be visualized by creating a Bode plot. A Bode plot graphs the magnitude (in decibel scale dB) and phase (in degrees) of the transfer function versus frequency.
+
+Filters are classified based on the shape of their magnitude response on a Bode plot. Three common types are the low-pass filter, high-pass filter and band-pass filter. The low-pass filter passes low frequencies and attenuates high frequencies. The high-pass filter passes high frequencies and attenuates low frequencies. The band-pass filter passes a selected range of frequencies while attenuating all others. Figure 2a, 2b, and 2c represent the ideal simplified bode plot for the LPF, HFP, and BPF. These frequencies that experience minimal (or ideally zero) attenuation make up the passband region.
+
+<img width="1074" height="274" alt="image" src="https://github.com/user-attachments/assets/529d1ae4-baaf-47c8-8e30-02fc3c4d2a91" />
+Figure 2: ( a ) Low Pass Filter, ( b ) High Pass filter, ( c ) Band Pass Filter 
+Fundamentals of Electric Circuits Fifth Edition Charles K. Alexander | Matthew n. o. Sadiku
+
+The point between the passband frequency range and attenuated frequency range is defined by the filter's cutoff frequency. This is the frequency where the magnitude of the transfer function drops by 3 dB from the passband magnitude, which corresponds to 70.7% of the passband amplitude.
+
+The rate at which attenuation increases past cutoff frequency is determined by the order of the filter. The order of a filter can be determined by the number of energy storing components (capacitors or inductors) or by analyzing the denominator of the transfer function.  Frequency roll off increases by 20 dB/decade per order.  Consequently, first order filters, such as an RL circuit, have a gradual frequency roll off, while higher order filters, such as an RLC circuit, have a steeper roll off.
+
 ## Passive LC Filters
 
 ## Active RC Filters
@@ -33,5 +49,18 @@ However, passive LC filters are still used in applications such as power supply 
 This is an EQ250 Stereo Parametric Equalizer. Similar analog EQ modules include tunable filter shapes that apply to various frequency ranges. This module can apply up to 5 filters, while others may apply more or less. Similar analog modules are used in mixing consoles as well as synthesizers. (https://www.soundskulptor.com/en/eq-s/52-eq250-stereo-parametric-equalizer-for-500-series.html) 
 
 ## Conclusion and Future Extensions
+Analog filters play a crucial role in audio engineering, where engineers utilize different types of filters (LPF, HPF, BPF, etc.) of varying orders, implemented as active or passive circuits, to help shape signals as desired. Whether used in audio processing or power applications, analog filters enable manipulation of amplification or frequency rejection and its behavior can be visualized with the use of the filter's Bode plot. 
 
 ## References
+[1] https://www.soundonsound.com/sound-advice/eq-what-do-all-those-knobs-do 
+
+[2] https://electro-music.com/wiki/pmwiki.php?n=Schematics.FourPoleLowpassFilter 
+https://www.guitarpedalx.com/news/gpx-blog/the-key-pedal-enclosure-sizes-you-are-most-likely-to-encounter 
+
+[3] https://www.svsound.com/blogs/speaker-setup-and-tuning/what-is-a-speaker-crossover-and-why-does-it-matter-to-sound-quality?srsltid=AfmBOopbmq6V_kYaLXvse_SGWMtdq30I9DYv3x8i_s61CINNEatWiKl_ 
+
+[4] https://www.edmprod.com/audio-filters/ 
+
+[5] https://kolegite.com/EE_library/books_and_lectures/%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%B8%D0%BA%D0%B0/_Charles%20Alexander%2C%20Matthew%20Sadiku-Fundamentals%20of%20Electric%20Circuits-McGraw-Hill%20Science_Engineering_Math%20%282012%29.pdf
+
+[6] https://en.wikipedia.org/wiki/Analogue_filter
