@@ -58,16 +58,7 @@ As a result of this, modern analog and mixed signal priorities have shifted grea
 
 The need for reliable operation at low power has driven serious innovation in current reference design. A hot spot for this as previously mentioned, is reduction of voltage headroom requirements. Bandgap reference circuits typically require ~1.2V which is extremely incompatible with modern low voltage systems. To address this, designers have developed sub bandgap and low headroom reference architectures that are capable of operation significantly below 1V [3]. 
 
-<p align="center">
-  <span style="background-color:white; padding:12px; display:inline-block;">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Bandgap-reference.svg/1280px-Bandgap-reference.svg.png" height="300">
-  </span>
-</p>
-
-<p align="center">
-  <em>Bandgap reference principle — 
-  <a href="https://commons.wikimedia.org/wiki/File:Bandgap-reference.svg">Wikimedia Commons</a></em>
-</p>
+//Image//
 
 
 Temperature compensation techniques have also made bounds forwards. Classical references relied on first order cancellation of temperature effects, but modern day designs incorporate complex curvature or additional compensation networks to improve the overall stability and performance across vast temperature ranges. These methods increase circuit complexity, they make up for it by allowing virtually no temperature drift. 
