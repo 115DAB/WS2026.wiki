@@ -81,7 +81,16 @@ In Direct Conversion Receivers (DCR), the RF signal is directly mixed to baseban
 </em>
 </p>
 
+To overcome this, designs commonly use PMOS transistors for the switching stage in a folded topology. The PMOS devices have less native flicker noise than NMOS, and the folded structure enables biasing the device at currents close to zero, which greatly suppresses 1/f noise contribution [15].
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/cda92f66-1fe8-4c9e-a066-2654e1759ea8" width="300" alt="Cap">
+  <br>
+  <em>Figure 8: Waveforms resulting from a square-wave LO: (a) voltage at tail, (b) capacitance current, and (c) output current, indicates Indirect Flicker Noise Mechanism
+</em>
+</p>
 ## C. Transistor Mismatch
+While the symmetric nature of the double-balanced Gilbert Cell has the ideal characteristic of suppressing even-order distortion and common-mode noise, physical device imperfections limit this performance. Mismatches in the threshold voltage (Vth) or physical dimensions (W/L) of the switching transistors cause an equivalent input DC offset voltage [13]. This offset effectively unbalances the mixer, and low-frequency flicker noise from the transconductance stage, which should ideally be upconverted to the LO frequency, is allowed to "leak" directly to the baseband output [13]. This leakage may result in the Signal-to-Noise Ratio (SNR) degradation in Zero-IF systems, and this is why careful layout matching is required, and often folded topologies must be used, to reduce the switch bias currents [15].
 
 # V. Modern Applications
 ## A. Direct Conversion Receivers
