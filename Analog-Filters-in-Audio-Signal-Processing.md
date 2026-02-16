@@ -38,8 +38,8 @@ Below is an LC implementation of a LPF. The cutoff frequency fc represents the f
 
 $f_c = \frac{1}{2\pi\sqrt{LC}}$
 
-<img width="213" height="123" alt="Screenshot 2026-02-15 231720" src="https://github.com/user-attachments/assets/a29035d6-cb34-4e7b-86d3-1102755ebb27" />
-<img width="326" height="299" alt="tech16-01b_ea" src="https://github.com/user-attachments/assets/cfbac791-aca2-4820-8eb6-a7c1876fc69d" />
+<img width="368" height="213" alt="Screenshot 2026-02-15 231720" src="https://github.com/user-attachments/assets/a29035d6-cb34-4e7b-86d3-1102755ebb27" />
+<img width="213" height="213" alt="tech16-01b_ea" src="https://github.com/user-attachments/assets/cfbac791-aca2-4820-8eb6-a7c1876fc69d" />
 
 
 High Pass Filter (HPF):
