@@ -115,7 +115,7 @@ $\frac{dV_{BE}}{dT}≈ -2 mV/C°$
 </p>
 This change disarranges the balance of the input transistor pair and the offset voltage (VOS) drifts with temperature. The offset drift can be expressed as: 
 <p align="center">
-$\frac(dV_{OS}}{dT}$ (μVC°)
+$\frac{dV_{OS}}{dT}$ (μVC°)
 </p>
 If the temperature changes by ΔT, the change in offset voltage can be expressed as: 
 <p align="center">
@@ -127,7 +127,7 @@ $ΔV_{out} = (A_y)(ΔV_{OS})$
 </p>
 Since the input bias current increases through temperature, produces extra voltage error across input resistors: 
 <p align="center">
-$V_{error} = I_BR
+$V_{error} = I_BR$
 </p>
 For that reason, temperature differences can cause drift in both offset voltage and bias current, which leads to amplified output errors in high-gain configurations. 
 
