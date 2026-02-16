@@ -12,14 +12,14 @@ As semiconductor physics developed, the first P-N based reference was introduced
 
 With the invasion of photolithography and the introduction of commercial transistors JFETs and MOSFETs were developed. Soon came monolithic amplifiers and voltage ICs from the designs of Robert J.Widlar using precision current references, although the products still cost around 50$ and were hard to manufacture. Then the final milestone covered in this history section was reached, when in 1969 Widlar and National Semiconductor released the first bandgap-based reference which was a major shift in the industry and helped in the development of monolithic A/D and D/A converters.[6] 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Westoncell_Volt.png" height ="180">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Westoncell_Volt.png" height ="240">
 </p>
 
 <p align="center">
-  <em>Weston Cell standard voltage reference.  
+  <em> Drawing of Weston standard Cell from the original US patent.
   Source: <a href="https://commons.wikimedia.org/wiki/File:Westoncell_Volt.png">Wikimedia Commons</a></em>
 </p>
-Figure 1: Drawing of Weston standard Cell from the original US patent.
+
  
 
 
@@ -63,7 +63,7 @@ An important and very relevant application of current mirrors is their critical 
 To meet these harsh requirements, designers virtually always start their designs in the subthreshold domain. Circuit operation taking place in the nanoampere or picoampere range being fed extremely important data, consuming extremely low power. In many of these biomedical applications, current mirrors are used to bias amplifiers, sensor interfaces, or analog to digital converters that view extremely small signals coming from the patient. Any drift or interference can potentially affect the data provided by the patient leading to an incorrect differential diagnosis. Things such as electrocardiograms need to be precise 100% of the time, as an incorrect set of data from a faulty current mirror can have serious complications for the treatment of the patient.
 
 
-## **Conclusions and References**
+## **Conclusions **
 
 Current references remain fundamental building blocks of analog design. Older, classical architectures like the Widlar mirror have shown us effective methods for stable current, but are no longer used in the modern era. 
 
@@ -71,6 +71,7 @@ The continued shrinking of supply voltages and growing importance of efficiency 
 
 As integrated circuits move towards lower and lower power, current reference design becomes increasingly important, balancing device fabrication, circuit topology, and layout to achieve desired performance. 
 
+## **References **
 [1] B. Razavi, *Design of Analog CMOS Integrated Circuits*. McGraw-Hill.
 
 [2] D. Johns and K. Martin, *Analog Integrated Circuit Design*. Wiley.
