@@ -103,5 +103,11 @@ A full set of ESD equipment can be expensive and inconvenient to use. Depending 
 ## Circuit Based Controls
 
 ## References
+[1] “WORKMANSHIP MANUAL FOR ELECTROSTATIC DISCHARGE CONTROL,” NASA, National Aeronautics and Space Administration Washington, DC 20546, Accessed: Feb. 15, 2026. [Online]. Available: https://standards.nasa.gov/standard/NASA/NASA-HDBK-873921
 
+[2] “A Complete Guide to ESD Protection,” uk.rs-online.com. https://uk.rs-online.com/web/content/discovery/ideas-and-advice/esd-protection-guide
+
+[3] “EOS/ESD Fundamentals Part 1 | EOS/ESD Association, Inc.,” www.esda.org. https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/
+
+[‌4] “ESD Protection Layout Guide | Texas Instruments,” [www.ti.com](http://www.ti.com/). https://www.ti.com/lit/an/slva680a/slva680a.pdf?ts=1771177610834&ref_url=https%253A%252F%252Fwww.google.com%252F
 
