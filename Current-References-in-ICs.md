@@ -58,7 +58,14 @@ As a result of this, modern analog and mixed signal priorities have shifted grea
 
 The need for reliable operation at low power has driven serious innovation in current reference design. A hot spot for this as previously mentioned, is reduction of voltage headroom requirements. Bandgap reference circuits typically require ~1.2V which is extremely incompatible with modern low voltage systems. To address this, designers have developed sub bandgap and low headroom reference architectures that are capable of operation significantly below 1V [3]. 
 
-//Image//
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Brokaw_cell_theory.gif/960px-Brokaw_cell_theory.gif" height="300">
+</p>
+
+<p align="center">
+  <em>Brokaw bandgap reference cell theory — 
+  <a href="https://commons.wikimedia.org/wiki/File:Brokaw_cell_theory.gif">Wikimedia Commons</a></em>
+</p>
 
 
 Temperature compensation techniques have also made bounds forwards. Classical references relied on first order cancellation of temperature effects, but modern day designs incorporate complex curvature or additional compensation networks to improve the overall stability and performance across vast temperature ranges. These methods increase circuit complexity, they make up for it by allowing virtually no temperature drift. 
