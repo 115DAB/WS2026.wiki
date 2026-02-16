@@ -10,6 +10,10 @@ Early IC’s were packaged in glass, ceramic and metal flat packages appropriate
 
 The increase in VLSI pin count, more than what the DIP could support, led to the development of the pin grid array (PGA) and leadless chip carrier (LCC), which could come with hundreds of pins compared to the common 2 rows of 7 pins a DIP may have. 
 
+Further advances in clock frequencies and transistors led to the development and increase in popularity of surface-mounted chips in the 1980s, where the chips would be mounted directly onto the surface of a printed circuit board (PCB). These components would have much smaller leads or tabs that could be soldered onto the board, which allowed for greater circuit densities and smaller board size. Quad flat packages (QFP), ball grid arrays (BGA) and pin grid arrays (PGA) are examples of such. Although I/O density and electrical performance were improved (since shorter interconnects were used), thermal management became an increasingly large concern.
+
+The 1990s saw the development of flip-chip packaging, also called C4 (Controlled Collapse Chip Connection), where connections across the surface of a die rather than around the periphery, would be placed. This saw improvements in interconnect length and thus, inductance, power delivery, I/O density, and thermal conduction.
+
 # Packaging Types
 
 Dual Inline Package (DIP): In this through-hole packaging method, two parallel rows of pins extend perpendicularly from package housing. The pins are spaced 2.54 mm (0.1 inches) apart, allowing DIP ICs to be placed on breadboards and perfboards in addition to PCBs. IC sockets may also be used. Variants of DIP ICs packages typically display four, six, eight, 14, 18, 20, 28, or 40 pins and are of a long rectangular form-factor.
@@ -35,6 +39,8 @@ For interconnects, gold wire bonding and lead free solder link the chip to other
 # Impact on circuit performance
 
 # Recent Developments
+
+Modern-day advanced packaging techniques include stacking multiple die in a vertical or horizontal fashion and packaging them together, known as system-in-package (SIP), which is valuable in space-constrained environments, and 2.5D or 3D IC packaging. The former utilizes silicon interposers to allow for adjacent placement of dies, while the latter utilizes through-silicon vias (TSV) to place components at high density between dies.
 
 # Conclusion
 
