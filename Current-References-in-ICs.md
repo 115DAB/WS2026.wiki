@@ -12,7 +12,7 @@ As semiconductor physics developed, the first P-N based reference was introduced
 
 With the invasion of photolithography and the introduction of commercial transistors JFETs and MOSFETs were developed. Soon came monolithic amplifiers and voltage ICs from the designs of Robert J.Widlar using precision current references, although the products still cost around 50$ and were hard to manufacture. Then the final milestone covered in this history section was reached, when in 1969 Widlar and National Semiconductor released the first bandgap-based reference which was a major shift in the industry and helped in the development of monolithic A/D and D/A converters.[6] 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Westoncell_Volt.png" width="260">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Westoncell_Volt.png" height ="180">
 </p>
 
 <p align="center">
