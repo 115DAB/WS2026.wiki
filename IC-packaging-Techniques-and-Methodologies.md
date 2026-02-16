@@ -41,7 +41,7 @@ For interconnects, gold wire bonding and lead free solder link the chip to other
 # References
 1. https://www.electronicsforu.com/resources/dip-smd-qfp-bga-ic-packages
 2. https://www.nextpcb.com/blog/top-9-most-common-ic-packaging-types 
-3. https://www.yic-electronics.com/blog/Everything-You-Need-to-Know-About-QFP-Quad-Flat-4. Package.html
+3. https://www.yic-electronics.com/blog/Everything-You-Need-to-Know-About-QFP-Quad-Flat-4.Package.html
 5. https://www.intel.com/content/dam/www/public/us/en/documents/packaging-databooks/packaging-chapter-14-databook.pdf
 6. https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps
 7. https://anysilicon.com/the-ultimate-guide-to-semiconductor-packaging/
