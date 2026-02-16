@@ -38,11 +38,19 @@ For interconnects, gold wire bonding and lead free solder link the chip to other
 
 # Impact on circuit performance
 
+While device performance can be optimized through circuit design techniques and topologies, utilizing the correct packaging also plays a crucial role in determining device outcomes. The main concerns with regards to the impact of packaging on performance include thermal management, electrical performance, reliability, and many more. 
+
+Thermal management is one of the key contributors to circuit performance and longevity since heat is a strain on circuits and a leading cause of noise. Packaging material and mechanical structure can hasten heat transfer through conduction and convection to ensure components are functioning at safe temperatures at all times.
+
+Reliability under mechanical and environmental stress further ensures IC performance by protecting internal connections, bonding, and seals, especially for applications in harsh environments with extreme climate, humidity, corrosiveness, radiation, and mechanical shocks. 
+
 # Recent Developments
 
 Modern-day advanced packaging techniques include stacking multiple die in a vertical or horizontal fashion and packaging them together, known as system-in-package (SIP), which is valuable in space-constrained environments, and 2.5D or 3D IC packaging. The former utilizes silicon interposers to allow for adjacent placement of dies, while the latter utilizes through-silicon vias (TSV) to place components at high density between dies.
 
 # Conclusion
+
+IC development not only involves circuit design and optimization, but also requires careful selection of packaging type, material, and manufacturing process. As packaging techniques continue to advance towards smaller form factors and higher functionality alongside the scaling of chips, designing ICs with packaging in mind becomes increasingly crucial. It is therefore important to learn about IC packaging, understand the trade-offs between various package types, and design with these considerations in mind. 
 
 # References
 1. https://www.electronicsforu.com/resources/dip-smd-qfp-bga-ic-packages
@@ -54,4 +62,5 @@ Modern-day advanced packaging techniques include stacking multiple die in a vert
 8. https://www.mckinsey.com/industries/semiconductors/our-insights/advanced-chip-packaging-how-manufacturers-can-play-to-win
 9. https://en.wikipedia.org/wiki/Integrated_circuit_packaging
 10. EEM216A Packaging, Dejan Markovic
+11. https://www.samaterials.com/blog/thermal-management-materials-for-electronic-packaging.html
 
