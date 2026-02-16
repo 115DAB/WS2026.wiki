@@ -17,7 +17,9 @@ ESD Chair | Clothing
 Grounded Soldering Station | Soldering Iron
 
 ### Humidity and Ionizers
-Humidity levels have a significant influence on the risk of ESD. High humidity increases the conductivity of air, allowing for greater charge dissipation. A relative humidity of 30% to 70% is recommended for ESD safe environments. If humidity is below 30%, additional equipment may be required.
+Humidity levels have a significant influence on the risk of ESD. High humidity increases the conductivity of air, allowing for greater charge dissipation. A relative humidity of 30% to 70% is recommended for ESD safe environments. If humidity is below 30% , additional equipment may be required.
+
+Humidifiers can directly increase humidity.
 
 ### Storage
 ESD sensitive devices should be stored in specialized containers made for ESD. Typically, they are made of conductive plastic to dissipate charge.
