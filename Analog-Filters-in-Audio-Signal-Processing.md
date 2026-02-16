@@ -67,6 +67,9 @@ To get a steeper attenuation than that of a second-order filter we can implement
 Advantages and Disadvantages:
 The benefits of passive filters are that they don’t consume any power. They are passive so you don’t need to design a power supply for them. Another benefit is that they can handle higher power relative to active circuits which op-amps have max rating. The disadvantages are that high quality capacitors and inductors in higher order topologies take up more space and cost more than active alternatives. On top of that they are highly sensitive to impedance variation in the load, source, and components. 
 
+Circuit images from https://www.analog.com/media/en/training-seminars/design-handbooks/basic-linear-design/chapter8.pdf
+
+Frequency Response Images from https://industrial.panasonic.com/ww/ds/ss/technical/b4
 
 ## Active RC Filters
 
@@ -102,6 +105,6 @@ https://www.guitarpedalx.com/news/gpx-blog/the-key-pedal-enclosure-sizes-you-are
 
 [6] https://en.wikipedia.org/wiki/Analogue_filter
 
-[7] https://industrial.panasonic.com/ww/ds/ss/technical/b4
+[7] https://www.analog.com/media/en/training-seminars/design-handbooks/basic-linear-design/chapter8.pdf
 
 [8] https://industrial.panasonic.com/ww/ds/ss/technical/b4
