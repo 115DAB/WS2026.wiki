@@ -75,6 +75,12 @@ Frequency Response Images from https://industrial.panasonic.com/ww/ds/ss/technic
 
 ## Example Application: 
 
+One famous filter circuit used in audio is the Moog Ladder Filter. This is a voltage-controlled low pass filter historically used in synthesizers. It utilizes 8 transistors organized into 4 pairs which combined with the resistors essentially act as four stages of RC circuits where the resistance is controllable (implemented by transistors). The output of this is connected to a feedback network which includes a knob for tuning the resonance peak or “emphasis” in audio terms.
+
+![characterizing_the_moog_filter_SG_AAC_image5](https://github.com/user-attachments/assets/663069bf-e74a-4e19-830a-423015bcce19)
+
+Picture Source: https://www.allaboutcircuits.com/technical-articles/characterizing-the-moog-filter/
+
 ## Audio Applications and Design Tradeoffs
 
 Analog filters are critical within multiple stages in professional audio systems and instrument audio systems. Pro audio devices like mixing consoles and audio interfaces use analog circuitry to process recorded signals before they are digitized. Here, analog filters are used for microphone preamplification, equalization (EQ), and anti-aliasing. Filters are also used for reconstruction stages before digital to analog conversion. 
@@ -108,3 +114,7 @@ https://www.guitarpedalx.com/news/gpx-blog/the-key-pedal-enclosure-sizes-you-are
 [7] https://www.analog.com/media/en/training-seminars/design-handbooks/basic-linear-design/chapter8.pdf
 
 [8] https://industrial.panasonic.com/ww/ds/ss/technical/b4
+
+[9] https://www.allaboutcircuits.com/technical-articles/analyzing-the-moog-filter/
+
+[10] https://www.allaboutcircuits.com/technical-articles/characterizing-the-moog-filter/
