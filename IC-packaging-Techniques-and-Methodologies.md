@@ -4,13 +4,13 @@ Integrated circuit (IC) packaging refers to the process in which circuitry fabri
 
 Packaging techniques are tied intrinsically with the chip’s performance; badly done, it can negate circuit design optimizations, including parasitics, signal integrity, and thermal management. Since nearly all electronic devices today rely on IC’s and therefore IC packaging methodologies, it is important to consider the cost and performance trade-offs involved. 
 
-#History
+# History
 
 Early IC’s were packaged in glass, ceramic and metal flat packages appropriately known as flatpacks, arising from the need of protective enclosures and external connections for these devices. They were primarily used by the military after they were developed in the 1960’s by Y. Tao. By the 1970’s, commercial packaging shifted in favor of the Dual Inline Package (DIP) which were popular due to their rectangular shape that allowed for increased density of IC’s.
 
 The increase in VLSI pin count, more than what the DIP could support, led to the development of the pin grid array (PGA) and leadless chip carrier (LCC), which could come with hundreds of pins compared to the common 2 rows of 7 pins a DIP may have. 
 
-#Packaging Types
+# Packaging Types
 
 Dual Inline Package (DIP): In this through-hole packaging method, two parallel rows of pins extend perpendicularly from package housing. The pins are spaced 2.54 mm (0.1 inches) apart, allowing DIP ICs to be placed on breadboards and perfboards in addition to PCBs. IC sockets may also be used. Variants of DIP ICs packages typically display four, six, eight, 14, 18, 20, 28, or 40 pins and are of a long rectangular form-factor.
 
