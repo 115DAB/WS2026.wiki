@@ -62,9 +62,25 @@ The conventional Gilbert Cell topology requires the vertical stacking of the tra
 </em>
 </p>
 
+In order to overcome this, a folded Gilbert Cell topology is often used. This architecture isolates the DC bias path of the transconductance and switching stage, which enables the RF stage to be biased with high current for linearity while the switching stage is biased with less current for headroom conservation [15].
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9e1aa571-f06b-41dd-b309-d10532b83be1" width="300" alt="Folded">
+  <br>
+  <em>Figure 6: Baseband Folded Gilbert-Cell Mixer [15]
+</em>
+</p>
 
 ## B. Flicker Noise
+In Direct Conversion Receivers (DCR), the RF signal is directly mixed to baseband, which makes the system very sensitive to flicker (1/f) noise produced by the active mixing devices [13]. In a Gilbert Cell, this noise is mainly contributed by the switching quad through two mechanisms: the "direct mechanism", in which low-frequency noise modulates the zero-crossing instants of the LO waveform, and the "indirect mechanism", which is caused by the charging and discharging of parasitic tail capacitance [13]. 
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b2b436a7-f67a-4828-90b3-b9f929e6da6a" width="300" alt="Switch">
+  <br>
+  <em>Figure 7: (a) Switch input voltage and (b) Mixer output current decomposed into Noiseless response and pulse of noise indicates the Direct Flicker Noise Mechanism [13]
+</em>
+</p>
+
 ## C. Transistor Mismatch
 
 # V. Modern Applications
@@ -73,6 +89,7 @@ The conventional Gilbert Cell topology requires the vertical stacking of the tra
 ## C. Phase Detector
 
 # VI. Conclusion
+The Gilbert Cell Mixer is still the foundation of the contemporary RF integrated circuit design, with its two-sided architecture, it provides better port-port isolation and even-order distortion suppression than many other topologies. While the move to deep submicron technologies in the manufacturing of these chips has presented some challenging issues in terms of restricted headroom for voltage and susceptibility to flicker noise in Direct Conversion Receivers the topology has proven to be very adaptable. The folded Gilbert Cell and the strategic utilization of PMOS switching pairs are innovations that can be used to address these limitations and balance the gain, linearity and noise performance trade-offs. With wireless standards ever moving towards software-defined and wideband systems, the Gilbert Cell has the capability to combine high integration with strong performance which will make it a key building block in the next generation of communication architecture.
 
 
 ### Word Count: ####
