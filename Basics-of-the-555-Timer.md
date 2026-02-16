@@ -191,8 +191,24 @@ $S=0$, $R=0 \rightarrow$ Hold. $Q$ remains 0. Back to the first stable state.
 
 In conclusion, bistable mode turns the 555 timer into a simple flip-flop. It has two stable states, and the output changes only when an external trigger or reset signal forces it to switch.
 ## Non-Ideal Characteristics
+Some non-idealities of the 555 timer include generation of noise and limited frequency ranges for some models. For high precision use-cases, there is noise and distortion. It can additionally be inaccurate for longer periods of time.
+These issues can be mitigated by using matched resistors and capacitors for more accurate timing, using capacitors at the power and ground pin if it is unused to reduce noise, and using general techniques like using short leads.  
+sources:[ https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp](https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp)
 ## Variants of the Timer
+The most popular device is the standard NE555, which operates from 4.5 to 15V, suitable for all modes of operation. There are CMOS versions, ICL7555, TLC555, which use less power, operating at lower voltages, down to 2V, making them useful for portable applications. Two 555 timers are combined in the 556, which uses a 14-pin package, and four can be found in the 558 timer, with a 16-pin package. More robust versions are built to withstand vibration, different temperatures, and expected interference.  
+sources:[ https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp](https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp)
 ## Practical Applications and Example Circuits
+The 555 timer can be used as a continually operating oscillator in the astable mode, a single pulse output in monostable mode, or as a latch in bistable mode.
+Oscillators are used for timing, general-use pulse generation, pulse-width modulation (PWM), and tone generators. This mode of operation also allows for analog-to-digital conversion. A specific resistance or voltage can be converted into a digital value by generation of a pulse with a certain width based on the value of the component, which can be extended into sensing temperature changes through resistor voltage.
+Single pulses can be used as an offset for general use. For example a single pulse can be generated after a set period of time as a timing marker when a certain input is detected, giving an accurate reference point.
+Bistable 555 timer operation can be used as a latch to store, read, and reset values for logic operations.
+A fourth use is when it is used as a Schmitt trigger, which converts an analog input to a digital output. It has a high and a low threshold, which when crossed from the center region represent a high and low digital value. The value is retained if in between the two thresholds.  
+Example Circuit  
+<img width="415" height="225" alt="image" src="https://github.com/user-attachments/assets/da6cb45d-89b6-4ad9-baca-4fecb6a8b2b0" />  
+<img width="415" height="163" alt="image" src="https://github.com/user-attachments/assets/054980f7-3fa2-4e2e-821a-6b152d45a5c4" />  
+  
+sources:[ https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp](https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp)
+https://www.circuits-diy.com/led-flasher-circuit-using-555-timer/
 
 --
 
