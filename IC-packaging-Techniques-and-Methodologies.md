@@ -28,8 +28,6 @@ The packaging process uses materials that must protect both the integrated circu
 
 Next, underfill materials such as epoxy resins and silicones are used to fill in the empty space between the circuit and substrate. These materials are similarly chosen for their thermal and structural stability and adhesive properties. 
 
-
-
 Finally, encapsulation materials are used to fully cover up the circuit and expose only the wanted I/O ports. Epoxy Molding Compound forms the familiar, black plastic of a packaged IC. Liquid Crystal Polymer is also used for high frequency applications that demand low dielectric loss and high thermal conductivity. In addition, a dedicated metal heat spreader can be placed on top to protect highly switching areas of the circuit from overheating. 
 
 For interconnects, gold wire bonding and lead free solder link the chip to other devices while having high electrical conductivity and low corrosion. Traditional methods of wire bonding take up very little physical space while covering large distances. This allows for extremely precise connections, but fails under higher temperatures or humidity. In contrast, flip chip mounts the entire chip face down onto a PCB and melts solder to connect every joint all at once. To avoid the difficulties of later mounting chips, wafer-level packaging molds the chip die directly to the PCB, thus removing the need for a substrate. Silicon interposers, bridges, and redistribution layers allow for even more compact packaging, allowing multiple chips to be directly stacked on top of each other. 
@@ -41,3 +39,10 @@ For interconnects, gold wire bonding and lead free solder link the chip to other
 # Conclusion
 
 # References
+1. https://www.electronicsforu.com/resources/dip-smd-qfp-bga-ic-packages
+2. https://www.nextpcb.com/blog/top-9-most-common-ic-packaging-types 
+3. https://www.yic-electronics.com/blog/Everything-You-Need-to-Know-About-QFP-Quad-Flat-4. Package.html
+5. https://www.intel.com/content/dam/www/public/us/en/documents/packaging-databooks/packaging-chapter-14-databook.pdf
+6. https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps
+7. https://anysilicon.com/the-ultimate-guide-to-semiconductor-packaging/
+8. https://www.mckinsey.com/industries/semiconductors/our-insights/advanced-chip-packaging-how-manufacturers-can-play-to-win
