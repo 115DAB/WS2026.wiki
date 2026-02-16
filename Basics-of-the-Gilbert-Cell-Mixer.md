@@ -51,8 +51,11 @@ The final stage of the Gilbert Cell is the load stage, whose primary function is
 
 
 # IV. Design Limitations & Trade-offs
+
 ## A. Voltage Headroom
 The conventional Gilbert Cell topology requires the vertical stacking of the transconductance stage, the switching quad and the load stage between the supply rails. This architecture has a serious limitation on the voltage headroom, especially in the modern deep submicron technologies of the 1.2V or 1.8V supply voltages [15]. This "stacking" constraint often leads to a trade-off between the linearity and the conversion gain.
+
+
 ## B. Flicker Noise
 ## C. Transistor Mismatch
 
