@@ -105,7 +105,7 @@ where A<sub>v</sub> is the closed-loop gain. This expression showcases the sensi
 
 The LM741l is also sensitive to input bias current and temperature variations. The input bias current being around 80 nA, flows through the input resistors and produces added voltage errors. If the input resistor is 100 kΩ:
 <p align="center">
-$V_{error}= (I_B)(R) = (80 nA)(100 kΩ) =  8mV 
+$V_{error}= (I_B)(R) = (80 nA)(100 kΩ) =  8mV$ 
 </p>
 This error is comparable to the offset voltage and shows how large input resistances are highly sensitive to bias current effects. On account of this, compensation techniques (e.g. adding a matching resistor on the non-inverting input) are often needed. 
 
