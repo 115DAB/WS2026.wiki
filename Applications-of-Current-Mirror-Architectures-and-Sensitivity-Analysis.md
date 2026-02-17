@@ -85,7 +85,7 @@ Figure 4: LM741 Functional Block Diagram
 </div>
 For example, at the input portion of the amplifier there exists a differential input stage with an added tail current mirror. At the tail, transistors Q3 and Q4 act like an active load just before the current mirror identified with BJT’s Q5, Q6, and Q7, providing constant current for the emitters of the differential pair BJT’s. This current source topology is an improved BJT mirror design where the third transistor Q7 mitigates their base currents for more precise mirroring, compared to the simple two BJT current source where base current leakages can be significant. 
 
-The LM741 IC has classic BJT current mirror architectures that are also subject to non-idealities such as device mismatch, temperature variations, and finite output resistance. For instance, internal architecture does not include a bandgap reference, making the current mirrors VBE-based rather than bandgap-stabilized. This permits the collector currents,
+The LM741 IC has classic BJT current mirror architectures that are also subject to non-idealities such as device mismatch, temperature variations, and finite output resistance. For instance, internal architecture does not include a bandgap reference, making the current mirrors V<sub>BE</sub>-based rather than bandgap-stabilized. This permits the collector currents,
 <p align="center">
 $I_C=I_se^{V_{BE}/VT}$
 </p>
