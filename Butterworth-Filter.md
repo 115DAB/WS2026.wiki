@@ -9,59 +9,62 @@ $\quad$ At the time, most filters were designed based on the “image-parameter�
 
 ## **Mathematical Foundation**
 
-$\quad$ Consider a linear active two-port double-terminated network. This allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal. Additionally, we recall Ohm's Law, $$V=IR$$, and the corresponding power relationship, $$P=IV=I^2R$$. Therefore, we may write 
+$\quad$ Consider a linear active two-port double-terminated network. This allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal. Recalling Ohm's Law and the equation for power, we may write 
 
 $$
-I = \frac{V_s}{R_S + R_L},
+I = \frac{V_s}{R_S + R_L} \quad \text{(Eq. 1)}
 $$
 
 $$
 P_{\max} = I \cdot V_L = \left(\frac{V_s}{R_S + R_L}\right)^2 R_L
-= \frac{V_s^2}{4R_S}.
+= \frac{V_s^2}{4R_S} \quad \text{(Eq. 2)}
 $$
 
-We observe that 
-$$P_L = \frac{|V_L|^2}{R_L}$$. The port voltages $$V_S$$ and $$V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power delivered to the load. This allows us to say 
+$$
+P_L = \frac{|V_L|^2}{R_L}\quad \text{(Eq. 3)}
+$$
+
+where $$P_{\max}$$ is the maximum transfer with $$R_L$$ and $$R_S$$ as the load and source resistors, respectively. The source and output port voltages $$V_S$$ and $$V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power delivered to the load. This allows us to say 
 
 
 $$
 \frac{P_{\max}}{P_L}
-= \left( \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L} \right)^2,
+= \left( \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L} \right)^2 \quad \text{(Eq. 4)}
 $$
 
 $$
-H(s) = \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L}.
+H(s) = \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L} \quad \text{(Eq. 5)}
 $$
 
 
 Having defined the transducer function, we now see a class of filters whose frequency response satisfies the attenuation requirements while remaining physically realizable as passive reactance networks. In lossless reciprocal networks, we can express the magnitude of $$H(s)$$ as 
 
 $$
-|H(s)|^2 = {1 + K(s)K(-s)},
+|H(s)|^2 = {1 + K(s)K(-s)} \quad \text{(Eq. 6)}
 $$
 
 where $$K(s)$$ is a real rational function that completely determines the filter's attenuation behavior. To obtain a response that is maximally flat in the passband and monotonically decreasing with frequency, we choose 
 
 $$
-K(s)^2 = C_n s^{2n},
+K(s)^2 = C_n s^{2n} \quad \text{(Eq. 7)}
 $$
 
 Butterworth filters are initially examined in a normalized form to facilitate analysis. Normalization is the process of temporarily setting the cutoff frequency and impedance level to 1 so we can focus only on the shape of the response and the pole locations. For the normalized Butterworth filter, we choose 
 
 $$
-K(s) = \pm s^n,
+K(s) = \pm s^n \quad \text{(Eq. 8)}
 $$ 
 
 The integer $$n$$ is the filter order. It tells us how many poles there are and how steeply the filter rolls after the cutoff frequency. In other words, as $$n$$ increases, the transition from passband to stop band becomes sharper. Substituting the normalized $$K(s)$$ into the transducer-power relation (otherwise known as the Fett-Keller equation), we obtain 
 
 $$
-H(s)H(-s) = 1 + K(s)K(-s) = 1 + (\pm s^n)(\pm (-s)^n) = 1 + (-1)^n s^{2n},
+H(s)H(-s) = 1 + K(s)K(-s) = 1 + (\pm s^n)(\pm (-s)^n) = 1 + (-1)^n s^{2n} \quad \text{(Eq. 9)}
 $$
 
 The poles occur when the aforementioned equation equals zero, but before that, we must recognize the following identity 
 
 $$
--(-1)^n = e^{j(\pi + 2\pi k)}, \quad k \in \mathbb{Z}.
+-(-1)^n = e^{j(\pi + 2\pi k)}, \quad k \in \mathbb{Z} \quad \text{(Eq. 10)}
 $$
 
 This suggests that the poles lie on a unit circle centered at the origin. This pattern is the defining geometric feature of normalized Butterworth filters. Combining the previous steps yields the complete set of roots. As an example, we will do so for $$n$$ = 3. To ensure stability, we retain only those roots whose real parts are negative, meaning they lie in the left half-plane.
@@ -69,53 +72,42 @@ This suggests that the poles lie on a unit circle centered at the origin. This p
 
 $$
 s_k = e^{j\frac{\pi(2k + n - 1)}{2n}},
-\quad k = 1,2,\dots,n.
+\quad k = 1,2,\dots,n  \quad \text{(Eq. 11)}
 $$
 
 $$
-s_1 = -1,\qquad s_{2,3} = -\frac{1}{2} \pm j\frac{\sqrt{3}}{2}.
+s_1 = -1,\qquad s_{2,3} = -\frac{1}{2} \pm j\frac{\sqrt{3}}{2} \quad \text{(Eq. 12)}
 $$
 
 The complete pair gives 
 
 $$
-H_3(s) = {s^3 + 2s^2 + 2s + 1}.
+H_3(s) = {s^3 + 2s^2 + 2s + 1} \quad \text{(Eq. 13)}
 $$
 
 This polynomial form is what is ultimately used to analyze the frequency response, scale to a real cutoff frequency, and realize the filter with RC or LC ladder circuits. This leads to the attenuation function
 
 $$
-\alpha(\omega) = 10 \cdot \log_{10}\left(1 + \left(\frac{\omega}{\omega_0}\right)^{2n}\right)
+\alpha(\omega) = 10 \cdot \log_{10}\left(1 + \left(\frac{\omega}{\omega_0}\right)^{2n}\right) \quad \text{(Eq. 14)}
 $$
 
 which describes how much a signal is suppressed in magnitude (in dB) as a function of angular frequency in an n-th order Butterworth filter. This focuses on how much the signal’s energy is reduced at different frequencies, since that is usually what engineering specifications are most concerned with. The passband attenuation $$\alpha(\omega_p)$$ is the maximum allowed loss (in dB) inside the passband. It describes how much the signal is allowed to drop before the cutoff frequency. The stop band attenuation $$\alpha(\omega_s)$$ is the minimum required loss (in dB) in the stop band. It is measured at the stop band edge frequency $$\omega_s$$. Before they can be used in the Butterworth magnitude equation, they need to be converted from dB into linear  form. This is achieved through 
 
 $$
-K_p = \sqrt{10^{\alpha_p/10} - 1},
-\qquad
-K_s = \sqrt{10^{\alpha_s/10} - 1}.
+K_p = \sqrt{10^{\alpha_p/10} - 1} \quad \text{(Eq. 15)}
 $$
 
-Expressing the design constraints in terms of $$K_p$$ and $$K_s$$ makes it possible to solve directly for the minimum filter order.
+$$
+K_s = \sqrt{10^{\alpha_s/10} - 1} \quad \text{(Eq. 16)}
+$$ 
+
+Expressing the design constraints in terms of $$K_p$$ and $$K_s$$ makes it possible to solve directly for the minimum filter order: 
 
 $$
 n \ge
 \frac{\log_{10}(K_s/K_p)}
-{\log_{10}(\omega_s/\omega_p)}.
+{\log_{10}(\omega_s/\omega_p)} \quad \text{(Eq. 17)}
 $$
-
-## **Applications**
-The Butterworth filter is widely used in signal processing and electrical engineering applications where a smooth and maximally flat frequency response is desired. Unlike filters that prioritize sharp cutoff characteristics, the Butterworth filter is designed to have no ripples in the passband and a monotonic response from zero frequency up to the cutoff frequency. This makes it especially suitable for applications where signal integrity and amplitude preservation are more important than aggressive attenuation beyond the cutoff.
-
-$\quad$ One of the most common applications of the Butterworth filter is in audio signal processing. Because of its flat passband response, the Butterworth filter introduces minimal amplitude distortion to audio signals, preserving sound quality. It is frequently used in audio equalizers, crossover networks, and noise reduction systems where smooth frequency roll-off is preferred over abrupt transitions that could introduce audible artifacts.
-
-$\quad$ In communications systems, Butterworth filters are employed for bandwidth limiting and noise suppression. They are often used as low-pass or band-pass filters to remove high-frequency noise while maintaining the integrity of the transmitted or received signal. The absence of passband ripple helps prevent amplitude distortion, which is critical in analog communication channels and certain modulation schemes.
-
-$\quad$ Butterworth filters are also commonly used in instrumentation and data acquisition systems. Measurement devices such as oscilloscopes, biomedical sensors, and environmental monitoring equipment rely on Butterworth filters to remove unwanted high-frequency noise without distorting the measured signal. For example, in biomedical applications like ECG or EEG signal processing, preserving the true waveform shape is essential for accurate diagnosis, making the Butterworth filter a strong choice.
-
-$\quad$ In control systems, Butterworth filters are often used to smooth sensor signals before they are fed into controllers. Noisy measurements can degrade system stability and performance, and a Butterworth filter provides effective noise reduction while maintaining a predictable phase response. Although it does introduce phase-shift, the smooth roll-off helps avoid sudden phase changes that could destabilize feedback loops.
-Overall, the Butterworth filter is favored in applications where a balance between simplicity, smooth frequency response, and minimal signal distortion is required. Its versatility and predictable behavior make it a foundational filter type in analog and digital signal processing across many engineering disciplines.
-
 
 ## **Design Trade-offs**
 $\quad$ The Butterworth filter is widely known for its maximally flat passband, meaning minimal attenuation and equal sensitivity for all signals within the designed frequency range. As discussed in the Applications section, this characteristic is essential for systems prioritizing signal purity. However, trade-offs to consider are roll-off sharpness, time-domain distortion, and circuit complexity. These trade-offs will be used to compare against other standard filters: Chebyshev, Elliptic, and Bessel.
@@ -141,6 +133,19 @@ The primary trade-off between the Butterworth and Bessel filters is the time-dom
 $\quad$ Lastly, a major limitation of the Butterworth topology is its inefficiency in terms of component count. To attenuate a certain frequency, a Chebyshev filter might require a 4th-order circuit, whereas to attenuate the same frequency, a Butterworth filter might require a 6th or 8th-order circuit. This higher order translates to increased circuit complexity, higher power consumption, and a larger physical footprint. As such, the Butterworth filter is at a disadvantage in applications requiring a higher space and power efficiency.
 
 $\quad$ By deriving a transfer function that eliminates passband ripple, Stephen Butterworth provided a solution that bridges the gap between signal fidelity and noise rejection. While it does not offer the aggressive stopband of Chebyshev or Elliptic filters, nor the ideal phase linearity of Bessel filters, the Butterworth design represents an optimal compromise for a wide variety of general-purpose applications.
+
+## **Applications**
+The Butterworth filter is widely used in signal processing and electrical engineering applications where a smooth and maximally flat frequency response is desired. Unlike filters that prioritize sharp cutoff characteristics, the Butterworth filter is designed to have no ripples in the passband and a monotonic response from zero frequency up to the cutoff frequency. This makes it especially suitable for applications where signal integrity and amplitude preservation are more important than aggressive attenuation beyond the cutoff.
+
+$\quad$ One of the most common applications of the Butterworth filter is in audio signal processing. Because of its flat passband response, the Butterworth filter introduces minimal amplitude distortion to audio signals, preserving sound quality. It is frequently used in audio equalizers, crossover networks, and noise reduction systems where smooth frequency roll-off is preferred over abrupt transitions that could introduce audible artifacts.
+
+$\quad$ In communications systems, Butterworth filters are employed for bandwidth limiting and noise suppression. They are often used as low-pass or band-pass filters to remove high-frequency noise while maintaining the integrity of the transmitted or received signal. The absence of passband ripple helps prevent amplitude distortion, which is critical in analog communication channels and certain modulation schemes.
+
+$\quad$ Butterworth filters are also commonly used in instrumentation and data acquisition systems. Measurement devices such as oscilloscopes, biomedical sensors, and environmental monitoring equipment rely on Butterworth filters to remove unwanted high-frequency noise without distorting the measured signal. For example, in biomedical applications like ECG or EEG signal processing, preserving the true waveform shape is essential for accurate diagnosis, making the Butterworth filter a strong choice.
+
+$\quad$ In control systems, Butterworth filters are often used to smooth sensor signals before they are fed into controllers. Noisy measurements can degrade system stability and performance, and a Butterworth filter provides effective noise reduction while maintaining a predictable phase response. Although it does introduce phase-shift, the smooth roll-off helps avoid sudden phase changes that could destabilize feedback loops.
+Overall, the Butterworth filter is favored in applications where a balance between simplicity, smooth frequency response, and minimal signal distortion is required. Its versatility and predictable behavior make it a foundational filter type in analog and digital signal processing across many engineering disciplines.
+
  
 ## **Conclusion**
 
