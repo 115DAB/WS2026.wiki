@@ -155,3 +155,7 @@ $\quad$ The Butterworth filter is still a useful tool in signal processing becau
 [2] “Butterworth, Chebyshev & Bessel Filters: Characteristics, design, and applications,” Oct. 16, 2024. https://analogcircuitdesign.com/butterworth-and-chebyshev-filters/
 
 [3] “Butterworth vs. Chebyshev vs. Bessel vs. Elliptic Filters,” RF Wireless World. https://www.rfwireless-world.com/terminology/butterworth-chebyshev-bessel-elliptic-filters
+
+[4] S. W. Smith, *The Scientist and Engineer's Guide to Digital Signal Processing*, 2nd ed. San Diego, CA: California Technical Publishing, 1999. [Online]. Available: https://www.dspguide.com/ch20.htm
+
+[5] Texas Instruments, "Analysis of the Sallen-Key Architecture," Application Report SLOA024B, Sep. 2002. [Online]. Available: https://www.ti.com/lit/an/sloa024b/sloa024b.pdf
