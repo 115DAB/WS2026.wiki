@@ -1,7 +1,7 @@
 # Butterworth Filter 
 
 ## **Abstract** 
-$\quad$ This article provides a comprehensive overview of a widely used type of filter, the Butterworth filter, which is famously known for its near-flat, smooth passband response. The origin of the Butterworth filter will be discussed in the article, followed by the mathematical foundation, applications, and design trade-offs. 
+$\quad$ This article provides a comprehensive overview of a widely used type of filter, the Butterworth filter, which is known for its near-flat, smooth passband response. The origin of the Butterworth filter will be discussed in the article, followed by the mathematical foundation, applications, and design trade-offs. 
 
 ## **Introduction and History** 
 $\quad$ Filters are an essential part of electronic circuits, serving as the fundamental mechanism for controlling the frequency spectrum of a signal. Whenever a signal is measured, converted, or processed, a filter is used to eliminate the undesired part of the signal and keep the wanted part. In theory, an ideal filter would be a rect function in the frequency domain, passing signals perfectly up to a cutoff point and rejecting everything beyond it. However, in real life, such harsh transitions do not exist. Instead, people have to design filters with soft “roll-offs,” where compromises, such as the steepness of the roll-off versus the consistency of the passband gain, have to be made.  
