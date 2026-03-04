@@ -58,6 +58,9 @@ Figure 8: Push-pull driver circuit [12]
 
 Although powerful, I3C comes with the tradeoff of price, complexity, and other limitations. Because of the high frequency, and lack of reliance on passives, it is more sensitive and as a result requires more careful design. 
 
+## Conclusion
+I2C remains a common communication protocol in embedded systems due to its simple two-wire architecture allowing many peripherals and masters to share a single bus. However, engineers must account for the physical and performance limitations, such as half-duplex communication, bus capacitance, and lower transmission speed. I2C is best used for localized on-board sensors and displays rather than high-speed data transfer. Modern successors, such as PMBus and I3C, solve some of the performance and power issues of I2C, allowing it to remain a competitive choice.
+
 ## Bibliography  
 \[1\] C. Nelson, “Working with I2C Devices,” *Adafruit Learning System*, Mar. 09, 2022\. https://learn.adafruit.com/working-with-i2c-devices/pull-up-resistors  
 \[2\] SFUPTOWNMAKER, “I2C \- SparkFun Learn,” *Sparkfun.com*, 2025\. https://learn.sparkfun.com/tutorials/i2c/a-brief-history-of-i2c  
