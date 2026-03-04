@@ -35,157 +35,102 @@ Here, we will talk about the 8-pin DIP package, since it is the more common vers
 **Pin 7 (Discharge)**  This pin provides a path to discharge the timing capacitor, and is internally connected to the open-collector of a transistor. When the transistor is off (open circuit), the capacitor charges, and when the transistor is on (shorted to ground), the capacitor discharges rapidly to ground. Essentially, this pin acts as a switch to ground and is synchronized with Pin 3 (Output). The main difference between the two pins is that Pin 3 pushes voltage out, whereas Pin 7 pulls current in.  
 
 **Pin 8 (Supply Voltage)** Pin 8 functions as the positive power supply terminal. Standard 555 timers operate somewhere between 4.5V and 15V, with some CMOS types operating as low as 1V. However, when the output switches, it can draw a massive spike of current, and thus a bypass capacitor is important to Pin 8 and Pin 1 to stabilize the power supply voltage during these spikes.  
+
+
 ## Modes of Operation
-### Monostable  
-There is one stable state, which is usually low.  
-It requires an external trigger signal to leave the stable state.  
-In response to a trigger input, the circuit outputs a single output pulse, whose duration is set by the product of a single resistor and capacitor network.  
-The output of the circuit stays in the low state until there is a trigger input, hence the name "monostable" meaning "one stable state". This type of circuit is ideal for use in a "push to operate" system for a model displayed at exhibitions. A visitor can push a button to start a model's mechanism moving, and the mechanism will automatically switch off after a set time.
 
-1. Assume the starting point is $Q=0$, and $\overline{Q}=1$. Since $\overline{Q}$ is connected to the base of the NPN, the BJT is on, shorting out the capacitor. The voltage divider branch ($V_{cc}$-R’-R’-R’-GND) sets the initial status of both comparators inputs.  
-For the top comparator: its inverting input is connected to the node between upper R’ and middle R’. This gives $V^-=\frac{2}{3}V_{cc}$. The non-inverting input is connected to the node between R and C. As the capacitor is shorted, $V^+=0$. Since $V^+<V^-$, the output of this comparator is 0, which is connected to the Reset (R) of the SR latch. Therefore, $R=0$.  
-For the bottom comparator: its inverting input is connected to the trigger signal, which is an active low signal. In this case, the triggering is not active yet, thus $V^-=V_{cc}$. The non-inverting input is connected to the node between the middle R’ and the bottom R’. By voltage divider, $V^+=\frac{1}{3}V_{cc}$. Since $V^+<V^-$, the output of this comparator is 0, which is connected to the Set (S) of the SR latch. Therefore, $S=0$.
+### A. Monostable Mode
+Monostable mode has one stable state, usually with $Q = 0$.  
+An external trigger causes the circuit to produce a single output pulse whose width is determined by an RC timing network.
 
-As analyzed above, the stable status is $S=0$, $R=0$, $Q=0$.
+Assume the starting point is $Q = 0$ and $\overline{Q} = 1$. Since $\overline{Q}$ drives the NPN transistor, the transistor is ON and the capacitor is shorted, so $V_c = 0$.
 
-2. Now, set trigger input to 'low' for a short time. The voltage level at inverting input of the bottom comparator goes down quickly from $V_{cc}$ to the 'low' voltage. This 'low' voltage is constrained to be less than $\frac{1}{3}V_{cc}$ (the voltage level of $V^+$ of bottom comparator), so that it effectively triggers the flip of the bottom comparator’s output. At this instant, for the bottom comparator: $V^-<\frac{1}{3}V_{cc}=V^+$, it outputs 1, so $S=1$. For the top comparator, $V^-=\frac{2}{3}V_{cc}$ (voltage divider), $V^+=0$, so $R=0$.  
-$S=1$, $R=0 \rightarrow Q=1$, $\overline{Q}=0$. $\overline{Q}=0$ turns off the transistor. Now, the capacitor plays a role in $V_{cc}$-R-C-GND loop. Therefore, the capacitor starts to be charged. Remember that the voltage across it, $V_c$, is fed into the non-inverting input of the top comparator, whose inverting input is constantly $V^-=\frac{2}{3}V_{cc}$. If there were not this comparator, capacitor would charge up to $V_{cc}$. Now it can only charge up to $\frac{2}{3}V_{cc}$.
+The internal voltage divider sets two reference levels
 
-3. As soon as $V_c$ grows to $\frac{2}{3}V_{cc}$, for the top comparator, $V^+=V_c$, $V^+\ge V^-$. So the output of the top comparator is 1. That is, $R=1$. Since the trigger signal has been back to high level ($V_{cc}$), for the bottom comparator, $V^-=V_{cc} > V^+=\frac{1}{3}V_{cc}$. Its output is 0, so $S=0$.  
-$S=0$, $R=1 \rightarrow Q=0$, $\overline{Q}=1$. Transistor turns on again, and capacitor is shorted; trigger signal is high. Now everything turns back to the stable state $S=0$, $R=0$, $Q=0$, waiting for the next active low trigger signal to come.
+$$
+V_{ref1} = \frac{1}{3}V_{cc}, \quad V_{ref2} = \frac{2}{3}V_{cc} \qquad (1)
+$$
 
-The output is connected to $Q$. That is, the output pulse is the pulse of $Q$, whose duration is the time $V_c$ increases from 0 to $\frac{2}{3}V_{cc}$. In other words, the pulse width is determined by the charging time of C, which depends on the RC circuit.
+Thus both comparators output 0 and the latch holds $S = 0\; R = 0\; Q = 0$.
 
-$$V_c = V_{cc}\left(1-e^{{-} \frac{t}{RC}}\right)=\frac{2}{3}V_{cc}$$
+Now set the trigger input low for a short time. The trigger voltage falls below $\frac{1}{3}V_{cc}$, forcing $S = 1,\quad R = 0$
 
-$$T=RC\ln(3)$$
+so the output becomes $Q = 1$ and $\overline{Q} = 0$. The transistor turns OFF and the capacitor begins charging through $R$.
 
-It should be noticed that the trigger width should be narrow (shorter than $T$).  
-In conclusion, a trigger signal is utilized to create a pulse, whose duration is determined by R and C values, which the user can control.
+The capacitor voltage follows
+
+$$
+V_c = V_{cc}\left(1 - e^{-t/RC}\right) \qquad (2)
+$$
+
+When $V_c$ reaches $\frac{2}{3}V_{cc}$ the latch resets. Setting this in (2) gives the pulse width
+
+$$
+T = RC \ln(3) \qquad (3)
+$$
+
+where $R$ is the timing resistor and $C$ is the timing capacitor.  
+Thus a trigger signal produces a pulse whose duration is controlled by the RC charging time.
 
 
+### B. Astable Mode
+Astable mode has no stable state and requires no external trigger. The capacitor continuously charges and discharges between the two threshold levels $\frac{V_{cc}}{3}$ and $\frac{2V_{cc}}{3}$, producing a periodic square wave.
 
-### Astable
-There is no stable state in astable mode.  
-It does not require any external trigger signal to operate.  
-The circuit continuously switches between high and low output states automatically.  
+When $V_c < \frac{V_{cc}}{3}$ the latch sets and the capacitor begins charging through $R_1$ and $R_2$.
 
-In this mode, the capacitor repeatedly charges and discharges between two threshold levels, $\frac{V_{cc}}{3}$ and $\frac{2V_{cc}}{3}$. The output is a continuous square wave, whose period is determined by two resistors and one capacitor network. Because the circuit never stays in one fixed state, it is called “astable”, meaning “without a stable state”.  
+$$
+V_c = V_{cc} - \left(V_{cc} - \frac{V_{cc}}{3}\right)e^{-t/(R_1+R_2)C} \qquad (4)
+$$
 
-1. Assume the starting point is $Q=0$, and $\overline{Q}=1$.  
-Since $\overline{Q}$ is connected to the base of the NPN, the BJT is on, shorting out the capacitor. Therefore, $V_c=0$. The voltage divider branch ($V_{cc}$-R’-R’-R’-GND) sets the reference levels for both comparators.  
+Setting $V_c = \frac{2}{3}V_{cc}$ gives the high interval
 
-For the top comparator: its inverting input is connected to the node between upper R’ and middle R’. This gives $V^-=\frac{2V_{cc}}{3}$. The non-inverting input is connected to the capacitor node. Since $V_c=0$, $V^+=0$. Because $V^+<V^-$, the output of this comparator is 0, which is connected to the Reset (R) of the SR latch. Therefore, $R=0$.  
+$$
+T_{high} = (R_1 + R_2)C \ln(2) \qquad (5)
+$$
 
-For the bottom comparator: its non-inverting input is connected to the node between the middle R’ and bottom R’. This gives $V^+=\frac{V_{cc}}{3}$. Its inverting input is connected to the capacitor node. Since $V_c=0$, $V^-=0$. Because $V^+>V^-$, the output of this comparator is 1, which is connected to the Set (S) of the SR latch. Therefore, $S=1$.  
+When $V_c$ reaches $\frac{2}{3}V_{cc}$ the latch resets and the capacitor discharges through $R_2$.
 
-$S=1$, $R=0 \rightarrow Q=1$, $\overline{Q}=0$.  
+$$
+V_c = \frac{2V_{cc}}{3} e^{-t/R_2C} \qquad (6)
+$$
 
-Therefore, this condition cannot remain. The circuit immediately flips state, showing that there is no stable status.  
+Setting $V_c = \frac{V_{cc}}{3}$ gives
 
-2. Now $Q=1$, $\overline{Q}=0$.  
+$$
+T_{low} = R_2 C \ln(2) \qquad (7)
+$$
 
-$\overline{Q}=0$ turns off the transistor. The capacitor is no longer shorted. Now it plays a role in the $V_{cc}$-R1-R2-C-GND loop. Therefore, the capacitor starts to be charged through R1 and R2.  
+Thus the oscillation period and frequency are
 
-Remember that the voltage across it, $V_c$, is fed into both comparators. The bottom comparator compares $V_c$ with $\frac{V_{cc}}{3}$, and the top comparator compares $V_c$ with $\frac{2V_{cc}}{3}$.  
+$$
+T = (R_1 + 2R_2)C \ln(2) \qquad (8)
+$$
 
-As long as $\frac{V_{cc}}{3} < V_c < \frac{2V_{cc}}{3}$:  
-For the bottom comparator: $V^-=V_c > V^+=\frac{V_{cc}}{3}$, so its output is 0. Therefore, $S=0$.  
-For the top comparator: $V^+=V_c < V^-=\frac{2V_{cc}}{3}$, so its output is 0. Therefore, $R=0$.  
+$$
+f = \frac{1}{(R_1 + 2R_2)C \ln(2)} \qquad (9)
+$$
 
-$S=0$, $R=0 \rightarrow Q$ remains 1.  
-
-If there were not the top comparator, the capacitor would charge up to $V_{cc}$. Now it can only charge up to $\frac{2V_{cc}}{3}$.  
-
-3. As soon as $V_c$ grows to $\frac{2V_{cc}}{3}$  
-For the top comparator: $V^+=V_c \ge V^-=\frac{2V_{cc}}{3}$. Therefore, its output becomes 1. That is, $R=1$.  
-For the bottom comparator: since $V_c > \frac{V_{cc}}{3}$, $V^->V^+=\frac{V_{cc}}{3}$, so its output remains 0. Therefore, $S=0$.  
-$S=0$, $R=1 \rightarrow Q=0$, $\overline{Q}=1$.  
-The transistor turns on again. Now the capacitor is discharged through R2 to ground.  
-
-4. During discharging  
-The capacitor voltage decreases from $\frac{2V_{cc}}{3}$ toward 0.  
-As long as $V_c > \frac{V_{cc}}{3}$:  
-For the bottom comparator: $V^->V^+=\frac{V_{cc}}{3}$, so $S=0$.  
-For the top comparator: $V^+<V^-$, so $R=0$.  
-Thus $Q$ remains 0 while the capacitor is discharging.  
-
-5. As soon as $V_c$ decreases to $\frac{V_{cc}}{3}$  
-For the bottom comparator: $V^-=V_c \le V^+=\frac{V_{cc}}{3}$. Therefore, its output becomes 1. That is, $S=1$.  
-For the top comparator: since $V_c < \frac{2V_{cc}}{3}$, $R=0$.  
-$S=1$, $R=0 \rightarrow Q=1$, $\overline{Q}=0$.  
-The transistor turns off again, and the capacitor starts charging.  
-
-Now everything repeats automatically. There is no stable state. The output keeps oscillating.  
-
-6. Output waveform and period  
-The output is connected to $Q$. That is, the output waveform is the waveform of $Q$.  
-
-The high duration is the time $V_c$ increases from $\frac{V_{cc}}{3}$ to $\frac{2V_{cc}}{3}$ during charging through R1 and R2:  
-
-$$V_c = V_{cc} - \left(V_{cc} - \frac{V_{cc}}{3}\right) e^{-t/((R_1+R_2)C)}$$  
-
-Solving for $V_c = \frac{2V_{cc}}{3}$ gives:  
-
-$$T_{high} = (R_1+R_2)C \ln(2)$$  
-
-The low duration is the time $V_c$ decreases from $\frac{2V_{cc}}{3}$ to $\frac{V_{cc}}{3}$ during discharging through R2:  
-
-$$V_c = \frac{2V_{cc}}{3} e^{-t/(R_2C)}$$  
-
-Solving for $V_c = \frac{V_{cc}}{3}$ gives:  
-
-$$T_{low} = R_2 C \ln(2)$$  
-
-Therefore,  
-
-$$T = T_{high} + T_{low} = (R_1 + 2R_2) C \ln(2)$$  
-
-$$f = \frac{1}{(R_1 + 2R_2) C \ln(2)}$$  
-
-In conclusion, astable mode continuously generates a square wave. The oscillation is determined by the charging and discharging of the capacitor between $\frac{V_{cc}}{3}$ and $\frac{2V_{cc}}{3}$, and the period is controlled by R1, R2, and C.  
+where $R_1$, $R_2$ are timing resistors and $C$ is the timing capacitor.
 
 
 
-### Bistable
-There are two stable states in bistable mode.  
-It does not require any capacitor.  
-The output remains in one state until an external signal forces it to change.  
-In this configuration, the 555 timer behaves like an SR latch with two threshold levels, $\frac{V_{cc}}{3}$ and $\frac{2V_{cc}}{3}$. Because it has two stable states, it is called “bistable”.  
+### C. Bistable Mode
 
-1. Assume the starting point is $Q=0$, and $\overline{Q}=1$.  
-The voltage divider branch ($V_{cc}$-R’-R’-R’-GND) sets the reference levels:  
-Top comparator reference: $\frac{2V_{cc}}{3}$  
-Bottom comparator reference: $\frac{V_{cc}}{3}$  
+Bistable mode has **two stable states** and does not require a capacitor. In this configuration the 555 timer behaves like an SR latch.
 
-If both inputs are inactive:  
-For the top comparator: $V^+ < \frac{2V_{cc}}{3}$, so $R=0$.  
-For the bottom comparator: $V^- > \frac{V_{cc}}{3}$, so $S=0$.  
+Assume the starting state is $Q = 0$. With no inputs applied, $S = 0,\; R = 0$
 
-$S=0$, $R=0 \rightarrow Q$ remains 0.  
-This is a stable state.  
+so the latch holds this state.
 
-2. Apply a trigger signal (Set operation)  
-Now apply a low signal to the trigger input (bottom comparator). The voltage at its inverting input goes below $\frac{V_{cc}}{3}$.  
-For the bottom comparator: $V^- < V^+=\frac{V_{cc}}{3}$, so its output becomes 1. That is, $S=1$.  
-For the top comparator: unchanged, $R=0$.  
+Applying a low trigger signal causes the trigger voltage to fall below $\frac{V_{cc}}{3}$, then $S = 1,\quad R = 0$,
+which sets the latch and produces $Q = 1$.
 
-$S=1$, $R=0 \rightarrow Q=1$, $\overline{Q}=0$.  
+Applying a reset signal raises the threshold input above $\frac{2}{3}V_{cc}$. Now $S = 0,\quad R = 1$
+which resets the output to $Q = 0$.
 
-After the trigger returns to high level, $S$ goes back to 0. But $Q$ remains 1.  
-Therefore, this is another stable state.  
+Thus bistable mode allows the 555 timer to operate as a simple flip-flop controlled by trigger and reset signals.
 
-3. Apply reset signal  
-Now apply a high signal to the threshold input (top comparator), making its non-inverting input higher than $\frac{2V_{cc}}{3}$.  
-For the top comparator: $V^+ \ge V^-=\frac{2V_{cc}}{3}$, so its output becomes 1. That is, $R=1$.  
-For the bottom comparator: unchanged, $S=0$.  
 
-$S=0$, $R=1 \rightarrow Q=0$, $\overline{Q}=1$.  
-
-After the reset signal is removed, $R$ returns to 0.  
-$S=0$, $R=0 \rightarrow$ Hold. $Q$ remains 0. Back to the first stable state.  
-
-In conclusion, bistable mode turns the 555 timer into a simple flip-flop. It has two stable states, and the output changes only when an external trigger or reset signal forces it to switch.
 ## Non-Ideal Characteristics
 Some non-idealities of the 555 timer include generation of noise and limited frequency ranges for some models. For high precision use-cases, there is noise and distortion. It can additionally be inaccurate for longer periods of time.
 These issues can be mitigated by using matched resistors and capacitors for more accurate timing, using capacitors at the power and ground pin if it is unused to reduce noise, and using general techniques like using short leads.  
