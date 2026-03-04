@@ -13,7 +13,7 @@ $\quad$ In the past few decades, the implementation of the Butterworth filter ha
 
 ## **Mathematical Foundation**
 
-$\quad$ Consider a linear active two-port double-terminated network. This allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal. Recalling Ohm's Law and the equation for power, we may write 
+$\quad$ Consider a linear active two-port double-terminated network. This allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal [7]. Recalling Ohm's Law and the equation for power, we may write 
 
 $$
 I = \frac{V_s}{R_S + R_L} \quad \text{(Eq. 1)}
@@ -28,7 +28,7 @@ $$
 P_L = \frac{|V_L|^2}{R_L}\quad \text{(Eq. 3)}
 $$
 
-where $$P_{\max}$$ is the maximum transfer with $$R_L$$ and $$R_S$$ as the load and source resistors, respectively. The source and output port voltages $$V_S$$ and $$V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power delivered to the load. This allows us to say 
+where $$P_{\max}$$ is the maximum transfer with $$R_L$$ and $$R_S$$ as the load and source resistors, respectively. The source and output port voltages $$V_S$$ and $$V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power delivered to the load [7]. This allows us to say 
 
 
 $$
@@ -41,37 +41,37 @@ H(s) = \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L} \quad \text{(Eq. 5)
 $$
 
 
-Having defined the transducer function, we now see a class of filters whose frequency response satisfies the attenuation requirements while remaining physically realizable as passive reactance networks. In lossless reciprocal networks, we can express the magnitude of $$H(s)$$ as 
+where $H(s)$ is the transducer function. We now see a class of filters whose frequency response satisfies the attenuation requirements while remaining physically realizable as passive reactance networks. In lossless reciprocal networks, we can express the magnitude of $$H(s)$$ as 
 
 $$
 |H(s)|^2 = {1 + K(s)K(-s)} \quad \text{(Eq. 6)}
 $$
 
-where $$K(s)$$ is a real rational function that completely determines the filter's attenuation behavior. To obtain a response that is maximally flat in the passband and monotonically decreasing with frequency, we choose 
+where $$K(s)$$ is a real rational function that completely determines the filter's attenuation behavior [6]. To obtain a response that is maximally flat in the passband and monotonically decreasing with frequency, we choose 
 
 $$
 K(s)^2 = C_n s^{2n} \quad \text{(Eq. 7)}
 $$
 
-Butterworth filters are initially examined in a normalized form to facilitate analysis. Normalization is the process of temporarily setting the cutoff frequency and impedance level to 1 so we can focus only on the shape of the response and the pole locations. For the normalized Butterworth filter, we choose 
+where $C_n$ is a constant that depends on the order $$n$$ of the system and $$s$$ is the Laplace variable. Butterworth filters are initially examined in a normalized form to facilitate analysis. Normalization is the process of temporarily setting the cutoff frequency and impedance level to 1 so we can focus only on the shape of the response and the pole locations. For the normalized Butterworth filter, we choose 
 
 $$
 K(s) = \pm s^n \quad \text{(Eq. 8)}
 $$ 
 
-The integer $$n$$ is the filter order. It tells us how many poles there are and how steeply the filter rolls after the cutoff frequency. In other words, as $$n$$ increases, the transition from passband to stop band becomes sharper. Substituting the normalized $$K(s)$$ into the transducer-power relation (otherwise known as the Fett-Keller equation), we obtain 
+The integer $$n$$ is the filter order. It tells us how many poles there are and how steeply the filter rolls after the cutoff frequency. In other words, as $$n$$ increases, the transition from passband to stop band becomes sharper. Substituting the normalized $$K(s)$$ into the transducer-power relation, we obtain 
 
 $$
 H(s)H(-s) = 1 + K(s)K(-s) = 1 + (\pm s^n)(\pm (-s)^n) = 1 + (-1)^n s^{2n} \quad \text{(Eq. 9)}
 $$
 
-The poles occur when the aforementioned equation equals zero, but before that, we must recognize the following identity 
+The poles occur when the aforementioned equation equals zero [6], but before that, we must recognize the following identity 
 
 $$
 -(-1)^n = e^{j(\pi + 2\pi k)}, \quad k \in \mathbb{Z} \quad \text{(Eq. 10)}
 $$
 
-This suggests that the poles lie on a unit circle centered at the origin. This pattern is the defining geometric feature of normalized Butterworth filters. Combining the previous steps yields the complete set of roots. As an example, we will do so for $$n$$ = 3. To ensure stability, we retain only those roots whose real parts are negative, meaning they lie in the left half-plane.
+This suggests that the poles lie on a unit circle centered at the origin. This pattern is the defining geometric feature of normalized Butterworth filters [6]. Combining the previous steps yields the complete set of roots. As an example, we will do so for $$n$$ = 3. To ensure stability, we retain only those roots $$s_k$$ whose real parts are negative, meaning they lie in the left half-plane.
 
 
 $$
@@ -89,13 +89,13 @@ $$
 H_3(s) = {s^3 + 2s^2 + 2s + 1} \quad \text{(Eq. 13)}
 $$
 
-This polynomial form is what is ultimately used to analyze the frequency response, scale to a real cutoff frequency, and realize the filter with RC or LC ladder circuits. This leads to the attenuation function
+where $$H_3(s)$$ is the 3rd-order Butterworth polynomial. This polynomial form is what is ultimately used to analyze the frequency response, scale to a real cutoff frequency, and realize the filter with RC or LC ladder circuits [6]. This leads to the attenuation function
 
 $$
 \alpha(\omega) = 10 \cdot \log_{10}\left(1 + \left(\frac{\omega}{\omega_0}\right)^{2n}\right) \quad \text{(Eq. 14)}
 $$
 
-which describes how much a signal is suppressed in magnitude (in dB) as a function of angular frequency in an n-th order Butterworth filter. This focuses on how much the signal’s energy is reduced at different frequencies, since that is usually what engineering specifications are most concerned with. The passband attenuation $$\alpha(\omega_p)$$ is the maximum allowed loss (in dB) inside the passband. It describes how much the signal is allowed to drop before the cutoff frequency. The stop band attenuation $$\alpha(\omega_s)$$ is the minimum required loss (in dB) in the stop band. It is measured at the stop band edge frequency $$\omega_s$$. Before they can be used in the Butterworth magnitude equation, they need to be converted from dB into linear  form. This is achieved through 
+where $\omega$ is the angular frequency of the input signal at which we are evaluating the attenuation and $\omega_0$ is the cutoff angular frequency of the Butterworth filter. The attenuation function describes how much a signal is suppressed in magnitude (in dB) as a function of angular frequency in an n-th order Butterworth filter. This focuses on how much the signal’s energy is reduced at different frequencies, since that is usually what engineering specifications are most concerned with. The passband attenuation $$\alpha(\omega_p)$$ is the maximum allowed loss (in dB) inside the passband. It describes how much the signal is allowed to drop before the cutoff frequency. The stop band attenuation $$\alpha(\omega_s)$$ is the minimum required loss (in dB) in the stop band. It is measured at the stop band edge frequency $$\omega_s$$. Before they can be used in the Butterworth magnitude equation, they need to be converted from dB into linear  form [6]. This is achieved through 
 
 $$
 K_p = \sqrt{10^{\alpha_p/10} - 1} \quad \text{(Eq. 15)}
@@ -105,7 +105,7 @@ $$
 K_s = \sqrt{10^{\alpha_s/10} - 1} \quad \text{(Eq. 16)}
 $$ 
 
-Expressing the design constraints in terms of $$K_p$$ and $$K_s$$ makes it possible to solve directly for the minimum filter order: 
+where $K_p$ is the passband parameter and $K_s$ is the stopband parameter. Expressing the design constraints in terms of $$K_p$$ and $$K_s$$ makes it possible to solve directly for the minimum filter order: 
 
 $$
 n \ge
@@ -165,3 +165,7 @@ $\quad$ The Butterworth filter is still a useful tool in signal processing becau
 [4] S. W. Smith, *The Scientist and Engineer's Guide to Digital Signal Processing*, 2nd ed. San Diego, CA: California Technical Publishing, 1999. [Online]. Available: https://www.dspguide.com/ch20.htm
 
 [5] Texas Instruments, "Analysis of the Sallen-Key Architecture," Application Report SLOA024B, Sep. 2002. [Online]. Available: https://www.ti.com/lit/an/sloa024b/sloa024b.pdf
+
+[6] M. E. Van Valkenburg, Analog Dilter Design, New York, NY, USA: Holt, Rinehart and Winston, 1982.
+
+[7] W. H. Hayt, J. E. Kemmerly, and S. M. Durbin, Engineering Circuit Analysis, 9th ed. New York, NY, USA: McGraw-Hill, 2019.
