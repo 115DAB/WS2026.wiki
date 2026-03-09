@@ -96,9 +96,9 @@ While the symmetric nature of the double-balanced Gilbert Cell has the ideal cha
 # V. Key Performance Metrics
 ## A. Conversion Gain
 Conversion gain is the ratio of the desired Intermediate Frequency (IF) output amplitude to the RF input amplitude. Instead of having conversion loss like passive mixers, the Gilbert cell is an active mixer, typically providing gain. For the basic BJT Gilbert Cell, the voltage conversion gain is approximately given by: 
-<p align="center">
-  $$A_v = \frac{2}{\pi} g_m R_L \tag{1}$$
-</p>
+
+$$A_v = \frac{2}{\pi} g_m R_L \tag{1}$$
+
 
 Higher gain reduces the noise of the next stages, but can limit linearity. [10]
 
