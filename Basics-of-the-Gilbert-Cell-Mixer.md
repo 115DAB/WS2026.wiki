@@ -97,7 +97,7 @@ While the symmetric nature of the double-balanced Gilbert Cell has the ideal cha
 ## A. Conversion Gain
 Conversion gain is the ratio of the desired Intermediate Frequency (IF) output amplitude to the RF input amplitude. Instead of having conversion loss like passive mixers, the Gilbert cell is an active mixer, typically providing gain. For the basic BJT Gilbert Cell, the voltage conversion gain is approximately given by: 
 
-$$A_v = \frac{2}{\pi} g_m R_L \tag{1}$$
+<p align="center"> $$A_v = \frac{2}{\pi} g_m R_L \hspace{3cm} (1)$$ </p>
 
 Where $A_v$ is the conversion gain, $g_m$ is the transconductance, and $R_L$ is the load resistance. Higher gain reduces the noise of the next stages, but can limit linearity [8].
 
@@ -106,9 +106,7 @@ The linearity of the Gilbert Cell is mainly defined by the 1dB compression point
 
 ## C. Noise Figure
 The Noise Figure is defined as the degradation of the signal-to-noise ratio (SNR): 
-<p align="center">
-  $$NF = \frac{SNR_{in}}{SNR_{out}}$$
-</p>
+<p align="center"> $$NF = \frac{SNR_{in}}{SNR_{out}} \hspace{3cm} (2)$$ </p>
 
 The Double-Side Band (DSB) Noise Figure includes noise from the signal band and the image band. The Single-Side Band (SSB) Noise Figure filters out the image band noise. This results in an NF that is slightly higher than the DSB Noise Figure. For this reason, the DSB NF is commonly cited in datasheets because it appears lower, making the mixer look more effective. Switching the quad transistor also generates noise, called the Flicker Noise. Taking this noise into account is critical in Direct Conversion Receivers and CMOS implementations [11].
 
