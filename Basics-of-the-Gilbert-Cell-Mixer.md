@@ -99,11 +99,10 @@ Conversion gain is the ratio of the desired Intermediate Frequency (IF) output a
 
 $$A_v = \frac{2}{\pi} g_m R_L \tag{1}$$
 
-
-Higher gain reduces the noise of the next stages, but can limit linearity. [10]
+Where A_v is the conversion gain, g_m is the transconductance, and R_L is the load resistance. Higher gain reduces the noise of the next stages, but can limit linearity [8].
 
 ## B. Linearity
-The linearity of the Gilbert Cell is mainly defined by the 1dB compression point. The 1dB Compression Point is the input power level where the output power level drops 1dB. Signals that exceed this level are subject to clipping, causing severe distortion. This metric defines how much headroom the mixer has. [11]
+The linearity of the Gilbert Cell is mainly defined by the 1dB compression point. The 1dB Compression Point is the input power level where the output power level drops 1dB. Signals that exceed this level are subject to clipping, causing severe distortion. This metric defines how much headroom the mixer has [7].
 
 ## C. Noise Figure
 The Noise Figure is defined as the degradation of the signal-to-noise ratio (SNR): 
@@ -111,32 +110,35 @@ The Noise Figure is defined as the degradation of the signal-to-noise ratio (SNR
   $$NF = \frac{SNR_{in}}{SNR_{out}}$$
 </p>
 
-The DSB Noise Figure includes noise from the signal band and the image band. The SSB Noise Figure filters out the image band noise. This results in an NF that is slightly higher than the DSB Noise Figure. For this reason, the DSB NF is commonly cited in datasheets because it appears lower, making the mixer look more effective. Switching the quad transistor also generates noise, called the Flicker Noise. Taking this noise into account is critical in Direct Conversion Receivers and CMOS implementations. [12]
+The Double-Side Band (DSB) Noise Figure includes noise from the signal band and the image band. The Single-Side Band (SSB) Noise Figure filters out the image band noise. This results in an NF that is slightly higher than the DSB Noise Figure. For this reason, the DSB NF is commonly cited in datasheets because it appears lower, making the mixer look more effective. Switching the quad transistor also generates noise, called the Flicker Noise. Taking this noise into account is critical in Direct Conversion Receivers and CMOS implementations [11].
 
 ## D. Power Consumption vs. Headroom
-The Gilbert Cell stacks three layers of active devices: The current source, the RF pair, and the switching quad. This feeds into a subsequent load. Maintaining high linearity usually conflicts with modern low-power and voltage requirements. [13]
+The Gilbert Cell stacks three layers of active devices: The current source, the RF pair, and the switching quad. This feeds into a subsequent load. Maintaining high linearity usually conflicts with modern low-power and voltage requirements [2].
 
 # VI. Modern Applications
+The design trade-offs and performance metrics of Gilbert Cell mixers ultimately shape how they are implemented in practical RF systems. These characteristics make the topology particularly well-suited for several modern communication architectures.
+
 ## A. Direct Conversion Receivers
-Direct conversion receivers, also known as zero IF receivers, are widely used and popularized for their ability to eliminate the complexity of converting the input signal into one or more intermediate frequencies, as well as eliminating the use of bulky image-rejection filters and IF filters found in a heterodyne receiver. The function of a zero-IF receiver is that the RF signal is mixed directly down to baseband, placing an immense burden on the mixer used. For a DCR to properly recover the initial signal, it must perform adequate I/Q demodulation. A topology that includes a single mixer would cause spectral folding in which the upper and lower sidebands overlap and collapse on top of each other. A double-balanced Gilbert Cell Mixer is often used for its fully differential property, allowing for phase information to be protected from distortion and orthogonal projections for I and Q signal components. However, using a Gilbert Cell for DCR comes with its own hurdles. Namely, LO leakage from the Gilbert Cell that reflects off the antenna and back into the mixer creates an unwanted DC offset. In addition, a working DCR requires that the two Gilbert Cells be perfectly identical, risking a warping of data if this isn’t the case. 
+Direct conversion receivers (zero-IF receivers) are widely used because they remove the need for intermediate frequency stages and the bulky image-rejection and IF filters required in heterodyne architectures. The function of a zero-IF receiver is that the RF signal is mixed directly down to baseband, placing an immense burden on the mixer used. For a DCR to properly recover the initial signal, it must perform adequate I/Q demodulation. A topology that includes a single mixer would cause spectral folding in which the upper and lower sidebands overlap and collapse on top of each other. A double-balanced Gilbert Cell Mixer is often used for its fully differential property, allowing for phase information to be protected from distortion and orthogonal projections for I and Q signal components. However, using a Gilbert Cell for DCR comes with its own hurdles. Namely, LO leakage from the Gilbert Cell that reflects off the antenna and back into the mixer creates an unwanted DC offset. In addition, a working DCR requires that the two Gilbert Cells be perfectly identical, risking a warping of data if this isn’t the case. 
 <p align="center">
   <br>
 <img width="385" height="330" alt="Screenshot 2026-02-15 233745" src="https://github.com/user-attachments/assets/9daf2420-3051-41d6-9132-a3eeb0a6ddac" />
 <br>
-  <em>Figure 9: A proposed design for the implementation of a Gilbert Cell Mixer that limits the effect of low flicker noise on SNR for a direct conversion receiver. [8]
+  <em>Figure 9: A proposed design for the implementation of a Gilbert Cell Mixer that limits the effect of low flicker noise on SNR for a direct conversion receiver. [1]
 </em>
 </p>
 
 ## B. Variable Gain Amplifiers
-VGA’s are employed in many analog and RF applications to maximize overall system dynamic range. Without gain control, extreme signals are either buried in noise or driven into compression. VGAs allow the system to adapt dynamically, maintaining optimal signal level throughout the system. Typical VGA design goals include a constant bandwidth across a wide gain range, linear dB gain control, low NF, low distortion, and low power consumption [18]. Multiplier-based VGAs’ signals are multiplied by a control voltage, providing smooth gain variation. For this implementation, Gilbert cells are especially attractive as they inherently provide differential operation and four-quadrant multiplication. 
+VGA’s are employed in many analog and RF applications to maximize overall system dynamic range. Without gain control, extreme signals are either buried in noise or driven into compression. VGAs allow the system to adapt dynamically, maintaining optimal signal level throughout the system. Typical VGA design goals include a constant bandwidth across a wide gain range, linear dB gain control, low NF, low distortion, and low power consumption [10]. Multiplier-based VGAs’ signals are multiplied by a control voltage, providing smooth gain variation. For this implementation, Gilbert cells are especially attractive as they inherently provide differential operation and four-quadrant multiplication. 
 
 ## C. Software Defined Radio
-New research proposes the use of Gilbert Mixers as a reconfigurable block used in making software-defined radios. This use is characterized by its ability to provide wideband performance and a high level of integration, aspects that are essential for modern communication systems. For SDR systems, a single mixer operating within a wideband would be able to convert multiple RF signals to a single IF signal, reducing cost and design complexity. While there are currently no industrial standards defined for SDR’s, their mixers require them to be able to maintain high image rejection ratios, low noise figure, and be able to provide linear operation while maintaining stability [9]. Gilbert mixers are commonly used in SDR’s receiver architecture as they provide high bandwidth and wideband performance without degradation in the performance parameters. 
+New research proposes the use of Gilbert Mixers as a reconfigurable block used in making software-defined radios. This use is characterized by its ability to provide wideband performance and a high level of integration, aspects that are essential for modern communication systems. For SDR systems, a single mixer operating within a wideband would be able to convert multiple RF signals to a single IF signal, reducing cost and design complexity. While there are currently no industrial standards defined for SDR’s, their mixers require them to be able to maintain high image rejection ratios, low noise figure, and provide linear operation while maintaining stability [9]. Gilbert mixers are commonly used in SDR’s receiver architecture as they provide high bandwidth and wideband performance without degradation in the performance parameters. 
+
 <p align="center">
   <br>
 <img width="529" height="448" alt="Screenshot 2026-02-15 220453" src="https://github.com/user-attachments/assets/1d57078c-4f69-4444-abb3-fb31026c7d9d" />
 <br>
-  <em>Figure 10: A proposed design for a reconfigurable Gilbert Mixer for SDR’s. The mixer is merged with an LNA employing gm-boosting and current bleeding techniques, allowing the design to attain high CG, low noise figure, and low power consumption. [9]
+  <em>Figure 10: A proposed design for a reconfigurable Gilbert Mixer for SDR’s. The mixer is merged with an LNA employing gm-boosting and current bleeding techniques, allowing the design to attain high CG, low noise figure, and low power consumption. [13]
 </em>
 </p>
 
@@ -145,45 +147,35 @@ New research proposes the use of Gilbert Mixers as a reconfigurable block used i
 The Gilbert Cell Mixer is still the foundation of the contemporary RF integrated circuit design. With its two-sided architecture, it provides better port-port isolation and even-order distortion suppression than many other topologies. While the move to deep submicron technologies in the manufacturing of these chips has presented some challenging issues in terms of restricted headroom for voltage and susceptibility to flicker noise in Direct Conversion Receivers, the topology has proven to be very adaptable. The folded Gilbert Cell and the strategic utilization of PMOS switching pairs are innovations that can be used to address these limitations and balance the gain, linearity, and noise performance trade-offs. With wireless standards ever moving towards software-defined and wideband systems, the Gilbert Cell can combine high integration with strong performance, which will make it a key building block in the next generation of communication architecture.
 
 
-### Word Count: 1775
+### Word Count: 1820
 
 # References
-[1] G. Piccinni, G. Avitabile, G. Coviello and C. Talarico, "Gilbert cell mixer design based on a novel systematic approach for nanoscale technologies," 2017 IEEE 18th Wireless and Microwave Technology Conference (WAMICON), Cocoa Beach, FL, USA, 2017, pp. 1-4, 
-doi: 10.1109/WAMICON.2017.7930249
+[1] M. Abdelghany, A. I. A. Galal, R. K. Pokharel, H. Kanaya, and K. Yoshida, "A low flicker noise direct conversion receiver for the IEEE 802.11a wireless LAN standard," in APMC 2009 - Asia Pacific Microwave Conference 2009, 2009, pp. 1647–1650, doi: 10.1109/APMC.2009.5384336.
 
-[2] Ghasemian, H., Karami, S., Abiri, E. et al. Design of a Low Power Analog and Multi-shaped Fully Programmable Twin-Cell Membership Function Generator Circuit in 65 nm CMOS Technology. Circuits Syst Signal Process 40, 2–21 (2021),
-[doi: 10.1007/s00034-020-01463-1](https://doi.org/10.1007/s00034-020-01463-1)
+[2] H. Darabi and A. A. Abidi, "Noise in RF-CMOS Mixers: A Simple Physical Model," IEEE J. Solid-State Circuits, vol. 35, no. 1, pp. 15–25, Jan. 2000, doi: 10.1109/4.818916.
 
-[3] K. Fedick and C. Christoffersen, "Effect of Wavelet Selection on Periodic Steady-State Analysis," IEEE Access, vol. 8, pp. 63319–63328, 2020, doi: 10.1109/ACCESS.2020.2983736
+[3] P. T. de Boer, "Gilbert Cell Mixers," PA3FWM’s Technical Notes, May 2023. [Online]. Available:[ https://pa3fwm.nl/technotes/tn34-gilbert-cell-mixer.html](https://pa3fwm.nl/technotes/tn34-gilbert-cell-mixer.html).
 
-[4] B. Patel and A. Mankad, "Design of Gilbert Cell Mixer Using CMOS Technology," International Journal of Advanced in Management, Technology and Engineering Sciences, vol. 8, no. 4, pp. 633-638, Apr. 2018
+[4] K. Fedick and C. Christoffersen, "Effect of Wavelet Selection on Periodic Steady-State Analysis," IEEE Access, vol. 8, pp. 63319–63328, 2020, doi: 10.1109/ACCESS.2020.2983736.
 
-[5] J. P. Silver, "Gilbert Cell Mixer Design Tutorial," RFIC.co.uk, pp. 1-20. [Online].[ Available: https://picture.iczhiku.com/resource/eetop/sHIgZwqrAFezaBvC.pdf](https://picture.iczhiku.com/resource/eetop/sHIgZwqrAFezaBvC.pdf)
+[5] H. Ghasemian, S. Karami, E. Abiri, and M. Taherzadeh-Sani, "Design of a Low Power Analog and Multi-shaped Fully Programmable Twin-Cell Membership Function Generator Circuit in 65 nm CMOS Technology," Circuits, Syst., Signal Process., vol. 40, pp. 2–21, 2021, doi: 10.1007/s00034-020-01463-1.
 
-[6] B. Gilbert, "A precise four-quadrant multiplier with subnanosecond response," in IEEE Journal of Solid-State Circuits, vol. 3, no. 4, pp. 365-373, Dec. 1968, 
-doi: 10.1109/JSSC.1968.1049925
+[6] B. Gilbert, "A precise four-quadrant multiplier with subnanosecond response," IEEE J. Solid-State Circuits, vol. 3, no. 4, pp. 365–373, Dec. 1968, doi: 10.1109/JSSC.1968.1049924.
 
-[7] P. T. de Boer, "Gilbert Cell Mixers," PA3FWM’s Technical Notes, May 2023. [Online]. Available:[ https://pa3fwm.nl/technotes/tn34-gilbert-cell-mixer.html](https://pa3fwm.nl/technotes/tn34-gilbert-cell-mixer.html)
+[7] "IP3 and Intermodulation Guide," Analog Devices Technical Articles, n.d. [Online]. Available:[ https://www.analog.com/en/resources/technical-articles/ip3-and-intermodulation-guide.html](https://www.analog.com/en/resources/technical-articles/ip3-and-intermodulation-guide.html)
 
-[8] Abdelghany, Mahmoud & Galal, A.I.A. & Pokharel, R.K. & Kanaya, Haruichi & Yoshida, K.. (2010). A low flicker noise direct conversion receiver for the IEEE 802.11a wireless LAN standard. APMC 2009 - Asia Pacific Microwave Conference 2009. 1647 - 1650. 
-doi: 10.1109/APMC.2009.5384336
+[8] "The Importance of Input Linearity for Optimizing RF Receiver Designs," Qorvo Design Hub Blog, Oct. 2018. [Online]. Available:[ https://www.qorvo.com/design-hub/blog/the-importance-of-input-linearity-for-optimizing-rf-receiver-designs](https://www.qorvo.com/design-hub/blog/the-importance-of-input-linearity-for-optimizing-rf-receiver-designs)
 
-[9] Mehta S, Li XJ, Donelli M. Design and Analysis of a Reconfigurable Gilbert Mixer for Software-Defined Radios. Sensors (Basel). 2021 Apr 12;21(8):2711. doi: 10.3390/s21082711. PMID: 33921476; PMCID: PMC8070334.
+[9] S. Mehta, X. J. Li, and M. Donelli, "Design and Analysis of a Reconfigurable Gilbert Mixer for Software-Defined Radios," Sensors (Basel), vol. 21, no. 8, p. 2711, Apr. 2021, doi: 10.3390/s21082711.
 
-[9] C. Poole, "Lecture 17: Microwave Mixers," Microwave Electronics, Dept. of Electronic Engineering, Univ. of Nottingham, 2016. [Online]. Available: https://www.clivepoole.com/wp-content/uploads/2016/07/Lecture-17-Microwave-Mixers.pdf
+[10] S. Palermo, "Lecture 25: Variable Gain Amplifiers (VGAs)," ECEN 474: Analog VLSI Circuit Design, Texas A&M University, Fall 2010.
 
-[10] "The Importance of Input Linearity for Optimizing RF Receiver Designs," Qorvo Design Hub Blog, Oct. 2018. [Online]. Available: https://www.qorvo.com/design-hub/blog/the-importance-of-input-linearity-for-optimizing-rf-receiver-designs
+[11] B. Patel and A. Mankad, "Design of Gilbert Cell Mixer Using CMOS Technology," Int. J. Adv. Manag. Technol. Eng. Sci., vol. 8, no. 4, pp. 633–638, Apr. 2018.
 
-[11] "IP3 and Intermodulation Guide," Analog Devices Technical Articles, n.d. [Online]. Available: https://www.analog.com/en/resources/technical-articles/ip3-and-intermodulation-guide.html
+[12] G. Piccinni, G. Avitabile, G. Coviello, and C. Talarico, "Gilbert cell mixer design based on a novel systematic approach for nanoscale technologies," in 2017 IEEE 18th Wireless and Microwave Technology Conference (WAMICON), Cocoa Beach, FL, USA, 2017, pp. 1–4, doi: 10.1109/WAMICON.2017.7930249.
 
-[13] H. Darabi and A. A. Abidi, "Noise in RF-CMOS Mixers: A Simple Physical Model," IEEE Journal of Solid-State Circuits, vol. 35, no. 1, pp. 15-25, Jan. 2000. doi: 10.1109/4.818916
+[13] C. Poole, "Lecture 17: Microwave Mixers," Microwave Electronics, Dept. of Electronic Engineering, Univ. of Nottingham, 2016. [Online]. Available:[ https://www.clivepoole.com/wp-content/uploads/2016/07/Lecture-17-Microwave-Mixers.pdf](https://www.clivepoole.com/wp-content/uploads/2016/07/Lecture-17-Microwave-Mixers.pdf)
 
-[14] "Active vs Passive RF Mixers: Trade-offs," Electronics Notes, n.d. [Online]. Available: https://www.electronics-notes.com/articles/radio/rf-mixer/active-vs-passive-rf-mixers-tradeoffs-advantages-disadvantages.php
+[14] S. Samadhiya and R. Khatri, "Design and Analysis of Low-power, Low voltage 3.5-10GHz Folded Gilbert cell Mixer for UWB Application," in 2011 International Conference on Multimedia, Signal Processing and Communication Technologies, 2011, pp. 204–207.
 
-[15] S. Samadhiya and R. Khatri, "Design and Analysis of Low-power, Low voltage 3.5-10GHz [16] Folded Gilbert cell Mixer for UWB Application," in 2011 International Conference on Multimedia, Signal Processing and Communication Technologies, 2011, pp. 204-207.
-
-[17] D. Singh and R. Khatri, "Designing of Double Balanced Gilbert Mixer for Direct Conversion Receiver," 2018 4th International Conference for Convergence in Technology (I2CT), Mangalore, India, 2018, pp. 1-5, doi: 10.1109/I2CT42659.2018.9057950. 
-
-[18] S. Palermo, "Lecture 25: Variable Gain Amplifiers (VGAs)," 
-ECEN 474: Analog VLSI Circuit Design, 
-Texas A&M University, Fall 2010.
+[15] J. P. Silver, "Gilbert Cell Mixer Design Tutorial," RFIC.co.uk, pp. 1–20. [Online]. Available:[ https://picture.iczhiku.com/resource/eetop/sHIgZwqrAFezaBvC.pdf](https://picture.iczhiku.com/resource/eetop/sHIgZwqrAFezaBvC.pdf).
