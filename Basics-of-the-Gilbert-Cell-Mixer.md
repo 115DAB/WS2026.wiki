@@ -3,11 +3,11 @@
 </p>
 
 # I. Introduction
-The Gilbert Cell is an active RF mixer that performs frequency translation, or mixing, by multiplying two input signals. In a Gilbert Cell mixer, an input RF signal is multiplied with a Local Oscillator, outputting a signal that contains the sum and difference frequencies. This allows the signal to be up-converted for transmission or down-converted for reception. The symmetrical double-balanced mixer architecture cancels out the LO and RF signals at the output, suppressing even-order frequencies and common-mode noise. The Gilbert Cell is the fundamental building block for virtually all modern communication systems, such as cell phones, Bluetooth, and Wi-Fi. 
+The Gilbert Cell is an active RF mixer that performs frequency translation, or mixing, by multiplying two input signals. In a Gilbert Cell mixer, an input RF signal is multiplied by a Local Oscillator, producing signals at the sum and difference frequencies. This allows the signal to be up-converted for transmission or down-converted for reception. The symmetrical double-balanced mixer architecture cancels out the Local Oscillator (LO) and Radio Frequency (RF) signals at the output, suppressing even-order frequencies and common-mode noise. The Gilbert Cell is the fundamental building block for virtually all modern communication systems, such as cell phones, Bluetooth, and Wi-Fi. 
 
 
 # II. History
-The Gilbert Cell Mixer originally comes from a circuit designed and patented by Howard Jones in 1963, which uses the same triple-stacked differential-pair topology. Barrie Gilbert independently produced an expanded design in 1967 while working for Tektronix, implementing a translinear design. Gilbert’s linearized design is more commonly used in multipliers rather than RF mixers, where his design is shown in Figure 1 with diode-connected BJTs. However, his publication in the IEEE Journal of Solid-State Circuits became so popularized with his mathematical analysis of the architecture that the circuit topology became universally known as the Gilbert Cell [7].
+The Gilbert Cell Mixer originally comes from a circuit designed and patented by Howard Jones in 1963, which uses the same triple-stacked differential-pair topology. Barrie Gilbert independently produced an expanded design in 1967 while working for Tektronix, implementing a translinear design. Gilbert’s linearized design is more commonly used in multipliers rather than in RF mixers, where his design is shown in Figure 1 with diode-connected BJTs. However, his publication in the IEEE Journal of Solid-State Circuits became so popularized with his mathematical analysis of the architecture that the circuit topology became universally known as the Gilbert Cell [3].
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/5e0c99b8-44e3-4d1d-803a-bcddc97b3b48" width="280" alt="gilbert_multiplier">
@@ -17,71 +17,71 @@ The Gilbert Cell Mixer originally comes from a circuit designed and patented by 
 
 
 # III. Circuit Architecture
-The Gilbert Cell Mixer architecture consists of three vertically stacked stages: the transconductance stage, the switching stage, and the intermediate frequency stage, as shown in Figure 2. The transconductance stage converts input voltage signals into current signals for the switching stage. The switching stage is then driven by a Local Oscillator (LO) signal to produce a reversed-polarity Radio Frequency (RF) signal at the LO frequency [1]. The output is then taken at the intermediate frequency (IF) stage differentially, also known as the load stage.
+The Gilbert Cell Mixer architecture consists of three vertically stacked stages: the transconductance stage, the switching stage, and the intermediate frequency stage, as shown in Figure 2. The transconductance stage converts input voltage signals into current signals for the switching stage. The switching stage is then driven by an LO signal to produce a reversed-polarity RF signal at the LO frequency [12]. The output is then taken at the intermediate frequency (IF) stage differentially, also known as the load stage.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/88067fad-9bcb-4b9a-8135-56205276e49f" width="300" alt="double_balanced_gilbert_cell">
   <br>
-  <em>Figure 2: Architecture of a Conventional Double Balanced Gilbert Cell Mixer [1]
+  <em>Figure 2: Architecture of a Conventional Double Balanced Gilbert Cell Mixer [12]
 </em>
 </p>
 
 ## A. Transconductance Stage
-The transconductance stage serves as the differential bias current for the switching stage. To vary the bias currents with respect to each other, the transconductance stage consists of its own differential pair controlled by the RF input signal. As seen in Figure 3, the currents are balanced with respect to the tail current based on the input voltage difference. This current imbalance is what leads to a differential gain, and without this stage, no modulated signal would be processed.
+The transconductance stage serves as the differential bias current for the switching stage. To vary the bias currents with respect to each other, the transconductance stage consists of its own differential pair controlled by the RF input signal. As seen in Figure 3a and Figure 3b, the currents are balanced with respect to the tail current based on the input voltage difference. This current imbalance is what leads to a differential gain, and without this stage, no modulated signal would be processed.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/0dcfe482-0763-4a0e-8dfb-2542f7a58a22" width="500" alt="diff_pair_transfer_characteristics">
   <br>
-  <em>Figure 3: (a) Differential Pair Schematic (b) Current Transfer Characteristics [2]
+  <em>Figure 3: (a) Differential Pair Schematic (b) Current Transfer Characteristics [5]
 </em>
 </p>
 
 ## B. Switching Stage
-The switching stage consists of two cross-connected differential pairs, which allow either an inverting or a non-inverting output relative to the input. This four-transistor stage is driven by the LO and is where the signal multiplication between the LO and RF occurs. If both pairs were to be biased with equal currents, assuming matched transistors, the differential output voltage would be zero. However, a difference in bias currents leads to a differential gain, allowing for a conversion gain proportional to the current difference. Additionally, the phase reversal occurs when the LO signal polarity flips due to the cross connection, allowing for the inverting and non-inverting outputs. Due to this cross-coupled connection, the LO signal itself appears as a common-mode signal that would be ideally removed at the differential output, providing a high LO-IF isolation. [4] This mixing can be seen in Figure 4, where input A represents the RF signal, input B represents the LO signal, and the output signal is taken differentially.
+The switching stage consists of two cross-connected differential pairs, which allow either an inverting or a non-inverting output relative to the input. This four-transistor stage is driven by the LO and is where the signal multiplication between the LO and RF occurs. If both pairs were to be biased with equal currents, assuming matched transistors, the differential output voltage would be zero. However, a difference in bias currents leads to a differential gain, allowing for a conversion gain proportional to the current difference. Additionally, the phase reversal occurs when the LO signal polarity flips due to the cross connection, allowing for the inverting and non-inverting outputs. Due to this cross-coupled connection, the LO signal itself appears as a common-mode signal that would be ideally removed at the differential output, providing a high LO-IF isolation [11]. This mixing can be seen in Figure 4, where input A represents the RF signal, input B represents the LO signal, and the output signal is taken differentially.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/7733011f-6944-4133-b493-4753c0419fa5" width="400" alt="gilbert_cell_waveforms">
   <br>
-  <em>Figure 4: Input and output waveforms for the Gilbert Cell Mixer [3]
+  <em>Figure 4: Input and output waveforms for the Gilbert Cell Mixer [4]
 </em>
 </p>
 
 ## C. Intermediate Frequency / Load Stage
-The final stage of the Gilbert Cell is the load stage, whose primary function is to convert the differential currents back into a differential output voltage. The conversion occurs with the load resistors, although the use of passive loads leads to higher conversion losses and noise figures compared to active loads [5]. As mentioned previously, any common-mode noise or LO signal that ‘leaks’ through the switching stage will be rejected due to the differential output. 
+The final stage of the Gilbert Cell is the load stage, whose primary function is to convert the differential currents back into a differential output voltage. The conversion occurs with the load resistors, although the use of passive loads leads to higher conversion losses and noise figures compared to active loads [15]. As mentioned previously, any common-mode noise or LO signal that ‘leaks’ through the switching stage will be rejected due to the differential output. 
 
 
 # IV. Design Limitations & Trade-offs
 
 ## A. Voltage Headroom
-The conventional Gilbert Cell topology requires the vertical stacking of the transconductance stage, the switching quad and the load stage between the supply rails. This architecture has a serious limitation on the voltage headroom, especially in the modern deep submicron technologies of the 1.2V or 1.8V supply voltages [15]. This "stacking" constraint often leads to a trade-off between the linearity and the conversion gain.
+The conventional Gilbert Cell topology requires the vertical stacking of the transconductance stage, the switching quad, and the load stage between the supply rails. This architecture has a serious limitation on the voltage headroom, especially in the modern deep submicron technologies of the 1.2V or 1.8V supply voltages [14]. This "stacking" constraint often leads to a trade-off between the linearity and the conversion gain.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/d13be69a-c916-498a-858c-4525008edf35" width="400" alt="Stacked">
   <br>
-  <em>Figure 5: A typical switching active mixer with a noise source shown at the transconductor input (Standard Stacked) [13]
+  <em>Figure 5: A typical switching active mixer with a noise source shown at the transconductor input (Standard Stacked) [2]
 </em>
 </p>
 
-In order to overcome this, a folded Gilbert Cell topology is often used. This architecture isolates the DC bias path of the transconductance and switching stage, which enables the RF stage to be biased with high current for linearity while the switching stage is biased with less current for headroom conservation [15].
+In order to overcome this, a folded Gilbert Cell topology is often used. This architecture isolates the DC bias path of the transconductance and switching stage, which enables the RF stage to be biased with high current for linearity while the switching stage is biased with less current for headroom conservation [14].
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/9e1aa571-f06b-41dd-b309-d10532b83be1" width="400" alt="Folded">
   <br>
-  <em>Figure 6: Baseband Folded Gilbert-Cell Mixer [15]
+  <em>Figure 6: Baseband Folded Gilbert-Cell Mixer [14]
 </em>
 </p>
 
 ## B. Flicker Noise
-In Direct Conversion Receivers (DCR), the RF signal is directly mixed to baseband, which makes the system very sensitive to flicker (1/f) noise produced by the active mixing devices [13]. In a Gilbert Cell, this noise is mainly contributed by the switching quad through two mechanisms: the "direct mechanism", in which low-frequency noise modulates the zero-crossing instants of the LO waveform, and the "indirect mechanism", which is caused by the charging and discharging of parasitic tail capacitance [13]. 
+In Direct Conversion Receivers (DCR), the RF signal is directly mixed to baseband, which makes the system very sensitive to flicker (1/f) noise produced by the active mixing devices [2]. In a Gilbert Cell, this noise is mainly contributed by the switching quad through two mechanisms: the "direct mechanism", in which low-frequency noise modulates the zero-crossing instants of the LO waveform, and the "indirect mechanism", which is caused by the charging and discharging of parasitic tail capacitance [2]. 
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/b2b436a7-f67a-4828-90b3-b9f929e6da6a" width="300" alt="Switch">
   <br>
-  <em>Figure 7: (a) Switch input voltage and (b) Mixer output current decomposed into Noiseless response and pulse of noise indicates the Direct Flicker Noise Mechanism [13]
+  <em>Figure 7: (a) Switch input voltage and (b) Mixer output current decomposed into Noiseless response and pulse of noise indicates the Direct Flicker Noise Mechanism [2]
 </em>
 </p>
 
-To overcome this, designs commonly use PMOS transistors for the switching stage in a folded topology. The PMOS devices have less native flicker noise than NMOS, and the folded structure enables biasing the device at currents close to zero, which greatly suppresses 1/f noise contribution [15].
+To overcome this, designs commonly use PMOS transistors for the switching stage in a folded topology. The PMOS devices have less native flicker noise than NMOS, and the folded structure enables biasing the device at currents close to zero, which greatly suppresses 1/f noise contribution [14].
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/cda92f66-1fe8-4c9e-a066-2654e1759ea8" width="300" alt="Cap">
@@ -91,13 +91,13 @@ To overcome this, designs commonly use PMOS transistors for the switching stage 
 </p>
 
 ## C. Transistor Mismatch
-While the symmetric nature of the double-balanced Gilbert Cell has the ideal characteristic of suppressing even-order distortion and common-mode noise, physical device imperfections limit this performance. Mismatches in the threshold voltage (Vth) or physical dimensions (W/L) of the switching transistors cause an equivalent input DC offset voltage [13]. This offset effectively unbalances the mixer, and low-frequency flicker noise from the transconductance stage, which should ideally be upconverted to the LO frequency, is allowed to "leak" directly to the baseband output [13]. This leakage may result in the Signal-to-Noise Ratio (SNR) degradation in Zero-IF systems, and this is why careful layout matching is required, and often folded topologies must be used, to reduce the switch bias currents [15].
+While the symmetric nature of the double-balanced Gilbert Cell has the ideal characteristic of suppressing even-order distortion and common-mode noise, physical device imperfections limit this performance. Mismatches in the threshold voltage (Vth) or physical dimensions (W/L) of the switching transistors cause an equivalent input DC offset voltage [2]. This offset effectively unbalances the mixer, and low-frequency flicker noise from the transconductance stage, which should ideally be upconverted to the LO frequency, is allowed to "leak" directly to the baseband output [3]. This leakage may result in the Signal-to-Noise Ratio (SNR) degradation in Zero-IF systems, and this is why careful layout matching is required, and often folded topologies must be used, to reduce the switch bias currents [14].
 
 # V. Key Performance Metrics
 ## A. Conversion Gain
-Conversion gain is the ratio of the desired intermediate frequency (IF) output amplitude to the radio frequency (RF) input amplitude. Instead of having conversion loss like passive mixers, the Gilbert cell is an active mixer, typically providing gain. For the basic BJT Gilbert Cell, the voltage conversion gain is approximately: 
+Conversion gain is the ratio of the desired Intermediate Frequency (IF) output amplitude to the RF input amplitude. Instead of having conversion loss like passive mixers, the Gilbert cell is an active mixer, typically providing gain. For the basic BJT Gilbert Cell, the voltage conversion gain is approximately given by: 
 <p align="center">
-  $$A_v = \frac{2}{\pi} g_m R_L$$
+  $$A_v = \frac{2}{\pi} g_m R_L \tag{1}$$
 </p>
 
 Higher gain reduces the noise of the next stages, but can limit linearity. [10]
