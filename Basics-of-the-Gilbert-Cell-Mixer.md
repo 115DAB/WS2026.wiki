@@ -99,7 +99,7 @@ Conversion gain is the ratio of the desired Intermediate Frequency (IF) output a
 
 $$A_v = \frac{2}{\pi} g_m R_L \tag{1}$$
 
-Where A_v is the conversion gain, g_m is the transconductance, and R_L is the load resistance. Higher gain reduces the noise of the next stages, but can limit linearity [8].
+Where $A_v$ is the conversion gain, $g_m$ is the transconductance, and $R_L$ is the load resistance. Higher gain reduces the noise of the next stages, but can limit linearity [8].
 
 ## B. Linearity
 The linearity of the Gilbert Cell is mainly defined by the 1dB compression point. The 1dB Compression Point is the input power level where the output power level drops 1dB. Signals that exceed this level are subject to clipping, causing severe distortion. This metric defines how much headroom the mixer has [7].
