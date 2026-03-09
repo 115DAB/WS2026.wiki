@@ -118,7 +118,7 @@ $\quad$ The Butterworth filter is widely known for its maximally flat passband, 
 
 ### **vs. Chebyshev and Elliptic**
 <p align="center">
-  <img width="600" height="422" alt="image" src="<img width="588" height="413" alt="image" src="https://github.com/user-attachments/assets/54241939-98fb-41ba-be7b-af2409971f07">
+  <img width="588" height="413" alt="image" src="https://github.com/user-attachments/assets/54241939-98fb-41ba-be7b-af2409971f07" />
   <br>
   <em> Figure 1. Butterworth vs. Chebyshev frequency response roll-off.
 </p>
