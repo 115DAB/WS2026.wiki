@@ -13,53 +13,49 @@ $\quad$ In the past few decades, the implementation of the Butterworth filter ha
 
 ## **Mathematical Foundation**
 
-$\quad$ Consider a linear active two-port double-terminated network. This allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal [7]. Recalling Ohm's Law and the equation for power, we may write 
-
-$$
-I = \frac{V_s}{R_S + R_L} \quad \text{(Eq. 1)}
-$$
+$\quad$ Consider a linear active two-port double-terminated network. This allows us to define the transducer function, which describes how efficiently power is transferred from a source to a load through the network (filter). Maximum power transfer from a source to a load occurs when the source and load resistors are equal [7]. This allows us to write the maximumtransfer with $$R_L$$ and $$R_S$$ as the load and source resistors, respectively, as shown below in (1). 
 
 $$
 P_{\max} = I \cdot V_L = \left(\frac{V_s}{R_S + R_L}\right)^2 R_L
-= \frac{V_s^2}{4R_S} \quad \text{(Eq. 2)}
+= \frac{V_s^2}{4R_S} \quad \text{(1)}
 $$
 
 $$
-P_L = \frac{|V_L|^2}{R_L}\quad \text{(Eq. 3)}
+P_L = \frac{|V_L|^2}{R_L}\quad \text{(2)}
 $$
 
-where $$P_{\max}$$ is the maximum transfer with $$R_L$$ and $$R_S$$ as the load and source resistors, respectively. The source and output port voltages $$V_S$$ and $$V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network. The efficiency is captured by the transducer function, defined in terms of the ratio between the maximum available source power and the power delivered to the load [7]. This allows us to say 
+The source and output port voltages $$V_S$$ and $$V_L$$, together with their corresponding currents, characterize the efficiency of power transfer through the network [7]. The efficiency is captured by the transducer function, defined in terms of the ratio between (1) and (2), as shown below. This allows us to then define the transducer function (3). 
 
 
 $$
 \frac{P_{\max}}{P_L}
-= \left( \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L} \right)^2 \quad \text{(Eq. 4)}
+= \left( \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L} \right)^2 \quad 
 $$
 
 $$
-H(s) = \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L} \quad \text{(Eq. 5)}
+H(s) = \frac{1}{2} \sqrt{\frac{R_L}{R_S}} \, \frac{V_S}{V_L} \quad \text{(Eq. 3)}
 $$
 
 
-where $H(s)$ is the transducer function. We now see a class of filters whose frequency response satisfies the attenuation requirements while remaining physically realizable as passive reactance networks. In lossless reciprocal networks, we can express the magnitude of $$H(s)$$ as 
+We now see a class of filters whose frequency response satisfies the attenuation requirements while remaining physically realizable as passive reactance networks. In lossless reciprocal networks, we can express the magnitude of $$H(s)$$ as 
 
 $$
-|H(s)|^2 = {1 + K(s)K(-s)} \quad \text{(Eq. 6)}
+|H(s)|^2 = H(s)H(-s) = {1 + K(s)K(-s)} \quad 
 $$
 
 where $$K(s)$$ is a real rational function that completely determines the filter's attenuation behavior [6]. To obtain a response that is maximally flat in the passband and monotonically decreasing with frequency, we choose 
 
 $$
-K(s)^2 = C_n s^{2n} \quad \text{(Eq. 7)}
+K(s)^2 = C_n s^{2n} \quad
 $$
 
 where $C_n$ is a constant that depends on the order $$n$$ of the system and $$s$$ is the Laplace variable. Butterworth filters are initially examined in a normalized form to facilitate analysis. Normalization is the process of temporarily setting the cutoff frequency and impedance level to 1 so we can focus only on the shape of the response and the pole locations. For the normalized Butterworth filter, we choose 
 
 $$
-K(s) = \pm s^n \quad \text{(Eq. 8)}
+K(s) = \pm s^n \quad \text{(Eq. 4)}
 $$ 
 
-The integer $$n$$ is the filter order. It tells us how many poles there are and how steeply the filter rolls after the cutoff frequency. In other words, as $$n$$ increases, the transition from passband to stop band becomes sharper. Substituting the normalized $$K(s)$$ into the transducer-power relation, we obtain 
+The integer $$n$$ is the filter order. It tells us how many poles there are and how steeply the filter rolls after the cutoff frequency. In other words, as $$n$$ increases, the transition from passband to stop band becomes sharper. Substituting Eq. 4 into the transducer-power relation, we obtain 
 
 $$
 H(s)H(-s) = 1 + K(s)K(-s) = 1 + (\pm s^n)(\pm (-s)^n) = 1 + (-1)^n s^{2n} \quad \text{(Eq. 9)}
