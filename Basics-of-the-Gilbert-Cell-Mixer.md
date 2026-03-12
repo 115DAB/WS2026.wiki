@@ -144,7 +144,7 @@ New research proposes the use of Gilbert Mixers as a reconfigurable block used i
 The Gilbert Cell Mixer is still the foundation of the contemporary RF integrated circuit design. With its two-sided architecture, it provides better port-port isolation and even-order distortion suppression than many other topologies. While the move to deep submicron technologies in the manufacturing of these chips has presented some challenging issues in terms of restricted headroom for voltage and susceptibility to flicker noise in Direct Conversion Receivers, the topology has proven to be very adaptable. The folded Gilbert Cell and the strategic utilization of PMOS switching pairs are innovations that can be used to address these limitations and balance the gain, linearity, and noise performance trade-offs. With wireless standards ever moving towards software-defined and wideband systems, the Gilbert Cell can combine high integration with strong performance, which will make it a key building block in the next generation of communication architecture.
 
 
-### Word Count: 1820
+### Word Count: 1897
 
 # References
 [1] P. T. de Boer, "Gilbert Cell Mixers," PA3FWM’s Technical Notes, May 2023. [Online]. Available:[ https://pa3fwm.nl/technotes/tn34-gilbert-cell-mixer.html](https://pa3fwm.nl/technotes/tn34-gilbert-cell-mixer.html).
