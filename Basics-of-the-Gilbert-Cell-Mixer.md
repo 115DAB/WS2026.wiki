@@ -107,7 +107,7 @@ The linearity of the Gilbert Cell is mainly defined by the 1dB compression point
 The Noise Figure is defined as the degradation of the signal-to-noise ratio (SNR) from the input to the output, given in equation 2. 
 <p align="center"> $$NF = \frac{SNR_{in}}{SNR_{out}} \hspace{3cm} (2)$$ </p>
 
-The Double-Side Band (DSB) Noise Figure includes noise from the signal band and the image band. The Single-Side Band (SSB) Noise Figure filters out the image band noise. This results in an NF that is slightly higher than the DSB Noise Figure. For this reason, the DSB NF is commonly cited in datasheets because it appears lower, making the mixer look more effective. Switching the quad transistor also generates noise, called the Flicker Noise. Taking this noise into account is critical in Direct Conversion Receivers and CMOS implementations [5].
+Where $SNR_{IN}$ is the input SNR, and $SNR_{OUT}$ is the output SNR. The Double-Side Band (DSB) Noise Figure includes noise from the signal band and the image band. The Single-Side Band (SSB) Noise Figure filters out the image band noise. This results in an NF that is slightly higher than the DSB Noise Figure. For this reason, the DSB NF is commonly cited in datasheets because it appears lower, making the mixer look more effective. Switching the quad transistor also generates noise, called the Flicker Noise. Taking this noise into account is critical in Direct Conversion Receivers and CMOS implementations [5].
 
 ## D. Power Consumption vs. Headroom
 The Gilbert Cell stacks three layers of active devices: The current source, the RF pair, and the switching quad. This feeds into a subsequent load. Maintaining high linearity usually conflicts with modern low-power and voltage requirements [9].
