@@ -52,7 +52,7 @@ The final stage of the Gilbert Cell is the load stage, whose primary function is
 # IV. Design Limitations & Trade-offs
 
 ## A. Voltage Headroom
-The conventional Gilbert Cell topology requires the vertical stacking of the transconductance stage, the switching quad, and the load stage between the supply rails. This architecture has a serious limitation on the voltage headroom, especially in the modern deep submicron technologies of the 1.2V or 1.8V supply voltages [8]. This "stacking" constraint often leads to a trade-off between the linearity and the conversion gain.
+The conventional Gilbert Cell topology requires the vertical stacking of the transconductance stage, the switching quad, and the load stage between the supply rails. This architecture has a serious limitation on the voltage headroom, especially in the modern deep submicron technologies of the 1.2V or 1.8V supply voltages [8]. This "stacking" constraint often leads to a trade-off between the linearity and the conversion gain. A typical active mixer topology can be seen in Figure 5.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/d13be69a-c916-498a-858c-4525008edf35" width="400" alt="Stacked">
@@ -61,7 +61,7 @@ The conventional Gilbert Cell topology requires the vertical stacking of the tra
 </em>
 </p>
 
-In order to overcome this, a folded Gilbert Cell topology is often used. This architecture isolates the DC bias path of the transconductance and switching stage, which enables the RF stage to be biased with high current for linearity while the switching stage is biased with less current for headroom conservation [8].
+In order to overcome this, a folded Gilbert Cell topology is often used, which can be seen in Figure 6. This architecture isolates the DC bias path of the transconductance and switching stage, which enables the RF stage to be biased with high current for linearity while the switching stage is biased with less current for headroom conservation [8].
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/9e1aa571-f06b-41dd-b309-d10532b83be1" width="400" alt="Folded">
@@ -71,7 +71,7 @@ In order to overcome this, a folded Gilbert Cell topology is often used. This ar
 </p>
 
 ## B. Flicker Noise
-In Direct Conversion Receivers (DCR), the RF signal is directly mixed to baseband, which makes the system very sensitive to flicker (1/f) noise produced by the active mixing devices [9]. In a Gilbert Cell, this noise is mainly contributed by the switching quad through two mechanisms: the "direct mechanism", in which low-frequency noise modulates the zero-crossing instants of the LO waveform, and the "indirect mechanism", which is caused by the charging and discharging of parasitic tail capacitance [9]. 
+In Direct Conversion Receivers (DCR), the RF signal is directly mixed to baseband, which makes the system very sensitive to flicker (1/f) noise produced by the active mixing devices [9]. In a Gilbert Cell, this noise is mainly contributed by the switching quad through two mechanisms: the "direct mechanism", in which low-frequency noise modulates the zero-crossing instants of the LO waveform, and the "indirect mechanism", which is caused by the charging and discharging of parasitic tail capacitance [9]. The switching voltage and output currents can be seen in Figure 7a and Figure 7b.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/b2b436a7-f67a-4828-90b3-b9f929e6da6a" width="300" alt="Switch">
@@ -80,7 +80,7 @@ In Direct Conversion Receivers (DCR), the RF signal is directly mixed to baseban
 </em>
 </p>
 
-To overcome this, designs commonly use PMOS transistors for the switching stage in a folded topology. The PMOS devices have less native flicker noise than NMOS, and the folded structure enables biasing the device at currents close to zero, which greatly suppresses 1/f noise contribution [8].
+To overcome this, designs commonly use PMOS transistors for the switching stage in a folded topology. The PMOS devices have less native flicker noise than NMOS, and the folded structure enables biasing the device at currents close to zero, which greatly suppresses 1/f noise contribution [8]. The resulting waveforms of the voltage and currents can be seen in Figures 8a, 8b, and 8c.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/cda92f66-1fe8-4c9e-a066-2654e1759ea8" width="300" alt="Cap">
@@ -116,7 +116,7 @@ The Gilbert Cell stacks three layers of active devices: The current source, the 
 The design trade-offs and performance metrics of Gilbert Cell mixers ultimately shape how they are implemented in practical RF systems. These characteristics make the topology particularly well-suited for several modern communication architectures.
 
 ## A. Direct Conversion Receivers
-Direct conversion receivers (zero-IF receivers) are widely used because they remove the need for intermediate frequency stages and the bulky image-rejection and IF filters required in heterodyne architectures. The function of a zero-IF receiver is that the RF signal is mixed directly down to baseband, placing an immense burden on the mixer used. For a DCR to properly recover the initial signal, it must perform adequate I/Q demodulation. A topology that includes a single mixer would cause spectral folding in which the upper and lower sidebands overlap and collapse on top of each other. A double-balanced Gilbert Cell Mixer is often used for its fully differential property, allowing for phase information to be protected from distortion and orthogonal projections for I and Q signal components. However, using a Gilbert Cell for DCR comes with its own hurdles. Namely, LO leakage from the Gilbert Cell that reflects off the antenna and back into the mixer creates an unwanted DC offset. In addition, a working DCR requires that the two Gilbert Cells be perfectly identical, risking a warping of data if this isn’t the case. 
+Direct conversion receivers (zero-IF receivers) are widely used because they remove the need for intermediate frequency stages and the bulky image-rejection and IF filters required in heterodyne architectures. The function of a zero-IF receiver is that the RF signal is mixed directly down to baseband, placing an immense burden on the mixer used. For a DCR to properly recover the initial signal, it must perform adequate I/Q demodulation. A topology that includes a single mixer would cause spectral folding in which the upper and lower sidebands overlap and collapse on top of each other. A double-balanced Gilbert Cell Mixer is often used for its fully differential property, allowing for phase information to be protected from distortion and orthogonal projections for I and Q signal components. A full implementation of this cell with low flicker noise is shown in Figure 9. However, using a Gilbert Cell for DCR comes with its own hurdles. Namely, LO leakage from the Gilbert Cell that reflects off the antenna and back into the mixer creates an unwanted DC offset. In addition, a working DCR requires that the two Gilbert Cells be perfectly identical, risking a warping of data if this isn’t the case. 
 <p align="center">
   <br>
 <img width="385" height="330" alt="Screenshot 2026-02-15 233745" src="https://github.com/user-attachments/assets/9daf2420-3051-41d6-9132-a3eeb0a6ddac" />
@@ -129,7 +129,7 @@ Direct conversion receivers (zero-IF receivers) are widely used because they rem
 VGA’s are employed in many analog and RF applications to maximize overall system dynamic range. Without gain control, extreme signals are either buried in noise or driven into compression. VGAs allow the system to adapt dynamically, maintaining optimal signal level throughout the system. Typical VGA design goals include a constant bandwidth across a wide gain range, linear dB gain control, low NF, low distortion, and low power consumption [13]. Multiplier-based VGAs’ signals are multiplied by a control voltage, providing smooth gain variation. For this implementation, Gilbert cells are especially attractive as they inherently provide differential operation and four-quadrant multiplication. 
 
 ## C. Software Defined Radio
-New research proposes the use of Gilbert Mixers as a reconfigurable block used in making software-defined radios. This use is characterized by its ability to provide wideband performance and a high level of integration, aspects that are essential for modern communication systems. For SDR systems, a single mixer operating within a wideband would be able to convert multiple RF signals to a single IF signal, reducing cost and design complexity. While there are currently no industrial standards defined for SDR’s, their mixers require them to be able to maintain high image rejection ratios, low noise figure, and provide linear operation while maintaining stability [14]. Gilbert mixers are commonly used in SDR’s receiver architecture as they provide high bandwidth and wideband performance without degradation in the performance parameters. 
+New research proposes the use of Gilbert Mixers as a reconfigurable block used in making software-defined radios, as seen in Figure 10. This use is characterized by its ability to provide wideband performance and a high level of integration, aspects that are essential for modern communication systems. For SDR systems, a single mixer operating within a wideband would be able to convert multiple RF signals to a single IF signal, reducing cost and design complexity. While there are currently no industrial standards defined for SDR’s, their mixers require them to be able to maintain high image rejection ratios, low noise figure, and provide linear operation while maintaining stability [14]. Gilbert mixers are commonly used in SDR’s receiver architecture as they provide high bandwidth and wideband performance without degradation in the performance parameters. 
 
 <p align="center">
   <br>
@@ -144,7 +144,7 @@ New research proposes the use of Gilbert Mixers as a reconfigurable block used i
 The Gilbert Cell Mixer is still the foundation of the contemporary RF integrated circuit design. With its two-sided architecture, it provides better port-port isolation and even-order distortion suppression than many other topologies. While the move to deep submicron technologies in the manufacturing of these chips has presented some challenging issues in terms of restricted headroom for voltage and susceptibility to flicker noise in Direct Conversion Receivers, the topology has proven to be very adaptable. The folded Gilbert Cell and the strategic utilization of PMOS switching pairs are innovations that can be used to address these limitations and balance the gain, linearity, and noise performance trade-offs. With wireless standards ever moving towards software-defined and wideband systems, the Gilbert Cell can combine high integration with strong performance, which will make it a key building block in the next generation of communication architecture.
 
 
-### Word Count: 1897
+### Word Count: 1967
 
 # References
 [1] P. T. de Boer, "Gilbert Cell Mixers," PA3FWM’s Technical Notes, May 2023. [Online]. Available:[ https://pa3fwm.nl/technotes/tn34-gilbert-cell-mixer.html](https://pa3fwm.nl/technotes/tn34-gilbert-cell-mixer.html).
