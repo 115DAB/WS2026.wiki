@@ -31,12 +31,12 @@ Note: The Voltage Common Collector (VCC) pin is the positive power supply pin, w
 | :--- | :--- | :--- |
 | 1 | GND | Ground Reference Voltage (0V) for the Chip. All voltages measured are referenced to this pin. |
 | 2 | Trigger | Starts the timing signal and is connected to the inverting input of the lower comparator. As soon as the voltage falls under 1/3VCC, the internal flip flop is activated, and Pin #3 will go HIGH. |
-| 3 | Output | Result of the timer’s logic state and uses a “totem-pole” structure so it can both push and pull current. The Bipolar 555 has a maximum ability to push or pull 200mA, which allows it to drive many different devices. The output is generally at or very close to 0V when the device is low, and at approximately 1.7V-VCC when the device is high. |
+| 3 | Output | Result of the timer’s logic state and uses a “totem-pole” structure so it can both push and pull current. The Bipolar 555 has a maximum ability to push or pull 200mA, which allows it to drive many different devices. The output is generally at or very close to 0V when the device is low, and at approximately VCC-1.7V when the device is high. |
 | 4 | Reset | Forces the output low regardless of the state of any of the other pins. This is an active low reset, where if the pin is below 0.7V the output is forced low. If unused, it should be connected to VCC to prevent unintended resets from stray signals. |
 | 5 | Control Voltage | Allows you to connect a voltage externally to the internal 2/3VCC divider point and adjust the trigger voltage and timing behavior. This enables pulse width modulation or frequency modulation, turning the 555 into a voltage-controlled oscillator. |
 | 6 | Threshold | Indicates when the time cycle is over. When the voltage reaches 2/3 VCC, the flip-flop resets, Pin #3 goes LOW and Pin #7 is activated. |
 | 7 | Discharge | Internally connected to the open collector of a transistor. When off, the capacitor will charge; when on, the capacitor will discharge rapidly to ground. It acts as a ground switch that is synchronized with the output. |
-| 8 | Supply Voltage | Typically require between 4.5V and 15V; some CMOS versions may function as low as 1V. |
+| 8 | Supply Voltage | Typically require between 4.5V and 16V; some CMOS versions may function as low as 1.5V. |
 
 
 ## Modes of Operation
