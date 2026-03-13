@@ -21,23 +21,22 @@ talk about the circuit itself; what its made of
     Figure 2. Pin configuration of NE555 IC timer (top view).
 </p>
 
-Here, we delve deeper 8-pin DIP package, since it is the more common version of the IC. 
+Here, we delve deeper into the 8-pin DIP package, since it is the more common version of the IC.   
 
-**Pin 1 (GND):** Ground reference voltage (0 V) for the chip. All voltage measurements are referenced relative to this pin.  
+Note: The Voltage Common Collector (VCC) pin is the positive power supply pin, which is typically 3.3V or 5V.
 
-**Pin 2 (Trigger):** This pin starts the timing signal, and is connected to the inverting input of the lower comparator within the chip. When the voltage goes under 1/3 VCC, the inner flip-flop activates, pushing pin 3 into a high state.  
+### 555 Timer Pin Configuration
 
-**Pin 3 (Output):** This is the result of the timer's logic state. Output is in a "totem-pole" configuration, meaning it can both push current out and pull current in. The common bipolar 555 stands apart from most logic ICs, since it can supply or absorb as much as 200 mA, allowing it to drive many components without an extra transistor. Typically, this stays near 0V at its low state, or Voltage Common Collector (VCC)-1.7V (due to internal transistors). The voltage common collector is the positive power supply pin using bipolar junction transistors (BJTs), which is typically 5V or 3.3V. 
-
-**Pin 4 (Reset):** This pin bypasses all other pin conditions, immediately pulling the output to low. This pin is active when the pin is below 0.7V (an active low). If this pin isn't being actively used, it should be connected to VCC. Left floating, it could capture stray signals, triggering unintended resets, causing instability.  
-
-**Pin 5 (Control Voltage)** This pin allows direct access to the internal 2/3 VCC voltage divider point. Applying an external voltage shifts the trigger voltage, shifting the timing behavior. This allows for Pulse Width Modulation (PWM) or Frequency Modulation (FM), turning the 555 into a voltage-controlled oscillator (VCO). However, in most applications, this pin is connected to ground through a 10 nF capacitor, filtering out power supply noise.   
-
-**Pin 6 (Threshold)** The threshold pin detects when the timing cycle should end. Once the voltage exceeds 2/3 VCC, the flip-flop resets, and as a result the Output (Pin 3) goes to Low and the Discharge (Pin 7) activates.  
-
-**Pin 7 (Discharge)**  This pin provides a path to discharge the timing capacitor, and is internally connected to the open-collector of a transistor. When the transistor is off (open circuit), the capacitor charges, and when the transistor is on (shorted to ground), the capacitor discharges rapidly to ground. Essentially, this pin acts as a switch to ground and is synchronized with Pin 3 (Output). The main difference between the two pins is that Pin 3 pushes voltage out, whereas Pin 7 pulls current in.  
-
-**Pin 8 (Supply Voltage)** Pin 8 functions as the positive power supply terminal. Standard 555 timers operate somewhere between 4.5V and 15V, with some CMOS types operating as low as 1V. However, when the output switches, it can draw a massive spike of current, and thus a bypass capacitor is important to Pin 8 and Pin 1 to stabilize the power supply voltage during these spikes.  
+| Pin # | Name | Purpose |
+| :--- | :--- | :--- |
+| 1 | GND | Ground Reference Voltage (0V) for the Chip. All voltages measured are referenced to this pin. |
+| 2 | Trigger | Starts the timing signal and is connected to the inverting input of the lower comparator. As soon as the voltage falls under 1/3VCC, the internal flip flop is activated, and Pin #3 will go HIGH. |
+| 3 | Output | Result of the timer’s logic state and uses a “totem-pole” structure so it can both push and pull current. The Bipolar 555 has a maximum ability to push or pull 200mA, which allows it to drive many different devices. The output is generally at or very close to 0V when the device is low, and at approximately 1.7V-VCC when the device is high. |
+| 4 | Reset | Forces the output low regardless of the state of any of the other pins. This is an active low reset, where if the pin is below 0.7V the output is forced low. If unused, it should be connected to VCC to prevent unintended resets from stray signals. |
+| 5 | Control Voltage | Allows you to connect a voltage externally to the internal 2/3VCC divider point and adjust the trigger voltage and timing behavior. This enables pulse width modulation or frequency modulation, turning the 555 into a voltage-controlled oscillator. |
+| 6 | Threshold | Indicates when the time cycle is over. When the voltage reaches 2/3 VCC, the flip-flop resets, Pin #3 goes LOW and Pin #7 is activated. |
+| 7 | Discharge | Internally connected to the open collector of a transistor. When off, the capacitor will charge; when on, the capacitor will discharge rapidly to ground. It acts as a ground switch that is synchronized with the output. |
+| 8 | Supply Voltage | Typically require between 4.5V and 15V; some CMOS versions may function as low as 1V. |
 
 
 ## Modes of Operation
