@@ -36,7 +36,7 @@ Note: The Voltage Common Collector (VCC) pin is the positive power supply pin, w
 | 5 | Control Voltage | Allows you to connect a voltage externally to the internal 2/3VCC divider point and adjust the trigger voltage and timing behavior. This enables pulse width modulation or frequency modulation, turning the 555 into a voltage-controlled oscillator. |
 | 6 | Threshold | Indicates when the time cycle is over. When the voltage reaches 2/3 VCC, the flip-flop resets, Pin #3 goes LOW and Pin #7 is activated. |
 | 7 | Discharge | Internally connected to the open collector of a transistor. When off, the capacitor will charge; when on, the capacitor will discharge rapidly to ground. It acts as a ground switch that is synchronized with the output. |
-| 8 | Supply Voltage | Typically require between 4.5V and 16V; some CMOS versions may function as low as 1.5V [4]. |
+| 8 | Supply Voltage | Typically requires between 4.5V and 16V; some CMOS versions may function as low as 1.5V [4]. |
 
 
 ## Modes of Operation
