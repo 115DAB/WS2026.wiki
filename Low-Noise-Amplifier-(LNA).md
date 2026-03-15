@@ -32,51 +32,76 @@ To evaluate an LNA architecture's ability to balance physical limitations agains
 
 ### I) Noise Figure (NF)
 
-Noise figure is one of the most important metrics in LNA design, since it evaluates the LNA's decay of the signal-to-noise ratio (SNR). Therefore, a lower NF value generally indicates better performance because it means the LNA is adding less noise to the signal. The noise factor (F) of a linear noisy two-port network is defined below. [2]
+Noise figure is one of the most important metrics in LNA design, since it evaluates the degradation of the signal-to-noise ratio (SNR). Therefore, a lower NF value generally indicates better performance because it means the LNA is adding less noise to the signal. The **noise factor** \(F\) of a linear noisy two-port network is defined as [2]
 
-<div align="center">
+$$
+F=\frac{\mathrm{SNR}_{in}}{\mathrm{SNR}_{out}}
+$$
 
-**F = F_min + (R_n / G_s) |Y_s − Y_opt|²**    (1) [3]
+**Equation (1).**
 
-</div>
+The **noise figure** is the noise factor expressed in decibels:
+
+$$
+NF = 10\log_{10}(F)
+$$
+
+**Equation (2).**
+
+Using transistor noise parameters, the noise factor can also be written as [3]
+
+$$
+F = F_{\min} + \frac{R_n}{G_s}\left|Y_s - Y_{opt}\right|^2
+$$
+
+**Equation (3).**
 
 where:
 
-- **F_min:** Theoretical minimum noise when admittance matches.
-- **R_n:** Sensitivity of the noise factor of the given device.
-- **Y_s:** Source admittance looking into the network.
-- **Y_opt:** Optimum source admittance.
-- **Noise Factor / F = SNR_in / SNR_out**
+- **\(F_{\min}\):** Theoretical minimum noise factor when the source admittance is optimally matched.
+- **\(R_n\):** Equivalent noise resistance, indicating the sensitivity of the noise factor to source mismatch.
+- **\(Y_s\):** Source admittance looking into the network.
+- **\(G_s\):** Real part of the source admittance.
+- **\(Y_{opt}\):** Optimum source admittance.
+- **\(F = \mathrm{SNR}_{in}/\mathrm{SNR}_{out}\):** Linear noise factor.
 
 ### II) Gain
 
-Gain is the LNA's amplification factor, expressed as the ratio of the output voltage to the input voltage. This explicitly measures how much the amplifier scales the incoming signal's amplitude. In analog systems, gain is usually measured in decibels:
+Gain is the LNA's amplification factor. In RF circuits, gain is usually expressed as **power gain** in decibels:
 
-<div align="center">
+$$
+G_{dB} = 10\log_{10}\left(\frac{P_{out}}{P_{in}}\right)
+$$
 
-**Gain_dB = 20 log₁₀(V_out / V_in)**    (2) [1]
+**Equation (4).**
 
-</div>
+In simplified discussions, voltage gain may also be written as
+
+$$
+G_{v,dB} = 20\log_{10}\left(\frac{V_{out}}{V_{in}}\right)
+$$
+
+**Equation (5).**
 
 Amplifier gain has many design trade-offs. High gain is usually desired because it improves the strength of the output signal. However, excessive gain could also introduce additional noise and distortion into the signal if not properly accounted for. The gain of the LNA must be high enough to suppress the additional noise contributions of subsequent stages, particularly the mixer. [1]
 
 ### III) Figure of Merit
 
-LNA design must simultaneously balance several competing and often interrelated performance metrics. For example, reducing noise could lead to an excessive increase in power consumption. Therefore, a figure of merit (FoM), such as that shown in equation 3, is used to measure device performance. [2]
+LNA design must simultaneously balance several competing and often interrelated performance metrics. For example, reducing noise could lead to an excessive increase in power consumption. Therefore, a figure of merit (FoM), such as that shown in Equation (6), is used to measure device performance. [2]
 
-<div align="center">
+$$
+\mathrm{FoM}_{LNA} = \frac{G \times IIP3 \times f_T}{(F - 1)\times P_{DC}}
+$$
 
-**FoM_LNA = (G × IIP3 × f_T) / ((F − 1) × P_DC)**    (3) [2]
-
-</div>
+**Equation (6).**
 
 where:
 
-- **G:** Gain of device
-- **f_T:** LNA bandwidth
-- **IIP3:** Input-Referred 3rd Order Intercept Point (linearity), where two tones compress your signal
-- **F − 1:** Excess noise factor
-- **P_DC:** DC power consumption
+- **\(G\):** Linear gain of device
+- **\(f_T\):** LNA bandwidth
+- **\(IIP3\):** Input-referred third-order intercept point, which measures linearity
+- **\(F - 1\):** Excess noise factor
+- **\(P_{DC}\):** DC power consumption
 
 This figure of merit combines several metrics to reward designs that achieve high gain, linearity, and bandwidth, while keeping excess noise factor and power consumption low. No single FoM captures all necessary design constraints, so different FoM expressions are used depending on the system's specific requirements. [1]
 
@@ -89,13 +114,37 @@ This figure of merit combines several metrics to reward designs that achieve hig
 <br><em>Fig. 6. Common Base/Common Gate with Inductive Load [3]</em>
 </div>
 
-<div align="center">
+$$
+F = 1 + g_m R_s + \left(\frac{R_s}{R_1}\right)\left(1+\frac{1}{g_m R_s}\right)^2
+$$
 
-**NF = 1 + g_m R_s + (R_s / R₁) (1 + 1/(g_m R_s))²**    (6) [1]
+**Equation (7).**
 
-</div>
+If expressed in decibels, the corresponding noise figure is
 
-The CB/CG topology is mainly used for noise cancellation due to its good broadband input matching, with 1/g_m = 50 Ω for impedance matching to ensure no reflection. [4] The source input offers good linearity, stability, and wideband performance, but has low gain, which is why the NF is poor. A static voltage bias is required to maintain the turn-on of the transistor, which contributes to significant power consumption to achieve impedance matching. [3 & 4]
+$$
+NF = 10\log_{10}(F)
+$$
+
+**Equation (8).**
+
+The CB/CG topology is mainly used for noise cancellation due to its good broadband input matching, with
+
+$$
+R_{in} \approx \frac{1}{g_m}
+$$
+
+**Equation (9).**
+
+For impedance matching to a \(50\,\Omega\) source, this implies
+
+$$
+\frac{1}{g_m} \approx 50\,\Omega
+$$
+
+**Equation (10).**
+
+to ensure minimal reflection. [4] The source input offers good linearity, stability, and wideband performance, but has low gain, which is why the NF is poor. A static voltage bias is required to maintain the turn-on of the transistor, which contributes to significant power consumption to achieve impedance matching. [3 & 4]
 
 ### Common Source / Common Emitter (CS/CE) with Inductive Degeneration
 
@@ -104,11 +153,19 @@ The CB/CG topology is mainly used for noise cancellation due to its good broadba
 <br><em>Fig. 7. Common Source/Common Emitter with Inductive Degeneration [3]</em>
 </div>
 
-<div align="center">
+$$
+F = 1 + g_m R_s \left(\frac{\omega_0}{\omega_T}\right)^2
+$$
 
-**NF = 1 + g_m R_s (ω₀/ω_T)²**    (7) [1]
+**Equation (11).**
 
-</div>
+If expressed in decibels, the corresponding noise figure is
+
+$$
+NF = 10\log_{10}(F)
+$$
+
+**Equation (12).**
 
 The CS/CE has a high gain at resonance, which lowers the NF and rejects out-of-band signals. Since their input inductor allows carrier frequency to be tuned, as shown in Figure 7, two inductors cause it to exhibit narrowband behavior and be more sensitive to parasitic effects. [3 & 4]
 
