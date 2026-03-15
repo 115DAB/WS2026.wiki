@@ -16,15 +16,20 @@ The 1990s saw the development of flip-chip packaging, also called C4 (Controlled
 
 # Packaging Types
 
-Dual Inline Package (DIP): In this through-hole packaging method, two parallel rows of pins extend perpendicularly from package housing. The pins are spaced 2.54 mm (0.1 inches) apart, allowing DIP ICs to be placed on breadboards and perfboards in addition to PCBs. IC sockets may also be used. Variants of DIP ICs packages typically display four, six, eight, 14, 18, 20, 28, or 40 pins and are of a long rectangular form-factor.
+<img width="828" height="393" alt="image" src="https://github.com/user-attachments/assets/b19d1c59-8457-46b6-9d24-b2b89f139f8f" />
+DIP, SOP, QFP, and BGA packaging illustration  ([1])
 
-Small Outline Package SOP: A surface mount packaging method, pins extend from either long side of the rectangular package housing. Spaced 1.27 mm apart or smaller, the pins extend from the side of the package in a gull-wing shape. There are many variations in the SOP family, including Small Outline Integrated Circuit (SOIC), Shrink Small Outline Package (SSOP), Thin Shrink Small Outline Package (TSSOP), and more. This packaging method is widely used in memory chips and amplifiers.
+Dual Inline Package (DIP): In this through-hole packaging method, two parallel rows of pins extend perpendicularly from package housing. The pins are spaced 2.54 mm (0.1 inches) apart, allowing DIP ICs to be placed on breadboards and perfboards in addition to PCBs. IC sockets may also be used. Variants of DIP ICs packages typically display four, six, eight, 14, 18, 20, 28, or 40 pins and are of a long rectangular form-factor. [1]
 
-Quad Flat Package (QFP): Similar in design to SOP, this surface mount packaging method features gull-wing leads. Unlike SOP, the pins extend from all four sides of the package, allowing for greater pin density (QFP packages may have anywhere from 30 to 300 leads). Pin pitch is similar to the SOP family–1.27mm or smaller pitches are available. Due to its small size, high pin density, and resistance to mechanical stress, QFP packaged ICs are often used in mobile phones.
+Small Outline Package (SOP): A surface mount packaging method, pins extend from either long side of the rectangular package housing. Spaced 1.27 mm apart or smaller, the pins extend from the side of the package in a gull-wing shape. There are many variations in the SOP family, including Small Outline Integrated Circuit (SOIC), Shrink Small Outline Package (SSOP), Thin Shrink Small Outline Package (TSSOP), and more. This packaging method is widely used in memory chips and amplifiers. [1]
 
-Ball Grid Array (BGA): In this surface mount packaging method, balls of solder are arranged in a grid pattern on the underside of the package. The solder balls are self-centering, allowing for less precise placement. The contact pitch is typically 1.27mm, but the use of a grid pattern allows for upwards of 200 individual leads. This packaging method is typically used with high-io IC designs, such as chips for mobile phones.
+Quad Flat Package (QFP): Similar in design to SOP, this surface mount packaging method features gull-wing leads. Unlike SOP, the pins extend from all four sides of the package, allowing for greater pin density (QFP packages may have anywhere from 30 to 300 leads). Pin pitch is similar to the SOP family–1.27mm or smaller pitches are available. Due to its small size, high pin density, and resistance to mechanical stress, QFP packaged ICs are often used in mobile phones. [3]
 
-Pin Grid Array (PGA): This through-hole packaging technique is commonly used for microprocessors. The IC is placed within a ceramic package, with an array of pins arranged in a grid pattern on the bottom of the ceramic. The pins may be directly soldered to a PCB or inserted into a corresponding socket. Due to its association with microprocessors, PGA packaged ICs are often used in datacenters, AI, and communications industries.
+Ball Grid Array (BGA): In this surface mount packaging method, balls of solder are arranged in a grid pattern on the underside of the package. The solder balls are self-centering, allowing for less precise placement. The contact pitch is typically 1.27mm, but the use of a grid pattern allows for upwards of 200 individual leads. This packaging method is typically used with high-io IC designs, such as chips for mobile phones. [4]
+
+<img width="1280" height="770" alt="image" src="https://github.com/user-attachments/assets/08211d8c-67d3-4559-b219-96cf53be42b9" />
+
+Pin Grid Array (PGA): This through-hole packaging technique is commonly used for microprocessors. The IC is placed within a ceramic package, with an array of pins arranged in a grid pattern on the bottom of the ceramic. The pins may be directly soldered to a PCB or inserted into a corresponding socket. Due to its association with microprocessors, PGA packaged ICs are often used in datacenters, AI, and communications industries. [2]
 
 # Manufacturing Methods and Materials
 
