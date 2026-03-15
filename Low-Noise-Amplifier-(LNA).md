@@ -42,7 +42,7 @@ where:
 - $R_n$: Sensitivity of the noise factor of the given device.
 - $Y_s$: Source admittance looking into the network.
 - $Y_{\text{opt}}$: Optimum source admittance.
-- Noise Factor: $F = \dfrac{\text{SNR}_{\text{in}}}{\text{SNR}_{\text{out}}}$
+- Noise Factor: $$F = \dfrac{\text{SNR}_{\text{in}}}{\text{SNR}_{\text{out}}}$$
 
 ### II) Gain
 
