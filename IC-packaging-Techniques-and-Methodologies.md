@@ -16,10 +16,10 @@ The 1990s saw the development of flip-chip packaging, also called C4 (Controlled
 
 # Packaging Types
 
-<center>
+<p style="text-align:center">
 <img width="828" height="393" alt="image" src="https://github.com/user-attachments/assets/b19d1c59-8457-46b6-9d24-b2b89f139f8f" />
 
-DIP, SOP, QFP, and BGA packaging illustration  ([1])</center>
+DIP, SOP, QFP, and BGA packaging illustration  ([1])</p>
 
 Dual Inline Package (DIP): In this through-hole packaging method, two parallel rows of pins extend perpendicularly from package housing. The pins are spaced 2.54 mm (0.1 inches) apart, allowing DIP ICs to be placed on breadboards and perfboards in addition to PCBs. IC sockets may also be used. Variants of DIP ICs packages typically display four, six, eight, 14, 18, 20, 28, or 40 pins and are of a long rectangular form-factor. [1]
 
