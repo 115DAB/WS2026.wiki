@@ -9,10 +9,17 @@ Originally, the 555 Timer required 9 pins; however in the summer of 1971, Camenz
 ### The "555" Naming Myth
 Despite popular thought, the name "555" doesn't come from the three 5 kΩ resistors used in the internal voltage divider. Camenzind later stated that the name came from the marketing manager, Art Fury [1]. The digits 555 stuck by chance, since Fury thought that 555 was a memorable number that would be memorable and sell well. 
 ## Internal Architecture
-<img width="629" height="387" alt="image" src="https://github.com/user-attachments/assets/c6b64627-fcdb-480c-9479-d95ae30615f5" />  
 
-source: https://www.ti.com/lit/ds/symlink/ne555.pdf
-talk about the circuit itself; what its made of
+Fig. 1 shows the internal structure [4]. talk about the circuit itself; what its made of
+
+<p align="center">
+<img width="629" height="387" alt="image" src="https://github.com/user-attachments/assets/c6b64627-fcdb-480c-9479-d95ae30615f5" />  
+</p>
+
+<p align="center">
+Figure 1: Internal Architecture
+</p>
+
 ## Pin Configuration  
 <p align="center">
 <img width="279" height="250" alt="image" src="https://github.com/user-attachments/assets/a4d92685-07a5-4b31-8510-f8805fee13f8" />
@@ -134,11 +141,8 @@ Thus bistable mode allows the 555 timer to operate as a simple flip-flop control
 
 
 ## Non-Ideal Characteristics
-Some non-idealities of the 555 timer include generation of noise and limited frequency ranges for some models. For high precision use-cases, there is noise and distortion. It can additionally be inaccurate for longer periods of time.
-These issues can be mitigated by using matched resistors and capacitors for more accurate timing, using capacitors at the power and ground pin if it is unused to reduce noise, and using general techniques like using short leads.  
+Some non-idealities of the 555 timer include being prone to noise and limited frequency ranges of operation for some models. For high precision use-cases, distortion can also emerge as an issue. Over longer periods of time, the timers can become inaccurate, making them challenging to use for some applications. The timer mode’s accuracy heavily depends on the accuracy of the external capacitor, making it easy to implement at the cost of precision [7]. There is additionally timing instability across temperature ranges. These issues can be mitigated by using matched resistors and capacitors for more accurate timing, using capacitors at the power and ground pin if it is unused to reduce noise, and using techniques like using shorter leads to avoid transmission line effects.
 
-## Variants of the Timer
-The most popular device is the standard NE555, which operates from 4.5 to 15V, suitable for all modes of operation. There are CMOS versions, ICL7555, TLC555, which use less power, operating at lower voltages, down to 2V, making them useful for portable applications. Two 555 timers are combined in the 556, which uses a 14-pin package, and four can be found in the 558 timer, with a 16-pin package. More robust versions are built to withstand vibration, different temperatures, and expected interference.  
 
 ## Practical Applications and Example Circuits
 The 555 timer can be used as a continually operating oscillator in the astable mode, a single pulse output in monostable mode, or as a latch in bistable mode.
@@ -147,14 +151,25 @@ Single pulses can be used as an offset for general use. For example a single pul
 Bistable 555 timer operation can be used as a latch to store, read, and reset values for logic operations.
 A fourth use is when it is used as a Schmitt trigger, which converts an analog input to a digital output. It has a high and a low threshold, which when crossed from the center region represent a high and low digital value. The value is retained if in between the two thresholds.  
 ### Example Circuit  
+
+Fig. 3 shows an example circuit that creates an astable operation with an oscillating output at pin 3 connected to an LED. This is a simple application, where we can adjust R2(1k) to finely alter ON time during a cycle and the 470k resistor to alter both ON and OFF time [6].
+
+<p align="center">
 <img width="415" height="225" alt="image" src="https://github.com/user-attachments/assets/da6cb45d-89b6-4ad9-baca-4fecb6a8b2b0" />  
-<img width="415" height="163" alt="image" src="https://github.com/user-attachments/assets/054980f7-3fa2-4e2e-821a-6b152d45a5c4" />  
-  
-This example circuit creates an oscillating output at pin 3 connected to an LED. We can adjust R2 and the 470k resistor to alter the timing of the oscillation.  
+<img width="415" height="163" alt="image" src="https://github.com/user-attachments/assets/054980f7-3fa2-4e2e-821a-6b152d45a5c4" /> 
+</p>
 
---
+<p align="center">
+Figure 3. Oscillator circuit example 
+</p>
 
-# References
+
+## Conclusion
+
+Since its initial iteration in 1971, the 555 timer has proved as a versatile tool in circuit design. Featuring 8 pins in its basic form, the user is given extensive control and options for operation. Monostable mode offers one stable LOW state and requires an external trigger signal to leave the stable state. When triggered, an output pulse of designable length is generated, which can be used for industrial applications and timing scenarios. Astable operation does not require an external signal and creates an oscillation between HIGH and LOW output states, created by the capacitor charging and discharging. This square wave can be used for pulse comparison, digital oscillators, and timing. Bistable mode has two stable modes, not requiring a capacitor. An external signal forces a change in states, creating the functionality of an SR latch with two thresholds, useful for logic and switching. The 555 timer has many variations to combat non-ideal characteristics including imperfect timing, noise-sensitivity, limited operation frequencies, and temperature-dependence. The low cost and variety of use-cases make it ubiquitous and the best-selling IC ever. In the past 55 years, only minimal changes have been made, with billions produced every year [8].
+
+
+## References
 [1] P. Clarke, "Hans Camenzind, 555 timer inventor, dies," EE Times, Aug. 15, 2012. [Online]. Available: https://www.eetimes.com/hans-camenzind-555-timer-inventor-dies/  
   
 [2] B. Sweetman et al., "25 Microchips That Shook the World," IEEE Spectrum, May 1, 2009. [Online]. Available: https://spectrum.ieee.org/25-microchips-that-shook-the-world  
@@ -165,4 +180,8 @@ This example circuit creates an oscillating output at pin 3 connected to an LED.
   
 [5] IC Components, "Timing Integrated Circuit: Design, Operating Modes and Parameters," IC Components Blog, Jan. 12, 2024. [Online]. Available: https://www.ic-components.com/blog/timing-integrated-circuit-design,operating-modes-and-parameters.jsp  
   
-[6] "LED Flasher Circuit using 555 Timer," Circuits DIY, Aug. 31, 2023. [Online]. Available: https://www.circuits-diy.com/led-flasher-circuit-using-555-timer/  
+[6] A. Ejaz "LED Flasher Circuit using 555 Timer," Circuits DIY, Aug. 31, 2023. [Online]. Available: https://www.circuits-diy.com/led-flasher-circuit-using-555-timer/
+
+[7] F. Dostal “The Right Timing,” The Right Timing | Analog Devices, May. 1, 2019. [Online]. Available: www.analog.com/en/resources/technical-articles/the-right-timing.html
+
+[8] V. Kohli “World’s best-selling chip: 555 Timer IC,”  PCIM News Platform, Nov. 13, 2023. [Online] Available: https://news.pcim.mesago.com/worlds-best-selling-chip-555-timer-ic-a-1f9874faa4245407b4e4ca7bb736c7d9/
