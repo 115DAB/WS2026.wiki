@@ -82,7 +82,7 @@ While IC performance is mainly optimized via circuit design techniques, packagin
 
 # References
 
-1. Konstantin Lanzet. “Logic IC Texas Instruments SN5451,” Wikipedia Commons. (accessed Mar 15, 2026).
+1. Konstantin Lanzet. “Logic IC Texas Instruments SN5451,” Wikipedia Commons. https://commons.wikimedia.org/wiki/File:KL_TI_SN5451_Logic_IC_(cropped).jpg (accessed Mar 15, 2026).
 
 2. Dummer, G.W.A. “Electronic Inventions and Discoveries 2nd ed,” Pergamon Press. (accessed Mar 15, 2026).
 
