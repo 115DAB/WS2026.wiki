@@ -89,7 +89,6 @@ ESD damage can cause unexpected failures, but damage can be reduced with semi-co
 ### Grounding Equipment
 Most ESD equipment function by grounding the device and person. They present a path to ground through high resistance, allowing for passive charge dissipation [2]. 
 
-Table 4. List of Grounding Equipment
 Equipment | Purpose
 -- | --
 Anti-static Wristband | A conductive wristband to ground skin.
@@ -99,6 +98,7 @@ Conductive Ground Mat | A mat placed on the floor to ground shoes.
 ESD Shoes | Conductive shoes connect the ground mat to the body.
 ESD Chair | A conductive chair dissipates charge on cloth.
 Grounded Soldering Iron | Grounding ensures charge does not accumulate on soldering tips.
+Table 4. List of Grounding Equipment
 
 ### Air Conductivity
 The conductivity of air has a significant impact on charge accumulation, as it allows for passive charge dissipation. Increasing humidity is one of the main ways to increase conductivity. A relative humidity of 30% to 70% is recommended, with 40% to 60% being optimal [3]. If humidity is below 30%, a humidifier may help. 
