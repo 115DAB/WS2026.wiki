@@ -127,7 +127,8 @@ A significant component of ESD system protection depends on circuit design.
 In a printed circuit board design, selecting an appropriate TVS is critical. A TVS is an array of diodes that exhibits high impedances for typical voltages, but shunts transients that exceed a normal range. By doing so, destructive current is grounded before it can cause problems [4].  
 <p align="center">
 <img width="237" height="263" alt="Image" src="https://github.com/user-attachments/assets/12527128-2ff9-4dc6-89ea-92837fbee879" />
-ESD protection scheme with TVS [4].
+<br>
+<em> ESD protection scheme with TVS [4]. </em>
 </p>
 
 ### Vias
