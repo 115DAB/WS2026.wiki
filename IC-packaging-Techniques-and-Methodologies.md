@@ -82,9 +82,9 @@ While IC performance is mainly optimized via circuit design techniques, packagin
 
 # References
 
-1.Konstantin Lanzet. “Logic IC Texas Instruments SN5451,” Wikipedia Commons.
+1. Konstantin Lanzet. “Logic IC Texas Instruments SN5451,” Wikipedia Commons. (accessed Mar 15, 2026).
 
-2. Dummer, G.W.A. “Electronic Inventions and Discoveries 2nd ed,” Pergamon Press.
+2. Dummer, G.W.A. “Electronic Inventions and Discoveries 2nd ed,” Pergamon Press. (accessed Mar 15, 2026).
 
 3. Cadence PCB Education, “2.5D vs. 3D Packaging,” https://resources.pcb.cadence.com/blog/2023-2-5d-vs-3d-packaging (accessed March 5, 2026)
 
