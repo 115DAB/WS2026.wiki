@@ -146,10 +146,12 @@ Effective ESD protection is a complex and invaluable measure that must be taken 
 ## References
 [1] “WORKMANSHIP MANUAL FOR ELECTROSTATIC DISCHARGE CONTROL,” NASA, National Aeronautics and Space Administration Washington, DC 20546, Accessed: Feb. 15, 2026. [Online]. Available: https://standards.nasa.gov/standard/NASA/NASA-HDBK-873921
 
-[2] “A Complete Guide to ESD Protection,” uk.rs-online.com. https://uk.rs-online.com/web/content/discovery/ideas-and-advice/esd-protection-guide
+[2] "Images of ESD Damage," Desco.com.[ https://desco.blog/2013/07/09/images-of-esd-damage-2/](https://desco.blog/2013/07/09/images-of-esd-damage-2/)
 
-[3] “EOS/ESD Fundamentals Part 1 | EOS/ESD Association, Inc.,” www.esda.org. https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/
+[3] “A Complete Guide to ESD Protection,” uk.rs-online.com. https://uk.rs-online.com/web/content/discovery/ideas-and-advice/esd-protection-guide
 
-[‌4] “ESD Protection Layout Guide | Texas Instruments,” [www.ti.com](http://www.ti.com/). https://www.ti.com/lit/an/slva680a/slva680a.pdf?ts=1771177610834&ref_url=https%253A%252F%252Fwww.google.com%252F
+[4] “How Humidity Affects Static Electricity and What You Can Do about It | KEYENCE America,” Keyence.com, 2025. https://www.keyence.com/products/static/resources/static-control-resources/how-humidity-affects-static-electricity-and-what-you-can-do-about-it.jsp
 
-[5] "Images of ESD Damage," Desco.com. https://desco.blog/2013/07/09/images-of-esd-damage-2/
+[5] “EOS/ESD Fundamentals Part 1 | EOS/ESD Association, Inc.,” www.esda.org. https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/
+
+[‌6] “ESD Protection Layout Guide | Texas Instruments,” [www.ti.com](http://www.ti.com/). https://www.ti.com/lit/an/slva680a/slva680a.pdf?ts=1771177610834&ref_url=https%253A%252F%252Fwww.google.com%252F
