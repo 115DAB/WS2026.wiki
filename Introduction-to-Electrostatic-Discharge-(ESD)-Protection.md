@@ -136,9 +136,9 @@ Grounding schemes are another essential component for ESD protection. Having an 
 Effective ESD protection is a complex and invaluable measure that must be taken seriously in modern electronics. By understanding the primary sensitivity models, incorporating environmental control measures, and designing circuit-based safeguards, device integrity can be properly maintained.
 
 ## References
-[1] “WORKMANSHIP MANUAL FOR ELECTROSTATIC DISCHARGE CONTROL,” NASA, National Aeronautics and Space Administration Washington, DC 20546, Accessed: Feb. 15, 2026. [Online]. Available: https://standards.nasa.gov/standard/NASA/NASA-HDBK-873921
+[1] "Images of ESD Damage," Desco.com.[ https://desco.blog/2013/07/09/images-of-esd-damage-2/](https://desco.blog/2013/07/09/images-of-esd-damage-2/)
 
-[2] "Images of ESD Damage," Desco.com.[ https://desco.blog/2013/07/09/images-of-esd-damage-2/](https://desco.blog/2013/07/09/images-of-esd-damage-2/)
+[2] “WORKMANSHIP MANUAL FOR ELECTROSTATIC DISCHARGE CONTROL,” NASA, National Aeronautics and Space Administration Washington, DC 20546, Accessed: Feb. 15, 2026. [Online]. Available: https://standards.nasa.gov/standard/NASA/NASA-HDBK-873921
 
 [3] “A Complete Guide to ESD Protection,” uk.rs-online.com. https://uk.rs-online.com/web/content/discovery/ideas-and-advice/esd-protection-guide
 
