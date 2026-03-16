@@ -84,10 +84,10 @@ These events can be the most dangerous. This is because although the damage is m
 
 
 ## Environment Controls
-The risk of ESD damage can be minimized by creating an environment with minimal charge accumulation. This approach works best when the device is in a controlled lab environment, such as board fabrication or testing. Any insulator can accumulate charge, making most regular tools and equipment ESD unsafe [2]. To minimize risk, semi-conductive ESD equipment should be used in as many places as possible.
+ESD damage can cause unexpected failures, but damage can be reduced with semi-conductive ESD equipment that minimizes charge accumulation. This approach works best when the device is in a controlled lab environment. Any insulator can accumulate charge, making regular tools and equipment ESD risks. Therefore, ESD equipment should be used in as many places as possible.
 
 ### Grounding Equipment
-Most ESD equipment function by grounding the device and person. They present a path to ground through high resistance, allowing for passive charge dissipation [1]. Low resistance paths, such as metal wires, should not be used to avoid electrocution.
+Most ESD equipment function by grounding the device and person. They present a path to ground through high resistance, allowing for passive charge dissipation [2]. 
 
 Table 4. List of Grounding Equipment
 Equipment | Purpose
@@ -100,11 +100,11 @@ ESD Shoes | Conductive shoes connect the ground mat to the body.
 ESD Chair | A conductive chair dissipates charge on cloth.
 Grounded Soldering Iron | Grounding ensures charge does not accumulate on soldering tips.
 
-### Humidity
-Humidity level has a significant impact on the risk of ESD. High humidity increases the conductivity of air, allowing for passive charge dissipation. A relative humidity of 30% to 70% is recommended [1]. If humidity is below 30%, a humidifier may help.
+### Air Conductivity
+The conductivity of air has a significant impact on charge accumulation, as it allows for passive charge dissipation. Increasing humidity is one of the main ways to increase conductivity. A relative humidity of 30% to 70% is recommended, with 40% to 60% being optimal [3]. If humidity is below 30%, a humidifier may help. 
 
-### Air Ionizer
-Air ionizers blow positive and negative ions into the air, making the air highly conductive [2]. This allows for significantly faster charge dissipation compared to air. Air ionizers must be well calibrated to ensure objects do not become charged. For highly sensitive devices, an ionizer should be used with caution as it can cause ESD damage [1].
+To further increase conductivity, an air ionizer can be used. Air ionizers blow positive and negative ions into the air, allowing for fast charge dissipation [1].. They must be well calibrated to ensure objects do not become charged. For extremely sensitive devices, an ionizer should be used with caution, as it can cause ESD damage.
+
 
 ### Monitoring Equipment
 To ensure ESD equipment is functioning properly, monitoring devices exist.
@@ -112,13 +112,6 @@ To ensure ESD equipment is functioning properly, monitoring devices exist.
 A continuous monitoring device alerts the user when a piece of equipment is not connected [2]. This is most commonly used for wristbands.
 
 An electrostatic field meter is a non-contact device used to measure static voltage [2]. This device is used to ensure no charges are present on objects.
-
-
-### Storage
-ESD sensitive devices should be stored in specialized containers made of conductive plastic. Typically, these containers come as boxes or bags.
-
-### Equipment and Severity
-A full set of ESD equipment can be expensive and inconvenient to use. Depending on various factors, including use case, device sensitivity, and risk tolerance, different equipment should be used. For low risk scenarios, an ESD wristband may suffice. In high risk situations, all equipment should be used [1].
 
 ## Circuit Based Controls
 A significant component of ESD system protection depends on circuit design. 
