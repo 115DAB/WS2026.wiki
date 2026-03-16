@@ -74,13 +74,14 @@ As shown, packages each have a unique dimension, pin count, and integration meth
 
 # Impacts on Circuit Performance
 
-Given the diversity of packages, understanding circuit performance impacts of packaging in thermal management and reliability is crucial. Thermal management is key to performance and longevity since heat is a source of stress and leading cause of noise. Packaging material and structure can hasten heat transfer through conduction and convection to ensure components function at safe temperatures [11]. Packaging determines IC reliability under mechanical and environmental stress by protecting internal connections, bonding, and seals, especially for applications in harsh environments with humidity, radiation, shock etc. [12]
+Given the diversity of packages, understanding circuit performance impacts of packaging in thermal management and reliability is crucial. Thermal management is key to performance and longevity since heat is a source of stress and leading cause of noise. Packaging material and structure can hasten heat transfer through conduction and convection to ensure components function at safe temperatures [11]. Packaging determines IC reliability under mechanical and environmental stress by protecting internal connections, bonding, and seals, especially for applications in harsh environments with humidity, radiation, shock etc. [12].
 
 # Conclusion
 
 While IC performance is mainly optimized via circuit design techniques, packaging is equally crucial. To inform package selection, this article introduced how packaging technology enables higher IC density and performance. Then, considerations for form factor, integration methods, manufacturing processes in relation to thermal properties and reliability were addressed.
 
 # References
+
 1.Konstantin Lanzet. “Logic IC Texas Instruments SN5451,” Wikipedia Commons.
 
 2. Dummer, G.W.A. “Electronic Inventions and Discoveries 2nd ed,” Pergamon Press.
