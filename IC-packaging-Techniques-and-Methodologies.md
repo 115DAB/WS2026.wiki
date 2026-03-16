@@ -18,7 +18,7 @@ The 1990s saw the development of flip-chip packaging, also called C4 (Controlled
 
 Modern-day techniques include 2.5D or 3D IC packaging, which stack multiple die in a vertical or horizontal fashion, known as system-in-package (SIP). This package type excels in space-constrained environments and offers advantages detailed in the diagram below[3].
 
-<img width="1000" height="865" alt="image" src="https://github.com/user-attachments/assets/6ed0bea1-37ef-4e1b-afb6-dbd50137aa2f" />
+<img width="500" height="390" alt="image" src="https://github.com/user-attachments/assets/6ed0bea1-37ef-4e1b-afb6-dbd50137aa2f" />
 
 Fig 2. 2.5D vs. 3D Packaging [3]
 
