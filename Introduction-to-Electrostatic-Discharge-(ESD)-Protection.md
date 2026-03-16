@@ -9,12 +9,12 @@ ESD can be minimized from both the environmental and circuit-based perspective.
 Environmentally, it is important to prevent the buildup of charge in a workplace containing electronic parts. This is done with various methods, including providing a ground connection to both workers and surfaces, wearing clothing made from non-static materials, and using a Faraday cage to enclose circuit parts. Within the circuit, paths to direct excess voltage can be incorporated using diodes, varistors, as well as other circuit components. Such measures against ESD are required to protect circuit functionality, performance, and human safety.
 
 ## ESD Classification
-ESD Sensitivity tells us the maximum voltage a device can handle in the case of an ESD event. There are three main models, with classes as follows:
+ESD Sensitivity tells us the maximum voltage a device can handle in the case of an ESD event. There are three main models:
 
-### Human Body Model
-This model simulates a static discharge from a human body. Think of the shocks you feel from your finger after moving around on carpet. We model this by a 100 pF capacitor discharging through a 1500 ohm resistor to ground [1].
 
-Table 1. Voltage Levels for Human Body Model
+### I. Human Body Model
+This model simulates a discharge from a human body. Think of the shocks you feel from your finger after moving around on carpet. We model this by a 100 pF capacitor discharging through a 1500 ohm resistor to ground [1].
+
 Class | Voltage Range
 -- | --
 0 | <250V
@@ -24,22 +24,24 @@ Class | Voltage Range
 2 | 2000 - <4000V
 3A | 4000 - <8000V
 3B | >= 8000V
+Table 1. Voltage Levels for Human Body Model
 
-### Machine Model
+
+### II. Machine Model
 The machine model is modeled by a 200 pF capacitor discharging to ground directly, and models a low resistance case of the human body model [1].
 
-Table 2. Voltage Levels for Machine Model
 Class | Voltage Range
 -- | --
 M1 | <100V
 M2 | 100 - <200V
 M3 | 200- <400V
 M4 | >= 400V
+Table 2. Voltage Levels for Machine Model
 
-### Charged Device Model
-This model considers the case where a device is charged and subsequently discharged through a single pin or connecter directly to ground [1].
 
-Table 3. Voltage Levels for Charged Device Model
+### III. Charged Device Model
+This model considers the case where a device is discharged through a single pin or connecter directly to ground [1].
+
 Class | Voltage Range
 -- | --
 C1 | <125V
@@ -49,22 +51,27 @@ C4 | 500- <1000V
 C5 | 1000 - <1500V
 C6 | 1500 - <2000V
 C7 | >= 2000V
+Table 3. Voltage Levels for Charged Device Model
+
 
 ## ESD Damage
 ESD damage is classified into three main groups.
 
-### Catastrophic Damage
-The most explicitly damaging classification, catastrophic damage refers to any type of event which causes the affected device to be completely destroyed. This is usually caused by high energy ESD events, or lower energy discharge on a small integrated circuit [1]. 
+### I. Catastrophic Damage
+Catastrophic damage is damage that destroys the device outright. This is caused by high energy ESD events. 
 
-When a device is completely destroyed, completion of a project is completely halted, and measures need to be taken to prevent such occurences on the next production. This costs time and money to resolve.
+When a device is completely destroyed, completion of a project is completely halted, and measures need to be taken to prevent reoccurrences. This costs time and money to resolve.
 
-### Parametric Failure
-A parametric failure is one that allows the device to function, however with incorrect behavior. This is most likely caused by medium level events which fail to affect the entire device [1].
 
-These events can be detected easily and can be rectified to prevent future damage, as was the case for catastrophic damage. But still, money and time is lost due to these failures.
+### II. Parametric Failure
+A parametric failure is one that leaves the device semi-functional. This is most likely caused by medium level events which fail to affect the entire device.
 
-### Latent Failure
-Latent failures are failures which do not occur upon the initial ESD event [1], but rather after testing or even after being placed into use. These are usually caused by smaller discharges which are even harder to detect during testing.
+These events can be detected easily and can be prevented, as was the case for catastrophic damage. Money and time are still lost however.
+
+### III. Latent Failure
+Latent failures are failures which do not occur until after initial testing, such as in the field. These are usually caused by smaller discharges which are even harder to detect during testing.
+
+These events can be the most dangerous. This is because although the damage is minor, the devices affected can fail when outside the hands of the designers and producers. This can cause system failure, loss of property, or life. 
 
 
 ## Environment Controls
