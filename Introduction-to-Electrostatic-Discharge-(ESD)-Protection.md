@@ -1,12 +1,18 @@
 ## Overview
 Electrostatic discharge is the sudden discharge of static electricity built up on insulator materials. This occurs commonly in daily life; for example, touching a doorknob after rubbing your socks on a mat. However, for electronic devices, this is a dangerous phenomenon that can be harmful to the device as well as the safety of people nearby. 
 
+<p align="center">
+<img width="503" height="404" alt="Image" src="https://github.com/user-attachments/assets/9c0afde6-1d01-4f0a-b4b6-281fcad2ec93" />
+<br>
+<em> Figure 1. ESD from Finger to Electronics [5] <em>
+</p>
+
 Since there is charge-mobile conductor material in an electronic device, damage due to ESD is not limited to the exposed surface of the device. Additionally, not much charge is required to significantly affect a nanometer-wide piece of insulation between semiconductor materials. Because much ESD damage is permanent, it is important to take measures to protect electronic devices.
 
 ESD can happen to electronics through people, moving objects, and contact with a charged insulator. Even without any physical contact, moving people and objects can still cause ESD in a device due to changing electromagnetic fields and induction. Such a discharge can be a sudden, catastrophic event leading to immediate device failure, or a latent, slow process degrading device performance. While the former is more dangerous, the latter can be difficult to identify and be overlooked during testing.
 
 ESD can be minimized from both the environmental and circuit-based perspective.
-Environmentally, it is important to prevent the buildup of charge in a workplace containing electronic parts. This is done with various methods, including providing a ground connection to both workers and surfaces, wearing clothing made from non-static materials, and using a Faraday cage to enclose circuit parts. Within the circuit, paths to direct excess voltage can be incorporated using diodes, varistors, as well as other circuit components. Such measures against ESD are required to protect circuit functionality, performance, and human safety.
+Environmentally, it is important to prevent the buildup of charge in a workplace containing electronic parts. This is done with various methods, including providing a ground connection to both workers and surfaces, wearing clothing made from non-static materials, and using a Faraday cage to enclose circuit parts. Within the circuit, paths to direct excess voltage can be incorporated using diodes, varistors, as well as other circuit components. Such measures against ESD are required to protect circuit functionality, performance, and human safety. In this paper, we will discuss ESD sensitivity and damage classifications, as well as the environment and circuit-based controls to prevent ESD damage.
 
 ## ESD Classification
 ESD Sensitivity tells us the maximum voltage a device can handle in the case of an ESD event. There are three main models:
@@ -138,3 +144,5 @@ Grounding schemes are another essential component for ESD protection. Having an 
 [3] “EOS/ESD Fundamentals Part 1 | EOS/ESD Association, Inc.,” www.esda.org. https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/
 
 [‌4] “ESD Protection Layout Guide | Texas Instruments,” [www.ti.com](http://www.ti.com/). https://www.ti.com/lit/an/slva680a/slva680a.pdf?ts=1771177610834&ref_url=https%253A%252F%252Fwww.google.com%252F
+
+[5] "Images of ESD Damage," Desco.com. https://desco.blog/2013/07/09/images-of-esd-damage-2/
