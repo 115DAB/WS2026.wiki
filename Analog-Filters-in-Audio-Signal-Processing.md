@@ -105,7 +105,7 @@ However, passive LC filters are still used in applications such as power supply 
 
 ![alt](https://www.soundskulptor.com/76-large_default/eq250-stereo-parametric-equalizer-for-500-series.jpg)
 
-Figure 10: An EQ250 Stereo Parametric Equalizer, an analog EQ filter module [11]
+Figure 10: An EQ250 Stereo Parametric Equalizer, an analog EQ filter module [10]
 
 ## Conclusion and Future Extensions
 Analog filters play a crucial role in audio engineering, where engineers utilize different types of filters of varying orders, implemented as active or passive circuits, to help shape signals as desired. As discussed, passive LC filters and active RC filters each have their own advantages and disadvantages. Passive LC filters can handle larger signals and do not require external power, however, they can be large, expensive, and sensitive to impedance variations. Active RC filters can provide gain greater than one, are smaller and less expensive, help with removing unwanted noise, and can act as buffers between stages. However, they require external power and have a limited output voltage range. Audio engineers consider these advantages and disadvantages and select the proper filter for the required application.
