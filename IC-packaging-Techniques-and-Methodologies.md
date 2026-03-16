@@ -78,7 +78,7 @@ Given the diversity of packages, understanding circuit performance impacts of pa
 
 # Conclusion
 
-While IC performance is mainly optimized via circuit design techniques, packaging is equally crucial. To inform package selection, this article introduced how packaging technology enables higher IC density and performance. Then, considerations for form factor, integration methods, manufacturing processes in relation to thermal properties and reliability were addressed.
+While IC performance is mainly optimized via circuit design techniques, packaging is equally crucial. Packaging technology enables higher IC density and performance. To find the optimum packaging method, the form factor, integration methods, manufacturing processes, and reliability must be considered.
 
 # References
 
