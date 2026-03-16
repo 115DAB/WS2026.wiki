@@ -10,11 +10,13 @@ Originally, the 555 Timer required 9 pins; however in the summer of 1971, Camenz
 Despite popular thought, the name "555" doesn't come from the three 5 kΩ resistors used in the internal voltage divider. Camenzind later stated that the name came from the marketing manager, Art Fury [1]. The digits 555 stuck by chance, since Fury thought that 555 was a memorable number that would be memorable and sell well. 
 ## Internal Architecture
 
-Fig. 1 shows the internal structure [4]. talk about the circuit itself; what its made of
+Fig. 1 shows the internal structure [4].
 
 <p align="center">
 <img width="629" height="387" alt="image" src="https://github.com/user-attachments/assets/c6b64627-fcdb-480c-9479-d95ae30615f5" />  
 </p>
+
+talk about the circuit itself; what its made of
 
 <p align="center">
 Figure 1: Internal Architecture
