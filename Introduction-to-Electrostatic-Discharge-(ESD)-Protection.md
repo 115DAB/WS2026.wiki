@@ -4,7 +4,7 @@ Electrostatic discharge is the sudden discharge of static electricity built up o
 <p align="center">
 <img width="503" height="404" alt="Image" src="https://github.com/user-attachments/assets/9c0afde6-1d01-4f0a-b4b6-281fcad2ec93" />
 <br>
-<em> Figure 1. ESD from Finger to Electronics [5] <em>
+<em> Figure 1. ESD from finger to an electronic part. [5] <em>
 </p>
 
 Since there is charge-mobile conductor material in an electronic device, damage due to ESD is not limited to the exposed surface of the device. Additionally, not much charge is required to significantly affect a nanometer-wide piece of insulation between semiconductor materials. Because much ESD damage is permanent, it is important to take measures to protect electronic devices.
