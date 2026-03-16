@@ -1,74 +1,95 @@
 # Introduction
 
-Integrated circuit (IC) packaging refers to the process in which circuitry fabricated on a die is enclosed in supporting material to protect the device and allow for external electrical signals and power to connect with the chip. The casing is referred to as the “package” and the process, “packaging.” Other functions of packaging include dissipating heat produced on the chip and allowing for mechanical connection of the chip to larger systems. 
+Integrated circuit (IC) packaging is the process of enclosing circuitry fabricated on a die in a supportive casing known as a package. Packaging protects the device, dissipates heat, and provides connections to external signals, power, and systems.
+  
+Packaging techniques are tied to chip performance; poorly done, it can negate circuit design optimizations. Since nearly all electronic devices today rely on IC’s, understanding packaging fundamentals is key. This article provides ​​foundational knowledge required to understand IC packaging, including its historical development, common types, manufacturing processes, and circuit performance impacts.
 
-Packaging techniques are tied intrinsically with the chip’s performance; badly done, it can negate circuit design optimizations, including parasitics, signal integrity, and thermal management. Since nearly all electronic devices today rely on IC’s and therefore IC packaging methodologies, it is important to consider the cost and performance trade-offs involved. 
+# Historical Development
 
-# History
+Early IC’s were packaged in flat glass, ceramic, and metal flatpack packages, as shown below [1], to protect the die and provide external connections. By the 1970s, commercial packaging shifted in favor of the Dual Inline Package (DIP) whose rectangular shape enabled increased IC density. 
 
-Early IC’s were packaged in glass, ceramic and metal flat packages appropriately known as flatpacks, arising from the need of protective enclosures and external connections for these devices. They were primarily used by the military after they were developed in the 1960’s by Y. Tao. By the 1970’s, commercial packaging shifted in favor of the Dual Inline Package (DIP) which were popular due to their rectangular shape that allowed for increased density of IC’s.
+<img width="330" height="644" alt="image" src="https://github.com/user-attachments/assets/e60b8e5e-a795-4185-ad77-f6412b77d3da" />
 
-The increase in VLSI pin count, more than what the DIP could support, led to the development of the pin grid array (PGA) and leadless chip carrier (LCC), which could come with hundreds of pins compared to the common 2 rows of 7 pins a DIP may have. 
+Fig 1. An early SN5451 AND-OR-invert gate in a flatpack package [1]
 
-Further advances in clock frequencies and transistors led to the development and increase in popularity of surface-mounted chips in the 1980s, where the chips would be mounted directly onto the surface of a printed circuit board (PCB). These components would have much smaller leads or tabs that could be soldered onto the board, which allowed for greater circuit densities and smaller board size. Quad flat packages (QFP), ball grid arrays (BGA) and pin grid arrays (PGA) are examples of such. Although I/O density and electrical performance were improved (since shorter interconnects were used), thermal management became an increasingly large concern.
+Advances in clock frequencies and transistor count in the 1980s increased pin requirements, leading to the development of surface-mounted chips, which could be directly soldered onto a printed circuit board (PCB). This enabled more pins, greater circuit densities, and smaller board size. Quad flat packages (QFP), ball grid arrays (BGA), leadless chip carrier (LCC), and pin grid arrays (PGA) are examples of such. Due to increased density, thermal management became a larger concern [2].
 
-The 1990s saw the development of flip-chip packaging, also called C4 (Controlled Collapse Chip Connection), where connections across the surface of a die rather than around the periphery, would be placed. This saw improvements in interconnect length and thus, inductance, power delivery, I/O density, and thermal conduction.
+The 1990s saw the development of flip-chip packaging, also called C4 (Controlled Collapse Chip Connection), where connections are placed across the surface of a die rather than around the periphery. This shortened interconnect length, improving inductance, power delivery, I/O density, and thermal conduction.
 
-# Packaging Types
+Modern-day techniques include 2.5D or 3D IC packaging, which stack multiple die in a vertical or horizontal fashion, known as system-in-package (SIP). This package type excels in space-constrained environments and offers advantages detailed in the diagram below[3].
 
-<img width="828" height="393" alt="image" src="https://github.com/user-attachments/assets/b19d1c59-8457-46b6-9d24-b2b89f139f8f" />
+<img width="1000" height="865" alt="image" src="https://github.com/user-attachments/assets/6ed0bea1-37ef-4e1b-afb6-dbd50137aa2f" />
 
-DIP, SOP, QFP, and BGA packaging illustration  ([1])
+Fig 2. 2.5D vs. 3D Packaging [3]
 
-Dual Inline Package (DIP): In this through-hole packaging method, two parallel rows of pins extend perpendicularly from package housing. The pins are spaced 2.54 mm (0.1 inches) apart, allowing DIP ICs to be placed on breadboards and perfboards in addition to PCBs. IC sockets may also be used. Variants of DIP ICs packages typically display four, six, eight, 14, 18, 20, 28, or 40 pins and are of a long rectangular form-factor. [1]
+# Manufacturing materials and methods
 
-Small Outline Package (SOP): A surface mount packaging method, pins extend from either long side of the rectangular package housing. Spaced 1.27 mm apart or smaller, the pins extend from the side of the package in a gull-wing shape. There are many variations in the SOP family, including Small Outline Integrated Circuit (SOIC), Shrink Small Outline Package (SSOP), Thin Shrink Small Outline Package (TSSOP), and more. This packaging method is widely used in memory chips and amplifiers. [1]
+Efficacy of packaging begins with manufacturing. Packaging must protect both the IC and its interconnects from physical and electrical damage. Organic substrates like Bismaleimide-Triazine Resin serve as an inexpensive electrical insulator, while ceramic substrates like Aluminum Nitride have both strong structural integrity and excellent thermal conductivity [4]. These provide a rigid base for the circuit to sit on.
 
-Quad Flat Package (QFP): Similar in design to SOP, this surface mount packaging method features gull-wing leads. Unlike SOP, the pins extend from all four sides of the package, allowing for greater pin density (QFP packages may have anywhere from 30 to 300 leads). Pin pitch is similar to the SOP family–1.27mm or smaller pitches are available. Due to its small size, high pin density, and resistance to mechanical stress, QFP packaged ICs are often used in mobile phones. [3]
+Next, underfill materials such as epoxy resins and silicones are used to fill the space between the circuit and substrate, providing adhesion and improving thermal and structural stability. 
 
-Ball Grid Array (BGA): In this surface mount packaging method, balls of solder are arranged in a grid pattern on the underside of the package. The solder balls are self-centering, allowing for less precise placement. The contact pitch is typically 1.27mm, but the use of a grid pattern allows for upwards of 200 individual leads. This packaging method is typically used with high-io IC designs, such as chips for mobile phones. [4]
+<img width="768" height="229" alt="image" src="https://github.com/user-attachments/assets/dc30b008-f098-4337-88ef-2dbfc40a1479" />
 
-<img width="640" height="385" alt="image" src="https://github.com/user-attachments/assets/08211d8c-67d3-4559-b219-96cf53be42b9" />
+Fig 3. Flip Chip Underfill Encapsulation Process [4] 
 
-Pin Grid Array (https://commons.wikimedia.org/wiki/File:XC68020_bottom_p1160085.jpg)
+Finally, encapsulation materials are used to fully enclose the circuit aside from the I/O ports. Epoxy Molding Compounds form the familiar black plastic most packaged ICs have. Liquid Crystal Polymer is used for high frequency applications that demand low dielectric loss and high thermal conductivity [4]. Dedicated metal heat spreaders can also be added on top of areas of high switching activity to avoid overheating. 
 
+Chips are linked to its packaging via interconnects, typically gold wire bonds or lead free solder, which have high electrical conductivity, low corrosion, extreme precision, take minimal space, and cover long distances, but fail under higher temperatures or humidity [5]. In contrast, flip-chip packaging mounts the die face-down onto a substrate and solder bumps are melted to connect, which afterwards as a unit is soldered onto a PCB. Wafer-level packaging molds the chip die directly to the PCB and removes the need for a substrate. Silicon interposers, bridges, and redistribution layers (RDL) can be even more compact by stacking chips [5]. 
 
-Pin Grid Array (PGA): This through-hole packaging technique is commonly used for microprocessors. The IC is placed within a ceramic package, with an array of pins arranged in a grid pattern on the bottom of the ceramic. The pins may be directly soldered to a PCB or inserted into a corresponding socket. Due to its association with microprocessors, PGA packaged ICs are often used in datacenters, AI, and communications industries. [2]
+<img width="564" height="125" alt="image" src="https://github.com/user-attachments/assets/456ac902-9e56-4d41-a1f7-b734ec7d64ed" />
 
-# Manufacturing Methods and Materials
+Fig 4. Wire Bonding vs Flip Chip Packaging [5]
 
-The packaging process uses materials that must protect both the integrated circuit and its interconnecting devices from physical and electrical damage. Organic substrates like Bismaleimide-Triazine Resin serve as an inexpensive electrical insulator, while ceramic substrates like Aluminum Nitride have both strong structural integrity and excellent thermal conductivity. These provide a rigid base for the circuit to sit on. 
+<img width="309" height="116" alt="image" src="https://github.com/user-attachments/assets/5b12438f-cbe3-4149-854f-64ee4a233403" />
 
-Next, underfill materials such as epoxy resins and silicones are used to fill in the empty space between the circuit and substrate. These materials are similarly chosen for their thermal and structural stability and adhesive properties. 
+Fig 5. Wafer Level Packaging [5]
 
-Finally, encapsulation materials are used to fully cover up the circuit and expose only the wanted I/O ports. Epoxy Molding Compound forms the familiar, black plastic of a packaged IC. Liquid Crystal Polymer is also used for high frequency applications that demand low dielectric loss and high thermal conductivity. In addition, a dedicated metal heat spreader can be placed on top to protect highly switching areas of the circuit from overheating. 
+<img width="276" height="120" alt="image" src="https://github.com/user-attachments/assets/31a8a4d6-fe2b-434b-89b9-5d485ea1da02" />
 
-For interconnects, gold wire bonding and lead free solder link the chip to other devices while having high electrical conductivity and low corrosion. Traditional methods of wire bonding take up very little physical space while covering large distances. This allows for extremely precise connections, but fails under higher temperatures or humidity. In contrast, flip chip mounts the entire chip face down onto a PCB and melts solder to connect every joint all at once. To avoid the difficulties of later mounting chips, wafer-level packaging molds the chip die directly to the PCB, thus removing the need for a substrate. Silicon interposers, bridges, and redistribution layers allow for even more compact packaging, allowing multiple chips to be directly stacked on top of each other. 
+Fig 6. Chip Stacking [5]
 
-# Impact on circuit performance
+# Types of Packaging
 
-While device performance can be optimized through circuit design techniques and topologies, utilizing the correct packaging also plays a crucial role in determining device outcomes. The main concerns with regards to the impact of packaging on performance include thermal management, electrical performance, reliability, and many more. 
+While manufacturing processes are often shared, each package type offers unique characteristics fit for different use cases. The five most common types are described below.
 
-Thermal management is one of the key contributors to circuit performance and longevity since heat is a strain on circuits and a leading cause of noise. Packaging material and mechanical structure can hasten heat transfer through conduction and convection to ensure components are functioning at safe temperatures at all times.
+Dual Inline Package (DIP): In this through-hole package, two parallel rows of pins extend perpendicularly from package housing. The pins are spaced 2.54 mm apart, allowing it to be placed on breadboards, perfboards, PCBs, and IC sockets. Variants typically display 4, 6, 8, 14, 18, 20, 28, or 40 pins and are of a long rectangular form as seen in Figure 7 [6].
 
-Reliability under mechanical and environmental stress further ensures IC performance by protecting internal connections, bonding, and seals, especially for applications in harsh environments with extreme climate, humidity, corrosiveness, radiation, and mechanical shocks. 
+<img width="694" height="330" alt="image" src="https://github.com/user-attachments/assets/d1aeed9d-47b0-4959-90f3-50f6c88654c5" />
 
-# Recent Developments
+Fig 7. DIP, SOP, QFP, and BGA packaging illustration [8]
 
-Modern-day advanced packaging techniques include stacking multiple die in a vertical or horizontal fashion and packaging them together, known as system-in-package (SIP), which is valuable in space-constrained environments, and 2.5D or 3D IC packaging. The former utilizes silicon interposers to allow for adjacent placement of dies, while the latter utilizes through-silicon vias (TSV) to place components at high density between dies.
+Small Outline Package (SOP): A surface mount package with pins extending from either long side of the housing as shown in Figure 7. Spaced 1.27 mm apart or smaller, pins extend from the sides in a gull-wing shape. There are many variations in the SOP family, including Small Outline Integrated Circuit (SOIC), Shrink Small Outline Package (SSOP), Thin Shrink Small Outline Package (TSSOP), and more. This is widely used in memory chips and amplifiers [6].
+
+Quad Flat Package (QFP): Similar to SOP, this surface mount package features gull-wing leads. Unlike SOP, the pins extend from all four sides of the package, allowing for greater pin density (30 to 300 leads). Pin pitch is similar to the SOP family. Due to its small size, high pin density, and resistance to mechanical stress, QFP packaged ICs are often used in mobile phones [7].
+
+Ball Grid Array (BGA): Surface mount package, where balls of solder are arranged in a grid pattern on the underside, as shown in Figure 7. The solder balls are self-centering, allowing for less precise placement. The contact pitch is typically 1.27mm, but the use of a grid pattern allows for upwards of 200 individual leads. This method is typically used with high-io IC designs, such as chips for mobile phones [8].
+
+Pin Grid Array (PGA): Through-hole package that places the IC within a ceramic package, with an array of pins arranged in a grid pattern on the bottom, as shown in Figure 8. The pins may be directly soldered to a PCB or inserted into a corresponding socket. PGA packaged ICs are commonly microprocessors, thus used for datacenters, artificial intelligence, and communications industries [9].
+
+<img width="644" height="372" alt="image" src="https://github.com/user-attachments/assets/3c964b59-3a95-4a5f-8f47-89a471bd45c9" />
+
+Fig 8. Pin Grid Array [10]
+
+As shown, packages each have a unique dimension, pin count, and integration methodology, which require careful selection.
+
+# Impacts on Circuit Performance
+
+Given the diversity of packages, understanding circuit performance impacts of packaging in thermal management and reliability is crucial. Thermal management is key to performance and longevity since heat is a source of stress and leading cause of noise. Packaging material and structure can hasten heat transfer through conduction and convection to ensure components function at safe temperatures [11]. Packaging determines IC reliability under mechanical and environmental stress by protecting internal connections, bonding, and seals, especially for applications in harsh environments with humidity, radiation, shock etc. [12]
 
 # Conclusion
 
-IC development not only involves circuit design and optimization, but also requires careful selection of packaging type, material, and manufacturing process. As packaging techniques continue to advance towards smaller form factors and higher functionality alongside the scaling of chips, designing ICs with packaging in mind becomes increasingly crucial. It is therefore important to learn about IC packaging, understand the trade-offs between various package types, and design with these considerations in mind. 
+While IC performance is mainly optimized via circuit design techniques, packaging is equally crucial. To inform package selection, this article introduced how packaging technology enables higher IC density and performance. Then, considerations for form factor, integration methods, manufacturing processes in relation to thermal properties and reliability were addressed.
 
 # References
-1. https://www.electronicsforu.com/resources/dip-smd-qfp-bga-ic-packages
-2. https://www.nextpcb.com/blog/top-9-most-common-ic-packaging-types 
-3. https://www.yic-electronics.com/blog/Everything-You-Need-to-Know-About-QFP-Quad-Flat-4.Package.html
-5. https://www.intel.com/content/dam/www/public/us/en/documents/packaging-databooks/packaging-chapter-14-databook.pdf
-6. https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps
-7. https://anysilicon.com/the-ultimate-guide-to-semiconductor-packaging/
-8. https://www.mckinsey.com/industries/semiconductors/our-insights/advanced-chip-packaging-how-manufacturers-can-play-to-win
-9. https://en.wikipedia.org/wiki/Integrated_circuit_packaging
-10. EEM216A Packaging, Dejan Markovic
-11. https://www.samaterials.com/blog/thermal-management-materials-for-electronic-packaging.html
+1.Konstantin Lanzet. “Logic IC Texas Instruments SN5451,” Wikipedia Commons.
+2. Dummer, G.W.A. “Electronic Inventions and Discoveries 2nd ed,” Pergamon Press.
+3. Cadence PCB Education, “2.5D vs. 3D Packaging,” https://resources.pcb.cadence.com/blog/2023-2-5d-vs-3d-packaging (accessed March 5, 2026)
+4. AnySilicon. “The Ultimate Guide to Semiconductor Packaging,” AnySilicon. https://anysilicon.com/the-ultimate-guide-to-semiconductor-packaging/ (accessed Feb 13, 2026) 
+5. Burkacky, Ondrej; Kim, Taeyoung; Yeom, Inji. “Advanced chip packaging: How manufacturers can play to win,”  McKinsey & Company. https://www.mckinsey.com/industries/semiconductors/our-insights/advanced-chip-packaging-how-manufacturers-can-play-to-win (accessed Feb 13, 2026)
+6. Electronicforu, “Understanding IC Packaging: Types and Applications”  https://www.electronicsforu.com/resources/dip-smd-qfp-bga-ic-packages (accessed March 15, 2026)  
+7. YIC International Co., Limited, “Everything You Need to Know About QFP (Quad Flat Package)” https://www.yic-electronics.com/blog/Everything-You-Need-to-Know-About-QFP-Quad-Flat-Package.html (accessed March 15, 2026)
+8. Intel. “Ball Grid Array (BGA) Packaging,” 2000 Packaging Databook, Ch. 14. https://www.intel.com/content/dam/www/public/us/en/documents/packaging-databooks/packaging-chapter-14-databook.pdf (accessed Feb 12, 2026)
+9. Zhang, Sylvia. “Top 9 Most Common IC Packaging Types in Modern Electronics,” NextPCB. https://www.nextpcb.com/blog/top-9-most-common-ic-packaging-types (accessed Feb 10, 2026).
+10. Monniaux, David. "XC68020 bottom p1160085," Wikipedia Commons. https://commons.wikimedia.org/wiki/File:XC68020_bottom_p1160085.jpg (accessed Mar 15, 2026). 
+11. Trento, Chin. Stanford Advanced Materials. “Thermal Management Materials for Electronic Packaging,” Stanford Advanced Materials. https://www.samaterials.com/blog/thermal-management-materials-for-electronic-packaging.html (accessed Feb 10, 2026).
+12. “Assembly and Packaging,” Semiconductor Industry Association. International Technology Roadmap for Semiconductors, 2009 Edition. https://www.semiconductors.org/wp-content/uploads/2018/09/Assembly-Packaging.pdf (accessed Feb 14, 2026).
