@@ -1,10 +1,10 @@
 ## Overview
-Electrostatic discharge is the sudden discharge of static electricity built up on insulator materials [1]. This occurs commonly in daily life; for example, touching a doorknob after rubbing your socks on a mat. However, for electronic devices, this is a dangerous phenomenon that can be harmful to the device as well as the safety of people nearby. 
+Electrostatic discharge is the sudden discharge of static electricity built up on insulator materials. This occurs commonly in daily life. For example, touching a doorknob after rubbing your socks on a mat. However, for electronic devices, this is a dangerous phenomenon that can be harmful to the device as well as the safety of people nearby. 
 
 <p align="center">
 <img width="503" height="404" alt="Image" src="https://github.com/user-attachments/assets/9c0afde6-1d01-4f0a-b4b6-281fcad2ec93" />
 <br>
-<em> Figure 1. ESD from finger to an electronic part. [2] <em>
+<em> Figure 1. ESD from finger to an electronic part. [1] <em>
 </p>
 
 Since there is charge-mobile conductor material in an electronic device, damage due to ESD is not limited to the exposed surface of the device. Additionally, not much charge is required to significantly affect a nanometer-wide piece of insulation between semiconductor materials. Because much ESD damage is permanent, it is important to take measures to protect electronic devices.
@@ -19,7 +19,7 @@ ESD Sensitivity tells us the maximum voltage a device can handle in the case of 
 
 
 ### I. Human Body Model
-This model simulates a discharge from a human body. Think of the shocks you feel from your finger after moving around on carpet. We model this by a 100 pF capacitor discharging through a 1500 ohm resistor to ground [1].
+This model simulates a discharge from a human body. Think of the shocks you feel from your finger after moving around on carpet. We model this by a 100 pF capacitor discharging through a 1500 ohm resistor to ground [2].
 
 Class | Voltage Range
 -- | --
@@ -35,7 +35,7 @@ Table 1. Voltage Levels for Human Body Model
 
 
 ### II. Machine Model
-The machine model is modeled by a 200 pF capacitor discharging to ground directly, and models a low resistance case of the human body model [1].
+The machine model is modeled by a 200 pF capacitor discharging to ground directly, and models a low resistance case of the human body model [2].
 
 Class | Voltage Range
 -- | --
@@ -48,7 +48,7 @@ Table 2. Voltage Levels for Machine Model
 
 
 ### III. Charged Device Model
-This model considers the case where a device is discharged through a single pin or connecter directly to ground [1].
+This model considers the case where a device is discharged through a single pin or connecter directly to ground [2].
 
 Class | Voltage Range
 -- | --
@@ -87,7 +87,7 @@ These events can be the most dangerous. This is because although the damage is m
 ESD damage can cause unexpected failures, but damage can be reduced with semi-conductive ESD equipment that minimizes charge accumulation. This approach works best when the device is in a controlled lab environment. Any insulator can accumulate charge, making regular tools and equipment ESD risks. Therefore, ESD equipment should be used in as many places as possible.
 
 ### Grounding Equipment
-Most ESD equipment function by grounding the device and person. They present a path to ground through high resistance, allowing for passive charge dissipation [2]. 
+Most ESD equipment function by grounding the device and person. They present a path to ground through high resistance, allowing for passive charge dissipation [3]. 
 
 Equipment | Purpose
 -- | --
@@ -101,27 +101,19 @@ Grounded Soldering Iron | Grounding ensures charge does not accumulate on solder
 Table 4. List of Grounding Equipment
 
 ### Air Conductivity
-The conductivity of air has a significant impact on charge accumulation, as it allows for passive charge dissipation. Increasing humidity is one of the main ways to increase conductivity. A relative humidity of 30% to 70% is recommended, with 40% to 60% being optimal [3]. If humidity is below 30%, a humidifier may help. 
+The conductivity of air has a significant impact on charge accumulation, as it allows for passive charge dissipation. Increasing humidity is one of the main ways to increase conductivity. A relative humidity of 30% to 70% is recommended, with 40% to 60% being optimal [4]. If humidity is below 30%, a humidifier may help. 
 
-To further increase conductivity, an air ionizer can be used. Air ionizers blow positive and negative ions into the air, allowing for fast charge dissipation [1].. They must be well calibrated to ensure objects do not become charged. For extremely sensitive devices, an ionizer should be used with caution, as it can cause ESD damage.
-
-
-### Monitoring Equipment
-To ensure ESD equipment is functioning properly, monitoring devices exist.
-
-A continuous monitoring device alerts the user when a piece of equipment is not connected [2]. This is most commonly used for wristbands.
-
-An electrostatic field meter is a non-contact device used to measure static voltage [2]. This device is used to ensure no charges are present on objects.
+To further increase conductivity, an air ionizer can be used. Air ionizers blow positive and negative ions into the air, allowing for fast charge dissipation [2]. They must be well calibrated to ensure objects do not become charged. For extremely sensitive devices, an ionizer should be used with caution, as it can cause ESD damage.
 
 ## Circuit Based Controls
 A significant component of ESD system protection depends on circuit design. 
 
 ### Transient Voltage Suppressor (TVS)
-In a printed circuit board design, selecting an appropriate TVS is critical. A TVS is an array of diodes that exhibits high impedances for typical voltages, but shunts transients that exceed a normal range. By doing so, destructive current is grounded before it can cause problems [4].  
+In a printed circuit board design, selecting an appropriate TVS is critical. A TVS is an array of diodes that exhibits high impedances for typical voltages, but shunts transients that exceed a normal range. By doing so, destructive current is grounded before it can cause problems [5].  
 <p align="center">
 <img width="237" height="263" alt="Image" src="https://github.com/user-attachments/assets/12527128-2ff9-4dc6-89ea-92837fbee879" />
 <br>
-<em> ESD protection scheme with TVS [4]. <em>
+<em> ESD protection scheme with TVS [6]. <em>
 </p>
 
 ### Vias
@@ -129,7 +121,7 @@ Printed circuit boards in modern layouts rely on vias, layer to layer routing th
 <p align="center">
 <img width="895" height="221" alt="Image" src="https://github.com/user-attachments/assets/1922024b-ec19-40b8-87f3-19befb8b2960" />
 <br>
-<em> Via routing [4]. <em>
+<em> Via routing [6]. <em>
 </p>
 
 ### Grounding Schemes
@@ -137,7 +129,7 @@ Grounding schemes are another essential component for ESD protection. Having an 
 <p align="center">
 <img width="825" height="424" alt="Image" src="https://github.com/user-attachments/assets/854a2c27-76f2-4f21-b2c1-cf96d750b039" />
 <br>
-<em> Ground plane stitching scheme [4]. <em>
+<em> Ground plane stitching scheme [6]. <em>
 </p>
 
 ## Conclusion
