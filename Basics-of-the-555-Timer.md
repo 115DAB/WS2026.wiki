@@ -16,7 +16,7 @@ Fig. 1 shows the internal structure [4].
 <img width="629" height="387" alt="image" src="https://github.com/user-attachments/assets/c6b64627-fcdb-480c-9479-d95ae30615f5" />  
 </p>
 
-talk about the circuit itself; what its made of
+The 555 timer consist of 5 main elements. First, the voltage divider which provides references voltages to the second stage. Second, is the comparators. One which compares to 2/3Vcc and the other to 1/3Vcc. These comparators are connected to the third stage SR Latch. Finally, the SR latch is connected to both the output push-pull stage who's output mimics the SR latch, and the discharge transistor who's logic is opposite to the SR latch. Standalone the 555 timer won't do much but when connected with outside topology as described below it can be used to creates various output signals. 
 
 <p align="center">
 Figure 1: Internal Architecture
