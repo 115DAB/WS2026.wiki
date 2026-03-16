@@ -16,7 +16,7 @@ Advances in clock frequencies and transistor count in the 1980s increased pin re
 
 The 1990s saw the development of flip-chip packaging, also called C4 (Controlled Collapse Chip Connection), where connections are placed across the surface of a die rather than around the periphery. This shortened interconnect length, improving inductance, power delivery, I/O density, and thermal conduction.
 
-Modern-day techniques include 2.5D or 3D IC packaging, which stack multiple die in a vertical or horizontal fashion, known as system-in-package (SIP). This package type excels in space-constrained environments and offers advantages detailed in the diagram below[3].
+Modern-day techniques include 2.5D or 3D IC packaging, which stack multiple die in a vertical or horizontal fashion, known as system-in-package (SIP). This package type excels in space-constrained environments and offers advantages detailed in the diagram below [3].
 
 <img width="500" height="390" alt="image" src="https://github.com/user-attachments/assets/6ed0bea1-37ef-4e1b-afb6-dbd50137aa2f" />
 
