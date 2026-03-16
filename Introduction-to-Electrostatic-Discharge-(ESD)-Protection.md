@@ -24,6 +24,7 @@ Class | Voltage Range
 2 | 2000 - <4000V
 3A | 4000 - <8000V
 3B | >= 8000V
+
 Table 1. Voltage Levels for Human Body Model
 
 
@@ -36,6 +37,7 @@ M1 | <100V
 M2 | 100 - <200V
 M3 | 200- <400V
 M4 | >= 400V
+
 Table 2. Voltage Levels for Machine Model
 
 
@@ -51,6 +53,7 @@ C4 | 500- <1000V
 C5 | 1000 - <1500V
 C6 | 1500 - <2000V
 C7 | >= 2000V
+
 Table 3. Voltage Levels for Charged Device Model
 
 
