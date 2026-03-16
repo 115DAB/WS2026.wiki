@@ -123,18 +123,21 @@ A full set of ESD equipment can be expensive and inconvenient to use. Depending 
 ## Circuit Based Controls
 A significant component of ESD system protection depends on circuit design. 
 
-Transient Voltage Suppressor (TVS)
-In a printed circuit board design, selecting an appropriate TVS is critical. A TVS is an array of diodes that exhibits high impedances for typical voltages, but shunts transients that exceed a normal range. By doing so, destructive current is grounded before it can cause problems [4]. 
+### Transient Voltage Suppressor (TVS)
+In a printed circuit board design, selecting an appropriate TVS is critical. A TVS is an array of diodes that exhibits high impedances for typical voltages, but shunts transients that exceed a normal range. By doing so, destructive current is grounded before it can cause problems [4].  
+<p align="center">
+<img width="237" height="263" alt="Image" src="https://github.com/user-attachments/assets/12527128-2ff9-4dc6-89ea-92837fbee879" />
+ESD protection scheme with TVS [4].
+</p>
 
-Electromagnetic Interference (EMI)
-The rapidly changing current associated with transients on voltage lines experiencing ESD is another variable of concern in circuit based controls. Because this current comes with a fluctuating electromagnetic field, it can lead to EMI that can disturb other parts of a design. Thus, good practices for controlling ESD in a circuit design involve laying out unprotected circuits farther away from traces between the TVS and protected ICs. 
-
-Vias
+### Vias
 Printed circuit boards in modern layouts rely on vias, layer to layer routing that minimizes board area. This proves to be a critical variable in ESD protection. Generally, placing a via between the ESD source and TVS is detrimental, as it creates a bottleneck in discharging an ESD event, but cannot be entirely avoided due to modern design constraints. As such, routing techniques are employed to minimize ESD voltage at protected ICs.
 
-Grounding Schemes
+### Grounding Schemes
 Grounding schemes are another essential component for ESD protection. Having an independent TVS ground that is separate from other ground pins in a design generally provides a robust solution for ESD, but is difficult to achieve in high speed designs across multiple ground planes, which are needed to dissipate the ESD current without increasing ESD voltage. Thus, best practice design generally follows using a common ground for protected circuits. 
 
+## Conclusion
+Effective ESD protection is a complex and invaluable measure that must be taken seriously in modern electronics. By understanding the primary sensitivity models, incorporating environmental control measures, and designing circuit-based safeguards, device integrity can be properly maintained.
 
 ## References
 [1] “WORKMANSHIP MANUAL FOR ELECTROSTATIC DISCHARGE CONTROL,” NASA, National Aeronautics and Space Administration Washington, DC 20546, Accessed: Feb. 15, 2026. [Online]. Available: https://standards.nasa.gov/standard/NASA/NASA-HDBK-873921
