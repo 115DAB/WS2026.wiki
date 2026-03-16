@@ -133,9 +133,19 @@ In a printed circuit board design, selecting an appropriate TVS is critical. A T
 
 ### Vias
 Printed circuit boards in modern layouts rely on vias, layer to layer routing that minimizes board area. This proves to be a critical variable in ESD protection. Generally, placing a via between the ESD source and TVS is detrimental, as it creates a bottleneck in discharging an ESD event, but cannot be entirely avoided due to modern design constraints. As such, routing techniques are employed to minimize ESD voltage at protected ICs.
+<p align="center">
+<img width="895" height="221" alt="Image" src="https://github.com/user-attachments/assets/1922024b-ec19-40b8-87f3-19befb8b2960" />
+<br>
+<em> Via routing [4]. <em>
+</p>
 
 ### Grounding Schemes
 Grounding schemes are another essential component for ESD protection. Having an independent TVS ground that is separate from other ground pins in a design generally provides a robust solution for ESD, but is difficult to achieve in high speed designs across multiple ground planes, which are needed to dissipate the ESD current without increasing ESD voltage. Thus, best practice design generally follows using a common ground for protected circuits. 
+<p align="center">
+<img width="825" height="424" alt="Image" src="https://github.com/user-attachments/assets/854a2c27-76f2-4f21-b2c1-cf96d750b039" />
+<br>
+<em> Ground plane stitching scheme [4]. <em>
+</p>
 
 ## Conclusion
 Effective ESD protection is a complex and invaluable measure that must be taken seriously in modern electronics. By understanding the primary sensitivity models, incorporating environmental control measures, and designing circuit-based safeguards, device integrity can be properly maintained.
