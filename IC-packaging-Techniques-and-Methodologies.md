@@ -86,17 +86,17 @@ While IC performance is mainly optimized via circuit design techniques, packagin
 
 2. Dummer, G.W.A. “Electronic Inventions and Discoveries 2nd ed,” Pergamon Press. (accessed Mar 15, 2026).
 
-3. Cadence PCB Education, “2.5D vs. 3D Packaging,” https://resources.pcb.cadence.com/blog/2023-2-5d-vs-3d-packaging (accessed March 5, 2026)
+3. Cadence PCB Education, “2.5D vs. 3D Packaging,” https://resources.pcb.cadence.com/blog/2023-2-5d-vs-3d-packaging (accessed March 5, 2026).
 
-4. AnySilicon. “The Ultimate Guide to Semiconductor Packaging,” AnySilicon. https://anysilicon.com/the-ultimate-guide-to-semiconductor-packaging/ (accessed Feb 13, 2026) 
+4. AnySilicon. “The Ultimate Guide to Semiconductor Packaging,” AnySilicon. https://anysilicon.com/the-ultimate-guide-to-semiconductor-packaging/ (accessed Feb 13, 2026).
 
-5. Burkacky, Ondrej; Kim, Taeyoung; Yeom, Inji. “Advanced chip packaging: How manufacturers can play to win,”  McKinsey & Company. https://www.mckinsey.com/industries/semiconductors/our-insights/advanced-chip-packaging-how-manufacturers-can-play-to-win (accessed Feb 13, 2026)
+5. Burkacky, Ondrej; Kim, Taeyoung; Yeom, Inji. “Advanced chip packaging: How manufacturers can play to win,”  McKinsey & Company. https://www.mckinsey.com/industries/semiconductors/our-insights/advanced-chip-packaging-how-manufacturers-can-play-to-win (accessed Feb 13, 2026).
 
-6. Electronicforu, “Understanding IC Packaging: Types and Applications”  https://www.electronicsforu.com/resources/dip-smd-qfp-bga-ic-packages (accessed March 15, 2026)  
+6. Electronicforu, “Understanding IC Packaging: Types and Applications”  https://www.electronicsforu.com/resources/dip-smd-qfp-bga-ic-packages (accessed March 15, 2026).
 
-7. YIC International Co., Limited, “Everything You Need to Know About QFP (Quad Flat Package)” https://www.yic-electronics.com/blog/Everything-You-Need-to-Know-About-QFP-Quad-Flat-Package.html (accessed March 15, 2026)
+7. YIC International Co., Limited, “Everything You Need to Know About QFP (Quad Flat Package)” https://www.yic-electronics.com/blog/Everything-You-Need-to-Know-About-QFP-Quad-Flat-Package.html (accessed March 15, 2026).
 
-8. Intel. “Ball Grid Array (BGA) Packaging,” 2000 Packaging Databook, Ch. 14. https://www.intel.com/content/dam/www/public/us/en/documents/packaging-databooks/packaging-chapter-14-databook.pdf (accessed Feb 12, 2026)
+8. Intel. “Ball Grid Array (BGA) Packaging,” 2000 Packaging Databook, Ch. 14. https://www.intel.com/content/dam/www/public/us/en/documents/packaging-databooks/packaging-chapter-14-databook.pdf (accessed Feb 12, 2026).
 
 9. Zhang, Sylvia. “Top 9 Most Common IC Packaging Types in Modern Electronics,” NextPCB. https://www.nextpcb.com/blog/top-9-most-common-ic-packaging-types (accessed Feb 10, 2026).
 
