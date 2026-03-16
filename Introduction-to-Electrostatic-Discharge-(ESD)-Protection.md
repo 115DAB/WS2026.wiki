@@ -128,7 +128,7 @@ In a printed circuit board design, selecting an appropriate TVS is critical. A T
 <p align="center">
 <img width="237" height="263" alt="Image" src="https://github.com/user-attachments/assets/12527128-2ff9-4dc6-89ea-92837fbee879" />
 <br>
-<em> ESD protection scheme with TVS [4]. </em>
+<em> ESD protection scheme with TVS [4]. <em>
 </p>
 
 ### Vias
