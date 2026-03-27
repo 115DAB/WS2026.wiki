@@ -8,13 +8,15 @@ This article examines several BJT based current mirror architectures and analyze
 # 1.2 Functions of Current Mirrors
 
 Fig. 1 shows a basic current mirror with two almost identical transistors sharing the same base and emitter notes, the only difference being that one transistor’s collector is connected to the base. The diode connected transistor sets the base-emitter voltage VBE​ because both transistors share the same V<sub>BE</sub>, the second transistor mirrors the current established by the first [1][3]. 
+
 <div align="center">
 <img width="320" height="319" alt="image" src="https://github.com/user-attachments/assets/72a2efdf-4aec-42e1-a7b7-5206921596e7" />
 
 Fig. 1: Basic BJT Current Mirror
 </div>
 In the ideal case, the reference current must supply the output current and the base currents of both transistors, giving Eq. (1). Rearranging Eq. (1) yields  Eq. (2):
- 
+
+
 <p align="center">
 $I_{REF} = I_O + (2I_O / &#946)$ (1)
 </p>
@@ -73,11 +75,13 @@ $\frac{dV_{BE}}{dT} \simeq -1.8 mV/C^{o}$ (7)
 
 From (6), the PTAT current sensitivity must be tuned to match the CTAT by adjusting the value of n to yield a current reference that is approximately temperature independent to the first order. Due to the use of op amps, there is sensitivity to offset voltage and open loop gain as well. Improving our open loop gain can reduce our V<sub>BE</sub>. However, operating in higher frequencies will result in an attenuated open loop gain. 
 
-### Performance Limitations
-Depending on the method implementation, i.e mosfet or BJT, there are different types of limitations. However, in this section, we will mainly discuss the general limitations that come with the BJT build. A major consideration is headroom. As seen in the figure, we must have enough supply voltage to keep at least three transistors in the forward-active region. 
+### 2.1.3 Performance Limitations
+Depending on the method implementation (MOSFET or BJT), different limitations arise. In this section, we focus on the general limitations with the BJT. One key constraint is headroom. Demonstrated in Fig. 2b, enough voltage must be supplied to keep at least three transistors in forward active. The applied supply voltage is given by:
+
 <p align="center">
-$V_{cc}>V_{CE,sat}+2|V_{BE}|≈2V$
+$V_{cc}>V_{CE,sat}+2|V_{BE}| \approx 2V$ \tag{8}
 </p>
+
 In real world scenarios, transistors are also not perfectly matched, so there are variations in our reference output. A cascode structure can be used to increase the output resistance of our transistors. This decreases non-idealities due to Early Effect, enhances supply rejection, and reduces the coupling of output voltage variations into the reference current.  To limit the effect of the op amp offset issue and our need to minimize |V<sub>BE</sub>|, we must increase the value of n [6]. This means that the issue of chip space is a matter of concern for engineers.
 
 ## 2. LM741 Op-Amp
