@@ -22,7 +22,8 @@ $I_{REF} = I_O + (2I_O / &#946)$ (1)
 $I_O = \frac{I_{REF}}{1+(2/&#946)}$ (2)
 </p>
 
-Thus, I<sub>O</sub> < I<sub>REF</sub> because part of the current supplies the base currents. Only when beta -> ∞ does I<sub>O</sub> = I<sub>REF</sub>. Including the early effect changes Eq. (1) to become:
+Thus, I<sub>O</sub> < I<sub>REF</sub> because part of the current supplies the base currents. Only when beta -> infinity does I<sub>O</sub> = I<sub>REF</sub>. Including the early effect changes Eq. (1) to become:
+
 <p align="center">
 $I_O = \frac{I_{REF}}{1+(2/&#946)}(1+\frac{V_{CB}}{V_A})$ (3)
 </p>
