@@ -44,11 +44,11 @@ A bandgap reference produces a stable DC reference voltage and a low-voltage ref
 <div align="center">
 <img width="814" height="532" alt="image" src="https://github.com/user-attachments/assets/3f377efd-707f-4d89-957f-87130a852983" />
 
-Figure 2: Fig. 2: PTAT circuit (a) and CTAT circuit (b)
+Fig. 2: PTAT circuit (a) and CTAT circuit (b)
 
 <img width="882" height="502" alt="image" src="https://github.com/user-attachments/assets/829c7186-7007-4d9c-8625-816e8aa02394" />
 
-Figure 3: Bandgap Current Reference
+Fig. 3: Bandgap Current Reference
 </div>
 
 ### 2.1.2 Sensitivity Analysis
@@ -94,7 +94,7 @@ internal current mirrors and reference architectures. It contains a differential
 <div align="center">
 <img width="887" height="596" alt="image" src="https://github.com/user-attachments/assets/836a5415-71c7-4a25-9f06-a5495cabe301" />
 
-Figure 4: LM741 Functional Block Diagram [5]
+Fig. 4: LM741 Functional Block Diagram [5]
 </div>
 
 At the input stage of the amplifier, a differential pair uses a tail current mirror, where transistors Q3 and Q4 act as active loads, while BJTs Q5, Q6, and Q7 all form a current mirror that supplies a constant bias current to the emitters. This improves the basic two-transistor BJT mirror by reducing base current effects.
