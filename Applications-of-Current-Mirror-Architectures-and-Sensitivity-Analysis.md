@@ -18,7 +18,8 @@ In the ideal case, the reference current must supply the output current and the 
 
 
 <p align="center">
-$I_{REF} = I_O + (2I_O / &#946)$ (1)
+$I_{REF} = I_O + (2I_O / &#946)$ 
+\tag{1}
 </p>
 
 <p align="center">
