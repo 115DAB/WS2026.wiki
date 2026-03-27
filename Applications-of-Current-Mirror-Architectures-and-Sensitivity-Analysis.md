@@ -18,8 +18,7 @@ In the ideal case, the reference current must supply the output current and the 
 
 
 <p align="center">
-$I_{REF} = I_O + (2I_O / &#946)$ 
-\tag{1}
+$I_{REF} = I_O + (2I_O / &#946)$ (1)
 </p>
 
 <p align="center">
@@ -38,7 +37,8 @@ This results in a finite output resistance, meaning the current isn’t perfectl
 
 ## 2.1 Bandgap Reference
 
-### 2.1.1 What is it?
+### 2.1.1 Definitions
+
 A bandgap reference produces a stable DC reference voltage and a low-voltage reference value that does not vary significantly with change in ambient temperature, input supply voltage, or process variations. However, variations in the parameters of individual integrated circuit devices (e.g., transistor gain, threshold voltage, and resistance ) with temperature may result in drift of both bias currents and amplifier gain. By scaling and summing a PTAT and CTAT voltage, the temperature dependencies cancel, producing a nearly temperature independent reference voltage close to the silicon bandgap (~1.2 V). The PTAT and CTAT circuit topologies are shown below in Fig. 2, and the bandgap implementation is shown in Fig. 3.
 
 <div align="center">
@@ -77,88 +77,114 @@ $\frac{dV_{BE}}{dT} \simeq -1.8 mV/C^{o}$ (7)
 From (6), the PTAT current sensitivity must be tuned to match the CTAT by adjusting the value of n to yield a current reference that is approximately temperature independent to the first order. Due to the use of op amps, there is sensitivity to offset voltage and open loop gain as well. Improving our open loop gain can reduce our V<sub>BE</sub>. However, operating in higher frequencies will result in an attenuated open loop gain. 
 
 ### 2.1.3 Performance Limitations
+
 Depending on the method implementation (MOSFET or BJT), different limitations arise. In this section, we focus on the general limitations with the BJT. One key constraint is headroom. Demonstrated in Fig. 2b, enough voltage must be supplied to keep at least three transistors in forward active. The applied supply voltage is given by:
 
 <p align="center">
-$V_{cc}>V_{CE,sat}+2|V_{BE}| \approx 2V$ \hfill (8)
+$V_{cc}>V_{CE,sat}+2|V_{BE}| \approx 2V$ (8)
 </p>
 
-In real world scenarios, transistors are also not perfectly matched, so there are variations in our reference output. A cascode structure can be used to increase the output resistance of our transistors. This decreases non-idealities due to Early Effect, enhances supply rejection, and reduces the coupling of output voltage variations into the reference current.  To limit the effect of the op amp offset issue and our need to minimize |V<sub>BE</sub>|, we must increase the value of n [6]. This means that the issue of chip space is a matter of concern for engineers.
+Here, V<sub>CE,sat</sub> represents the minimum collector emitter voltage required to prevent the transistor from entering saturation and to maintain forward active operation. In practice, transistors are not perfectly matched, introducing variations in our reference output. A cascode structure can increase the output resistance of our transistors, reducing Early effect non idealities, improving supply rejection, and limiting coupling of output voltage variations into the reference current.  To mitigate the op amp offset issue and our need to minimize V<sub>BE</sub>, we must increase the value of n, which increases the chip area [6].
 
-## 2. LM741 Op-Amp
+## 2.2 LM741 Op-Amp
 
-### What is it?
-Along with the topology of bandgap circuits, the LM741 is a general op-amp that is integrated with applications such as multivibrators, comparators, and DC amplifiers, primarily from internal current mirror and reference architectures. Internally, the LM741 consists of a differential input stage and current mirror bias networks as shown in Figure 3, which is heavily relied on for bias generation, active loads, and current scaling between stages.  
+The LM741 is a general op amp that is utilized in applications including multivibrators, comparators, and DC amplifiers. Its operation primarily revolves around 
+internal current mirrors and reference architectures. It contains a differential input state and current mirror bias networks that generate bias as shown in Fig. 4, acting as active loads and scaling current between stages [5]. 
+ 
 <div align="center">
 <img width="887" height="596" alt="image" src="https://github.com/user-attachments/assets/836a5415-71c7-4a25-9f06-a5495cabe301" />
 
-Figure 4: LM741 Functional Block Diagram
+Figure 4: LM741 Functional Block Diagram [5]
 </div>
-For example, at the input portion of the amplifier there exists a differential input stage with an added tail current mirror. At the tail, transistors Q3 and Q4 act like an active load just before the current mirror identified with BJT’s Q5, Q6, and Q7, providing constant current for the emitters of the differential pair BJT’s. This current source topology is an improved BJT mirror design where the third transistor Q7 mitigates their base currents for more precise mirroring, compared to the simple two BJT current source where base current leakages can be significant. 
 
-The LM741 IC has classic BJT current mirror architectures that are also subject to non-idealities such as device mismatch, temperature variations, and finite output resistance. For instance, internal architecture does not include a bandgap reference, making the current mirrors V<sub>BE</sub>-based rather than bandgap-stabilized. This permits the collector currents,
+At the input stage of the amplifier, a differential pair uses a tail current mirror, where transistors Q3 and Q4 act as active loads, while BJTs Q5, Q6, and Q7 all form a current mirror that supplies a constant bias current to the emitters. This improves the basic two-transistor BJT mirror by reducing base current effects.
+
+The LM741 has classic BJT current mirror architectures that are also subject to non-idealities such as temperature variations and finite output resistance. Its internal architecture doesn’t have a bandgap reference, so the current mirrors  are VBE based rather than bandgap stabilized, causing the BJT collector currents’ temperature to vary exponentially and drift the device’s operating points as expressed in Eq. (9): 
+
 <p align="center">
-$I_C=I_se^{V_{BE}/VT}$
+$I_C=I_se^{V_{BE}/VT}$ (9)
 </p>
-of the BJT’s to vary exponentially with temperature, drifting the device's operating points. While the devices’ architecture mitigates non-idealities through IC layout and bias design, the residual effects are nonetheless considerably visible, making it important to generally understand in IC’s.   
 
-### Goal
-Our interests in these concepts and topologies within applications reside towards sensitivities such as temperature effects, device matching, and finite output resistance. The LM741 is a device that illustrates how practical current mirror implementations exhibit such sensitivities and how analog design mitigates, but does not eliminate these effects. Understanding such circuit constraints is vital to progress the robustness and reliability of analog devices. 
+The device’s design in IC layout and bias design reduces non-idealities, however, the residual effects remain significant and are important to understand in ICs.  
 
-### Sensitivity Analysis 
-Sensitivity refers to the strength of a system’s output response to variations in internal and external parameters. An operational amplifier’s sensitivity specifies on how much the output voltage changes which is because of a small internal imperfections (e.g. input offset voltage, bias current).  
+### 2.2.2 Sensitivity Analysis 
 
-The LM741’s input offset voltage (V<sub>OS</sub>), is the most significant sensitivity and has a small differential voltage that must be applied between the inputs to force the output to zero. The most common offset voltage for the LM741 is around 1 mV. The output error due to offset voltage, in a closed-loop configuration can be expressed as: 
+Sensitivity is how strongly a system’s output responds to variations in internal and external parameters. In an operational amplifier, the sensitivity shows how much the output voltage changes from small internal fluctuations (e.g., input offset voltage, bias current). The LM741’s input offset voltage (V<sub>OS</sub>) has the most significant sensitivity, representing a small differential input voltage required to produce a zero output.  
+
+The LM741’s typical VOS is around 1mV. With A<sub>v</sub> being defined as the closed loop gain, the output error in a closed loop configuration can be expressed as: 
+
 <p align="center">
-$V_{out,error} = (A_v)(V_{OS})$
+$V_{out,error} = (A_v)(V_{OS})$ (10)
 </p>
-where A<sub>v</sub> is the closed-loop gain. This expression showcases the sensitivity’s output to offset voltage is equal to the gain of the amplifier. Since gain increases, the output is more sensitive to internal offset voltage. 
 
-The LM741l is also sensitive to input bias current and temperature variations. The input bias current being around 80 nA, flows through the input resistors and produces added voltage errors. If the input resistor is 100 kΩ:
-<p align="center">
-$V_{error}= (I_B)(R) = (80 nA)(100 kΩ) =  8mV$ 
-</p>
-This error is comparable to the offset voltage and shows how large input resistances are highly sensitive to bias current effects. On account of this, compensation techniques (e.g. adding a matching resistor on the non-inverting input) are often needed. 
+The output error is proportional to the amplifier gain, meaning that a higher gain amplifies the effect of the internal offset voltage.
 
-The LM741’s built-in bipolar junction transistors (BJTs) are affected by temperature which alters the transistor parameters in its bipolar differential input stage. The BJT’s base-emitter voltage decreases with temperature at approximately 
+The LM741l is also sensitive to input bias current and temperature variations. An input bias current of typically 80 nA goes through the input resistors, resulting in additional voltage errors. For example, with a 100 kΩ input resistor: 
+
 <p align="center">
-$\frac{dV_{BE}}{dT}≈ -2 mV/C°$
+$V_{error}= (I_B)(R) = (80 nA)(100 kΩ) =  8mV$ (11)
 </p>
-This change disarranges the balance of the input transistor pair and the offset voltage (VOS) drifts with temperature. The offset drift can be expressed as: 
+
+This error is comparable to the offset voltage, showing how large input resistances are highly sensitive to bias current effects, so compensation techniques (e.g., additional matching resistor on non-inverting input) are needed. 
+
+Given in (7), the LM741’s built-in bipolar junction transistors (BJTs) are affected by temperature. This alters the transistor parameters in its bipolar differential input stage, which disarranges the balance of the input transistor pair. In addition, the offset voltage (V<sub>OS</sub>) drifts 
+with temperature. The offset drift can be expressed as:
+
 <p align="center">
-$\frac{dV_{OS}}{dT}$ (μVC°)
+$\frac{dV_{OS}}{dT}$ (12)
 </p>
+
 If the temperature changes by ΔT, the change in offset voltage can be expressed as: 
-<p align="center">
-$ΔV_{OS} = (\frac{dV_{OS}}{dT})ΔT$
-</p>
-The offset voltage being amplified by the closed-loop gain A<sub>y</sub>, has the resulting output shift as:
-<p align="center">
-$ΔV_{out} = (A_y)(ΔV_{OS})$
-</p>
-Since the input bias current increases through temperature, produces extra voltage error across input resistors: 
-<p align="center">
-$V_{error} = I_BR$
-</p>
-For that reason, temperature differences can cause drift in both offset voltage and bias current, which leads to amplified output errors in high-gain configurations. 
 
-### Performance Limitations
-The LM741 operational amplifier’s internal compensation and bipolar transistor design are among the many causes of several fundamental performance limitations. The finite-bandwidth being one of its biggest limitations, is characterized by the gain-bandwidth product (GBW). The closed-loop bandwidth is expressed as: 
 <p align="center">
-$BW = \frac{GBW}{A_V}$
+$ΔV_{OS} = (\frac{dV_{OS}}{dT})ΔT$ (13)
 </p>
-where A<sub>V</sub> is the closed-loop gain. This equation showcases the gain-bandwidth product relationship between the gain and bandwidth, where increasing gain will reduce usable bandwidth. Another limitation is the slew rate, which refers to how fast the output voltage can change. The typical slew rate in an LM741 is approximately 0.5 V/µs. A sine wave’s maximum frequency  without a slew-rate distortion can be found through: 
-<p align="center">
-$SR = 2πf V_{peak}$
-</p>
-and can also be expressed as: 
-<p align="center">
-$f_{max}=\frac{SR}{2πf V_{peak}}$
-</p>
-If the required slope increases beyond the slew rate, the output waveform becomes distorted as a result of it. Having a limited input common-mode range, the LM741 is restricted from fully swinging its output to the supply rails. These limitations are what make the LM741 to be unsuitable for high-frequency, high-speed, low-voltage, or rail-to-rail applications. 
 
-# Conclusion
-The development of stable and reliable analog circuits and devices continues to be an ongoing effort due to the demand for stable operation under real-world conditions. Current mirrors are fundamental devices for bias generation and scaling current; however, their performance is limited by several non-idealities (e.g. mismatch in devices, temperature variation, finite output resistance). Exploring both bandgap reference circuits and the LM741 operational amplifier illustrates how sensitive these facts are to circuit stability/performance. Understanding these limitations and employing appropriate design techniques are both critical to the advancement of accurate and robust analog systems. 
+The offset voltage, being amplified by the closed-loop gain, has the resulting output shift as:
+
+<p align="center">
+$ΔV_{out} = (A_y)(ΔV_{OS})$ (14)
+</p>
+
+Since the input bias current increases with temperature, it produces extra voltage error across the input resistors: 
+
+<p align="center">
+$V_{error} = I_BR$ (15)
+</p>
+
+For that reason, temperature differences can cause drift in both offset voltage and bias current, which leads to amplified output errors in high-gain configurations.  
+
+### 2.2.3 Performance Limitations
+
+A major limitation for the LM741 is its internal compensation and bipolar transistor design, specifically its finite bandwidth that is characterized by the gain-bandwidth product (GBW). The closed loop bandwidth is expressed as:
+ 
+<p align="center">
+$BW = \frac{GBW}{A_V}$ (17)
+</p>
+
+This demonstrates the GBW product relationship between gain and bandwidth, where increasing gain reduces the usable bandwidth. Another limitation is the slew rate, the maximum rate of output changing, and is around 0.5 Vµs. A sine wave’s maximum frequency without a slew rate distortion can be found through: 
+
+<p align="center">
+$SR = 2πf V_{peak}$ (18)
+</p>
+
+This can be expressed as Eq. (18), where exceeding the slew rate can cause the output waveform to distort: 
+
+<p align="center">
+$f_{max}=\frac{SR}{2πf V_{peak}}$ (19)
+</p>
+
+# 3. Discussion
+
+The LM741’s limited input common-mode range restricts its output swing, making it unsuitable for high speed, high frequency, low voltage, or rail to rail applications. It is also more temperature sensitive than a bandgap reference, with an input offset drift of ~15 µV/°C, causing a 1.5 mV shift over 100 °C that can introduce errors in high-gain precision circuits [5].
+
+In contrast, bandgap reference circuits are designed to minimize temperature sensitivity by combining CTAT and PTAT voltages, resulting in a nearly constant output voltage across temperature variations. 
+
+Overall, the bandgap reference is ideal for precise bias and reference generation, but it is more complex, requires more silicon area, and needs higher voltage headroom compared with the simpler, though less stable, LM741.
+
+# 4. Conclusion
+
+The development of stable and reliable analog circuits and devices continues to be an ongoing effort due to the demand for stable operation under real-world conditions. The bandgap reference provides precise biasing and temperature stability, though it requires more complex design and higher voltage headroom. The LM741 is an ideal component for basic signal amplification and internal frequency compensation for standard configurations, but could be limited by temperature variations and finite bandwidth. Current mirrors are fundamental devices for bias generation and scaling current; however, their performance is limited by several non-idealities. Understanding these limitations and employing appropriate design techniques are both critical to the advancement of accurate and robust analog systems. 
 
 # References
 [1] A. Haft-Baradaran, “Basic and advanced current references,” University of Toronto, Tech. Rep., 2001. [Online]. Available: https://www.eecg.utoronto.ca/~kphang/papers/2001/haft_ref.pdf
