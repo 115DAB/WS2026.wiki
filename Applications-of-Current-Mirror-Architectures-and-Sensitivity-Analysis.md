@@ -30,40 +30,41 @@ $I_O = \frac{I_{REF}}{1+(2/&#946)}(1+\frac{V_{CB}}{V_A})$ (3)
 
 This results in a finite output resistance, meaning the current isn’t perfectly constant.  Current mirrors are widely used to provide stable bias currents, act as active loads, and control gain in analog circuits such as differential amplifiers and operational amplifiers [1][3]. Since stable biasing is important in many analog circuits, this project focuses on applications in a bandgap reference and the LM741 operational amplifier [1][3].
 
-# Applications
+# 2 Applications
 
-## 1. Bandgap Reference
+## 2.1 Bandgap Reference
 
-### What is it?
-A bandgap reference is a circuit that generates a stable DC reference voltage that is largely independent of temperature, supply voltage, and process variations. In integrated circuits, device parameters such as transistor gain, threshold voltage, and resistance change with temperature, which can cause bias currents and amplifier gains to drift. A bandgap reference considers this problem by combining two voltages with opposite temperature coefficients. The base-emitter voltage of a BJT (V<sub>BE</sub>)  decreases with temperature and therefore has a negative temperature coefficient (CTAT), while the thermal voltage V<sub>T</sub>=kT/q increases with temperature and has a positive temperature coefficient (PTAT). By properly scaling and summing a PTAT voltage with a CTAT voltage, the temperature dependencies cancel, producing a nearly temperature-independent reference voltage. This voltage is approximately equal to the extrapolated silicon bandgap voltage (~1.2 V).
+### 2.1.1 What is it?
+A bandgap reference produces a stable DC reference voltage and a low-voltage reference value that does not vary significantly with change in ambient temperature, input supply voltage, or process variations. However, variations in the parameters of individual integrated circuit devices (e.g., transistor gain, threshold voltage, and resistance ) with temperature may result in drift of both bias currents and amplifier gain. By scaling and summing a PTAT and CTAT voltage, the temperature dependencies cancel, producing a nearly temperature independent reference voltage close to the silicon bandgap (~1.2 V). The PTAT and CTAT circuit topologies are shown below in Fig. 2, and the bandgap implementation is shown in Fig. 3.
+
 <div align="center">
 <img width="814" height="532" alt="image" src="https://github.com/user-attachments/assets/3f377efd-707f-4d89-957f-87130a852983" />
 
-Figure 2: PTAT Circuit (Left) and CTAT Circuit (Right)
+Figure 2: Fig. 2: PTAT circuit (a) and CTAT circuit (b)
 
 <img width="882" height="502" alt="image" src="https://github.com/user-attachments/assets/829c7186-7007-4d9c-8625-816e8aa02394" />
 
 Figure 3: Bandgap Current Reference
 </div>
 
-### Goal
-In modern integrated circuit design, it is essential to develop reference circuits that are robust against process, voltage, and temperature (PVT) variations while operating in various conditions. For instance, during heavy computational load, device temperature increases due to power dissipation, while supply voltage may fluctuate or decrease because of battery discharge, load transients, or regulator limitations.
+### 2.1.2 Sensitivity Analysis
+Summing the CTAT and PTAT currents, we arrive at the following bandgap current:
+<p align="center">
+$I_O = \frac{V_{BE}}{R_{CTAT}} + \frac{(kT/q)ln(n)}{R_{PTAT}}$ (4)
+</p>
+Analyzing the sensitivity of our bandgap current by deriving with respect to temperature:
+<p align="center">
+$\frac{dI_O}{dT} = \frac{1}{R_{CTAT}}\frac{dV_{BE}}{dT}+\frac{ln(n)}{R_{PTAT}}(k/q)$ (5) 
+</p>
+<p align="center">
+$\frac{dI_O}{dT_O}=0 → \frac{1}{R_{CTAT}}\frac{dV_{BE}}{dT} = -\frac{ln(n)}{R_{PTAT}}(k/q)$ (6)
+</p>
+V<sub>BE</sub> exhibits an inverse relation to temperature given by:
+<p align="center">
+$\frac{dV_{BE}}{dT} \simeq -1.8 mV/C^{o}$ (7)
+</p>
 
-### Sensitivity Analysis
-By summing the CTAT and PTAT current, we will arrive at the following bandgap current.
-<p align="center">
-$I_O = \frac{V_{BE}}{R_{CTAT}} + \frac{(kT/q)ln(n)}{R_{PTAT}}$
-</p>
-We can analyze the sensitivity of our bandgap current by deriving with respect to temperature:
-<p align="center">
-$\frac{dI_O}{dT} = \frac{1}{R_{CTAT}}\frac{dV_{BE}}{dT}+\frac{ln(n)}{R_{PTAT}}(k/q)$
-</p>
-<p align="center">
-$\frac{dI_O}{dT_O}=0 → \frac{1}{R_{CTAT}}\frac{dV_{BE}}{dT}= -\frac{ln(n)}{R_{PTAT}}(k/q)$
-</p>
-Since V<sub>BE</sub> has the following inverse relation to temperature, ∂V<sub>BE</sub>/∂T = -1.8mV/°C, we can tune our PTAT current sensitivity to match the CTAT by adjusting the value of n to yield us a reference that is pretty much independent of temperature to the first order. 
-
-Due to the use of op-amps, there is a sensitivity to offset voltage and open loop gain. Improving our open loop gain can reduce our ΔV<sub>be</sub>. However, as we know, operating in higher frequencies will decrease our open loop gain. 
+From (6), the PTAT current sensitivity must be tuned to match the CTAT by adjusting the value of n to yield a current reference that is approximately temperature independent to the first order. Due to the use of op amps, there is sensitivity to offset voltage and open loop gain as well. Improving our open loop gain can reduce our V<sub>BE</sub>. However, operating in higher frequencies will result in an attenuated open loop gain. 
 
 ### Performance Limitations
 Depending on the method implementation, i.e mosfet or BJT, there are different types of limitations. However, in this section, we will mainly discuss the general limitations that come with the BJT build. A major consideration is headroom. As seen in the figure, we must have enough supply voltage to keep at least three transistors in the forward-active region. 
