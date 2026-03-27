@@ -1,36 +1,34 @@
-# Introduction
+# 1.1 Introduction
 
-Bias generation is a fundamental requirement in analog circuits in order to have proper gain, bandwidth and linearity. One of the most widely used techniques for bias generation is current mirroring which allows a reference current established in one device to be accurately duplicated or scaled by another.
+Bias generation establishes a DC operating point for transistors so that circuits operate correctly for amplification. Bias generation is used in current mirrors,  which allows a reference current established in one device to be accurately duplicated or scaled by another. Although the basic two transistor current mirror is simple and compact, its accuracy is limited by practical non-idealities, including device mismatch, temperature variation, finite output resistance (early effect), and voltage headroom [1][3].
 
-Although the basic two transistor current mirror is simple and compact, its accuracy is limited by practical non-idealities including device mismatch, temperature variation, finite output resistance (early effect) and voltage headroom.
+This article examines several BJT based current mirror architectures and analyzes their sensitivity to device mismatch, temperature variation, and output voltage. The bandgap reference and the LM741 operational amplifier are presented as case studies to illustrate how current mirror behavior influences bias generation and overall circuit performance, highlighting the design tradeoffs between accuracy, stability, and implementation complexity.
 
-This article examines several BJT based current mirror architectures and evaluates their sensitivity to mismatch, temperature, and output voltage variation. The bandgap reference and the LM741 operational amplifier are used as case studies to illustrate how bias generation impacts overall circuit stability and gain performance. Understanding these limitations is essential for robust analog design.
 
-# Functions of Current Mirrors
+# 1.2 Functions of Current Mirrors
 
-For a basic current mirror, we ideally use two identical transistors. One of the transistors is diode-connected (its collector is tied to its base), and both transistors are connected base-to-base and emitter-to-emitter. The diode-connected transistor sets the base-emitter voltage V<sub>BE</sub>, and because both transistors share this same V<sub>BE</sub>, the second transistor mirrors the current established by the first. 
+Fig. 1 shows a basic current mirror with two almost identical transistors sharing the same base and emitter notes, the only difference being that one transistor’s collector is connected to the base. The diode connected transistor sets the base-emitter voltage VBE​ because both transistors share the same V<sub>BE</sub>, the second transistor mirrors the current established by the first [1][3]. 
 <div align="center">
 <img width="320" height="319" alt="image" src="https://github.com/user-attachments/assets/72a2efdf-4aec-42e1-a7b7-5206921596e7" />
 
-Figure 1: Basic BJT Current Mirror
+Fig. 1: Basic BJT Current Mirror
 </div>
-In the ideal case, the reference current must supply the output current and the base currents of both transistors, giving:
+In the ideal case, the reference current must supply the output current and the base currents of both transistors, giving Eq. (1). Rearranging Eq. (1) yields  Eq. (2): 
 <p align="center">
-$I_{REF} = I_O + (2I_O / &#946)$
+$I_{REF} = I_O + (2I_O / &#946)$ (1)
 </p>
-Which gives us:
-<p align="center">
-$I_O = \frac{I_{REF}}{1+(2/&#946)}$
-</p>
-Demonstrating that I<sub>O</sub> < I<sub>REF</sub> since use the base current, and only when the  is infinitely the current equals. 
 
-Including the early effect, the current becomes:
 <p align="center">
-$I_O = \frac{I_{REF}}{1+(2/&#946)}(1+\frac{V_{CB}}{V_A})$
+$I_O = \frac{I_{REF}}{1+(2/&#946)}$ (2)
 </p>
-This gives the mirror a finite output resistance, meaning the current is not perfectly constant.
 
-Current mirrors are widely used to provide stable bias currents, act as active loads, and control gain in analog circuits such as differential amplifiers and operational amplifiers.
+Thus, I<sub>O</sub> < I<sub>REF</sub> because part of the current supplies the base currents. Only when &#946 -> ∞ does I<sub>O</sub> = I<sub>REF</sub>. Including the early effect changes Eq. (1) to become:
+<p align="center">
+
+$I_O = \frac{I_{REF}}{1+(2/&#946)}(1+\frac{V_{CB}}{V_A})$ (3)
+</p>
+
+This results in a finite output resistance, meaning the current isn’t perfectly constant.  Current mirrors are widely used to provide stable bias currents, act as active loads, and control gain in analog circuits such as differential amplifiers and operational amplifiers [1][3]. Since stable biasing is important in many analog circuits, this project focuses on applications in a bandgap reference and the LM741 operational amplifier [1][3].
 
 # Applications
 
