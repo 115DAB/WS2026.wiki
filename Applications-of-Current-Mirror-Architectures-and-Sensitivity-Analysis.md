@@ -79,7 +79,7 @@ From (6), the PTAT current sensitivity must be tuned to match the CTAT by adjust
 Depending on the method implementation (MOSFET or BJT), different limitations arise. In this section, we focus on the general limitations with the BJT. One key constraint is headroom. Demonstrated in Fig. 2b, enough voltage must be supplied to keep at least three transistors in forward active. The applied supply voltage is given by:
 
 <p align="center">
-$V_{cc}>V_{CE,sat}+2|V_{BE}| \approx 2V$ \tag{8}
+$V_{cc}>V_{CE,sat}+2|V_{BE}| \approx 2V$ \hfill (8)
 </p>
 
 In real world scenarios, transistors are also not perfectly matched, so there are variations in our reference output. A cascode structure can be used to increase the output resistance of our transistors. This decreases non-idealities due to Early Effect, enhances supply rejection, and reduces the coupling of output voltage variations into the reference current.  To limit the effect of the op amp offset issue and our need to minimize |V<sub>BE</sub>|, we must increase the value of n [6]. This means that the issue of chip space is a matter of concern for engineers.
