@@ -13,7 +13,8 @@ Fig. 1 shows a basic current mirror with two almost identical transistors sharin
 
 Fig. 1: Basic BJT Current Mirror
 </div>
-In the ideal case, the reference current must supply the output current and the base currents of both transistors, giving Eq. (1). Rearranging Eq. (1) yields  Eq. (2): 
+In the ideal case, the reference current must supply the output current and the base currents of both transistors, giving Eq. (1). Rearranging Eq. (1) yields  Eq. (2):
+ 
 <p align="center">
 $I_{REF} = I_O + (2I_O / &#946)$ (1)
 </p>
@@ -49,17 +50,23 @@ Figure 3: Bandgap Current Reference
 
 ### 2.1.2 Sensitivity Analysis
 Summing the CTAT and PTAT currents, we arrive at the following bandgap current:
+
 <p align="center">
 $I_O = \frac{V_{BE}}{R_{CTAT}} + \frac{(kT/q)ln(n)}{R_{PTAT}}$ (4)
 </p>
+
 Analyzing the sensitivity of our bandgap current by deriving with respect to temperature:
+
 <p align="center">
 $\frac{dI_O}{dT} = \frac{1}{R_{CTAT}}\frac{dV_{BE}}{dT}+\frac{ln(n)}{R_{PTAT}}(k/q)$ (5) 
 </p>
+
 <p align="center">
 $\frac{dI_O}{dT_O}=0 → \frac{1}{R_{CTAT}}\frac{dV_{BE}}{dT} = -\frac{ln(n)}{R_{PTAT}}(k/q)$ (6)
 </p>
+
 V<sub>BE</sub> exhibits an inverse relation to temperature given by:
+
 <p align="center">
 $\frac{dV_{BE}}{dT} \simeq -1.8 mV/C^{o}$ (7)
 </p>
