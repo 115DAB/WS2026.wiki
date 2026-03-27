@@ -74,7 +74,7 @@ V<sub>BE</sub> exhibits an inverse relation to temperature given by:
 $\frac{dV_{BE}}{dT} \simeq -1.8 mV/C^{o}$ (7)
 </p>
 
-From (6), the PTAT current sensitivity must be tuned to match the CTAT by adjusting the value of n to yield a current reference that is approximately temperature independent to the first order. Due to the use of op amps, there is sensitivity to offset voltage and open loop gain as well. Improving our open loop gain can reduce our V<sub>BE</sub>. However, operating in higher frequencies will result in an attenuated open loop gain. 
+From Eq. (6), the PTAT current sensitivity must be tuned to match the CTAT by adjusting the value of n to yield a current reference that is approximately temperature independent to the first order. Due to the use of op amps, there is sensitivity to offset voltage and open loop gain as well. Improving our open loop gain can reduce our V<sub>BE</sub>. However, operating in higher frequencies will result in an attenuated open loop gain. 
 
 ### 2.1.3 Performance Limitations
 
