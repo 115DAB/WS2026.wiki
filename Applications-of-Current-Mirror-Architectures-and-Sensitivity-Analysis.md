@@ -198,6 +198,3 @@ The development of stable and reliable analog circuits and devices continues to 
 [5] Texas Instruments, “LM741 Operational Amplifier Datasheet,” SNOS285E, 2016. [Online]. Available: https://www.ti.com/lit/ds/symlink/lm741.pdf
 
 [6] B. Razavi, “The Design of a Low-Voltage Bandgap Reference,” *IEEE Solid-State Circuits Magazine*, vol. 13, no. 3, pp. 6–16, Summer 2021. [Online]. Available: https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_3_2021.pdf
-
-# Word Count
-Word Count: 1861
