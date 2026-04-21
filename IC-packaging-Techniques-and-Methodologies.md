@@ -81,20 +81,6 @@ Given the diversity of packages, understanding circuit performance impacts of pa
 While IC performance is mainly optimized via circuit design techniques, packaging is equally crucial. Packaging technology enables higher IC density and performance. To find the optimum packaging method, the form factor, integration methods, manufacturing processes, and reliability must be considered.
 
 
-
-# Extension: The Shift from Monolithic to Heterogeneous Design
-
-As discussed in the historical development of IC packaging, the industry has continuously evolved to accommodate greater circuit densities and higher clock frequencies. However, modern integrated circuit design is currently facing a fundamental physical and economic barrier known as the "monolithic wall." As semiconductor manufacturing processes shrink to 5nm, 3nm, and beyond, fabricating large, monolithic System-on-Chip (SoC) dies becomes increasingly expensive and highly prone to manufacturing defects [13]. 
-
-<img width="1024" height="545" alt="image_83e51c" src="https://github.com/user-attachments/assets/3d7d2e66-9caf-4920-b798-4f9ac7c4acee" />
-Fig 9. A comparison between a traditional monolithic die approach and a heterogeneous chiplet architecture, illustrating the impact on performance, yield, cost, and risk.
-
-
-
-The semiconductor industry has increasingly turned to system-in-package (SiP) methodologies and, more specifically, chiplet-based architectures. This paradigm shift expands upon traditional packaging by focusing heavily on advanced integration methods and heterogeneous design principles [14]. Instead of a single piece of silicon handling every function, distinct sub-systems are isolated, optimized, and packaged together.
-
-
-
 # References
 
 1. Konstantin Lanzet. “Logic IC Texas Instruments SN5451,” Wikipedia Commons. https://commons.wikimedia.org/wiki/File:KL_TI_SN5451_Logic_IC_(cropped).jpg (accessed Mar 15, 2026).
@@ -120,3 +106,15 @@ The semiconductor industry has increasingly turned to system-in-package (SiP) me
 11. Trento, Chin. Stanford Advanced Materials. “Thermal Management Materials for Electronic Packaging,” Stanford Advanced Materials. https://www.samaterials.com/blog/thermal-management-materials-for-electronic-packaging.html (accessed Feb 10, 2026).
 
 12. “Assembly and Packaging,” Semiconductor Industry Association. International Technology Roadmap for Semiconductors, 2009 Edition. https://www.semiconductors.org/wp-content/uploads/2018/09/Assembly-Packaging.pdf (accessed Feb 14, 2026).
+
+# Extension
+## The Shift from Monolithic to Heterogeneous Design
+
+As discussed in the historical development of IC packaging, the industry has continuously evolved to accommodate greater circuit densities and higher clock frequencies. However, modern integrated circuit design is currently facing a fundamental physical and economic barrier known as the "monolithic wall." As semiconductor manufacturing processes shrink to 5nm, 3nm, and beyond, fabricating large, monolithic System-on-Chip (SoC) dies becomes increasingly expensive and highly prone to manufacturing defects [13]. 
+
+<img width="1024" height="545" alt="image_83e51c" src="https://github.com/user-attachments/assets/3d7d2e66-9caf-4920-b798-4f9ac7c4acee" />
+Fig 9. A comparison between a traditional monolithic die approach and a heterogeneous chiplet architecture, illustrating the impact on performance, yield, cost, and risk.
+
+
+
+The semiconductor industry has increasingly turned to system-in-package (SiP) methodologies and, more specifically, chiplet-based architectures. This paradigm shift expands upon traditional packaging by focusing heavily on advanced integration methods and heterogeneous design principles [14]. Instead of a single piece of silicon handling every function, distinct sub-systems are isolated, optimized, and packaged together.
