@@ -173,3 +173,53 @@ $\quad$ The Butterworth filter is still a useful tool in signal processing becau
 [6] M. E. Van Valkenburg, Analog Dilter Design, New York, NY, USA: Holt, Rinehart and Winston, 1982.
 
 [7] W. H. Hayt, J. E. Kemmerly, and S. M. Durbin, Engineering Circuit Analysis, 9th ed. New York, NY, USA: McGraw-Hill, 2019.
+
+# Digital Implementations of Butterworth Filters 
+### A Group 3 Extension of Group 1's Article 'Butterworth Filters'
+
+While analog Butterworth Filters are traditionally implemented using RLC circuits, modern applications require digital filter implementations to handle both speed and computational complexity. First, the analog filter specifications such as cutoff frequencies and ripple requirements are converted into the digital discrete time domain. Then, the poles and zeros are quantized and implemented using a series of registers, multipliers, and adders. The number of bits used for each digital hardware stage can then be carefully optimized to tradeoff between filter area, power and accuracy.
+
+Butterworth Filters are a type of Infinite Impulse Response (IIR) filter. Because their impulse response continues indefinitely, a direct feedforward implementation cannot fully represent the filter response. Thus, feedback is required. By combining both present and past samples, IIR filters are able to achieve a steeper roll-off.
+
+## Conversion from Analog to Digital
+
+The first step in digitally implementing Butterworth Filters is to convert the analog poles and zeros of $H(s)$ into a digital $H(z)$ using one of two methods: Impulse Invariance or Bilinear Transformation. This converts the continuous time impulse response $h_c(t)$ into a discrete time $h[n]$ [1].
+
+The Impulse Invariance Method is straightforward. $h(t)$ is sampled with period $T$ to produce $$h[n] = T h_c(nT).$$
+
+This sampling process $[insert image]$ produces many copies of the original impulse response. Although Butterworth Filters are not strictly bandlimited, if T is chosen small enough, aliased copies are far enough way to not introduce significant distortion.
+
+In the Bilinear Transformation (BLT), the substitution $s = \frac{2}{T}\frac{z-1}{z+1}$ directly converts the analog filter response into digital [1]. The complex plane is mapped to itself, where poles and zeros in the LHP of the s-plane now fall within the unit circle $|z| = 1$ in the z-plane.  By evaluating with $s = j\Omega$ and $z = e^{j\omega}$,
+$$j\Omega = \frac{2}{T}\frac{1 - e^{-jw}}{1+e^{-jw}}$$
+which gives the mapping
+$$\omega = 2\tan^{-1}\left(\frac{\Omega T}{2}\right).$$
+
+$[insert image here]$
+This method warps the frequency axis so an initial prewarp of $\Omega = \frac{2}{T} \tan\left(\frac{\omega}{2}\right)$ must be applied to the Butterworth filter specs $\Omega_p$ and $\Omega_s$.
+
+## Digital Architecture
+
+After either of the two methods are applied to acquire $H(z)$, the most direct implementation is as a cascaded series of biquad sections $H(z) = H_1(z)H_2(z)H_3(z) ... H_k(z)$ where each section contains two poles and zeros $$H_i(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2}}{1+ a_1 z^{-1} + a_2 z^{-2}}$$
+
+[Insert Image here]
+Each delay element $z^{-1}$ is implemented as a register, the multiplication weights and summing junctions are combinational logic. The biquad implementation works especially well for Butterworth Filters because the poles form complex conjugate pairs which are easily represented by the real coefficients of a biquad section.
+
+## Quantization and Noise
+
+There are two quantization choices required before the digital implementation can be finalized. Because each coefficient of $H(z)$ must be represented in fixed point format, coefficient quantization error can occur that slightly shift around the poles and zeros, thus changing the filter response. For each biquad section with poles in the complex plane $p_1, p_2 = re^{\pm j\theta}$ corresponding to $1+a_1z^{-1} + a_2z^{-2},$ the relationship can be described as $a_1 = 2r\cos\theta$ and  $a_2 = -r^2$ [2]. 
+
+By differentiating with respect to $a_1$ and $a_2$, the pole location sensitivities can be modeled as $\Delta r = -\frac{\Delta a_2}{2r}$ and $\Delta \theta = -\frac{\Delta a_2}{2r\tan\theta} -\frac{\Delta a_1}{2r\sin\theta}$. This can potentially be problematic for poles near the real axis with $\theta$ close to zero, since the deviation $\Delta \theta$ grows very large [2]. Thus, simulation using MATLAB or related software is often required to verify filter performance after coefficient quantization. In particular with IIR filters that have recursive paths like in Butterworth Biquad sections, extra care must be taken to prevent instability.
+
+Finally, a decision is required after each multiplier and adder to choose the number of bits of fixed point representation that determines hardware width. This quantization step introduces Round-off noise which can degrade the signal to noise ratio of the filter output. Assuming a representation using $1+B$ bits with $B$ fractional bits, the rounding error at each adder can be modeled as a uniform distribution $q[n]$ over the range $\left[ -\frac{\Delta}{2}, \frac{\Delta}{2} \right]$ where $\Delta = \frac{1}{2^B}$ [3]. Thus, summing multiple quantized values together adds the noise variance together. A sum of $k$ quantized values has zero mean, but variance $\sigma_q^2 = k \frac{\Delta^2}{12}$. 
+
+Noise variance also cascades through the biquad chain together with the input signal. So, multiplying by a large coefficient also scales up noise. Techniques such as "p-norm" based analysis and $L_2$ scaling can be used to optizime the order and placement of each biquad section [3]. These methods dynamically scale the internal signals inside the filter to make full use of all the available bit width, while minimizing noise amplification. Varying the number of fractional bits $B$ at each stage can also be considered. 
+
+## Conclusion
+The design and digital implementation of Butterworth Filters is a complex and involved process with many tradeoffs between accuracy and hardware complexity. While rounding errors due to quantization can be matheamtically modeled, careful fixed point simulation through MATLAB is still required to verify filter performance. 
+
+## References
+[1]Mitra, S.K.(2011) "Digital Signal Processing - A Computer Aided Approach 4th Edition" McGraw Hill.
+
+[2]Weinstein, C.J. (Nov 21 1969) "Quantization Effects in Digital Filters". Massachusetts Institution of Technology Lincoln Laboratory. Technical Report 468. https://www.ll.mit.edu/sites/default/files/publication/doc/quantization-effects-digital-filters-weinstein-tr-468.pdf
+
+[3] Widrow B. and Kollar I. (2008) "Quantization Noise: Roundoff Error in Digital Computation, Signal Processing, Control, and Communications" Cambridge University Press. https://home.mit.bme.hu/~kollarzs/quantization/iir.pdf
