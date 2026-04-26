@@ -188,6 +188,8 @@ The first step in digitally implementing Butterworth Filters is to convert the a
 The Impulse Invariance Method is straightforward. $h(t)$ is sampled with period $T$ to produce $$h[n] = T h_c(nT).$$
 
 This sampling process $[insert image]$ produces many copies of the original impulse response. Although Butterworth Filters are not strictly bandlimited, if T is chosen small enough, aliased copies are far enough way to not introduce significant distortion.
+![alt text](image.png)
+Impulse Invariance Sampling Process
 
 In the Bilinear Transformation (BLT), the substitution $s = \frac{2}{T}\frac{z-1}{z+1}$ directly converts the analog filter response into digital [1]. The complex plane is mapped to itself, where poles and zeros in the LHP of the s-plane now fall within the unit circle $|z| = 1$ in the z-plane.  By evaluating with $s = j\Omega$ and $z = e^{j\omega}$,
 $$j\Omega = \frac{2}{T}\frac{1 - e^{-jw}}{1+e^{-jw}}$$
@@ -195,7 +197,7 @@ which gives the mapping
 $$\omega = 2\tan^{-1}\left(\frac{\Omega T}{2}\right).$$
 
 $[insert image here]$
-This method warps the frequency axis so an initial prewarp of $\Omega = \frac{2}{T} \tan\left(\frac{\omega}{2}\right)$ must be applied to the Butterworth filter specs $\Omega_p$ and $\Omega_s$.
+This method warps the frequency axis so an initial pre-warp of $\Omega = \frac{2}{T} \tan\left(\frac{\omega}{2}\right)$ must be applied to the Butterworth filter specs $\Omega_p$ and $\Omega_s$.
 
 ## Digital Architecture
 
@@ -212,10 +214,10 @@ By differentiating with respect to $a_1$ and $a_2$, the pole location sensitivit
 
 Finally, a decision is required after each multiplier and adder to choose the number of bits of fixed point representation that determines hardware width. This quantization step introduces Round-off noise which can degrade the signal to noise ratio of the filter output. Assuming a representation using $1+B$ bits with $B$ fractional bits, the rounding error at each adder can be modeled as a uniform distribution $q[n]$ over the range $\left[ -\frac{\Delta}{2}, \frac{\Delta}{2} \right]$ where $\Delta = \frac{1}{2^B}$ [3]. Thus, summing multiple quantized values together adds the noise variance together. A sum of $k$ quantized values has zero mean, but variance $\sigma_q^2 = k \frac{\Delta^2}{12}$. 
 
-Noise variance also cascades through the biquad chain together with the input signal. So, multiplying by a large coefficient also scales up noise. Techniques such as "p-norm" based analysis and $L_2$ scaling can be used to optizime the order and placement of each biquad section [3]. These methods dynamically scale the internal signals inside the filter to make full use of all the available bit width, while minimizing noise amplification. Varying the number of fractional bits $B$ at each stage can also be considered. 
+Noise variance also cascades through the biquad chain together with the input signal. So, multiplying by a large coefficient also scales up noise. Techniques such as "p-norm" based analysis and $L_2$ scaling can be used to optimize the order and placement of each biquad section [3]. These methods dynamically scale the internal signals inside the filter to make full use of all the available bit width, while minimizing noise amplification. Varying the number of fractional bits $B$ at each stage can also be considered. 
 
 ## Conclusion
-The design and digital implementation of Butterworth Filters is a complex and involved process with many tradeoffs between accuracy and hardware complexity. While rounding errors due to quantization can be matheamtically modeled, careful fixed point simulation through MATLAB is still required to verify filter performance. 
+The design and digital implementation of Butterworth Filters is a complex and involved process with many tradeoffs between accuracy and hardware complexity. While rounding errors due to quantization can be mathematically modeled, careful fixed point simulation through MATLAB is still required to verify filter performance. 
 
 ## References
 [1]Mitra, S.K.(2011) "Digital Signal Processing - A Computer Aided Approach 4th Edition" McGraw Hill.
