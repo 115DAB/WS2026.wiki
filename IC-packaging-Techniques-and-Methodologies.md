@@ -1,4 +1,5 @@
-# Introduction
+# Introduction 
+<img width="278" height="243" alt="Screenshot 2026-04-25 at 12 54 56 AM" src="https://github.com/user-attachments/assets/e2de26a1-28d6-4edf-a6ec-eb494882be0f" />
 
 Integrated circuit (IC) packaging is the process of enclosing circuitry fabricated on a die in a supportive casing known as a package. Packaging protects the device, dissipates heat, and provides connections to external signals, power, and systems.
   
