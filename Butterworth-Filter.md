@@ -188,7 +188,9 @@ The first step in digitally implementing Butterworth Filters is to convert the a
 The Impulse Invariance Method is straightforward. $h(t)$ is sampled with period $T$ to produce $$h[n] = T h_c(nT).$$
 
 This sampling process  produces many copies of the original impulse response. Although Butterworth Filters are not strictly bandlimited, if T is chosen small enough, aliased copies are far enough way to not introduce significant distortion.
+<p align="center">
 <img width="439" height="257" alt="image" src="https://github.com/user-attachments/assets/2d0d0bdd-52e2-409c-90bd-0328deef2651" />
+</p>
 Figure 1. Impulse Invariance Sampling Process
 
 In the Bilinear Transformation (BLT), the substitution $s = \frac{2}{T}\frac{z-1}{z+1}$ directly converts the analog filter response into digital [1]. The complex plane is mapped to itself, where poles and zeros in the LHP of the s-plane now fall within the unit circle $|z| = 1$ in the z-plane.  By evaluating with $s = j\Omega$ and $z = e^{j\omega}$,
