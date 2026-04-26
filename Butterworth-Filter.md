@@ -187,32 +187,42 @@ The first step in digitally implementing Butterworth Filters is to convert the a
 
 The Impulse Invariance Method is straightforward. $h(t)$ is sampled with period $T$ to produce $$h[n] = T h_c(nT).$$
 
-This sampling process $[insert image]$ produces many copies of the original impulse response. Although Butterworth Filters are not strictly bandlimited, if T is chosen small enough, aliased copies are far enough way to not introduce significant distortion.
-![alt text](image.png)
-Impulse Invariance Sampling Process
+This sampling process  produces many copies of the original impulse response. Although Butterworth Filters are not strictly bandlimited, if T is chosen small enough, aliased copies are far enough way to not introduce significant distortion.
+<img width="439" height="257" alt="image" src="https://github.com/user-attachments/assets/2d0d0bdd-52e2-409c-90bd-0328deef2651" />
+Figure 1. Impulse Invariance Sampling Process
 
 In the Bilinear Transformation (BLT), the substitution $s = \frac{2}{T}\frac{z-1}{z+1}$ directly converts the analog filter response into digital [1]. The complex plane is mapped to itself, where poles and zeros in the LHP of the s-plane now fall within the unit circle $|z| = 1$ in the z-plane.  By evaluating with $s = j\Omega$ and $z = e^{j\omega}$,
 $$j\Omega = \frac{2}{T}\frac{1 - e^{-jw}}{1+e^{-jw}}$$
 which gives the mapping
 $$\omega = 2\tan^{-1}\left(\frac{\Omega T}{2}\right).$$
 
-$[insert image here]$
+<img width="716" height="481" alt="image" src="https://github.com/user-attachments/assets/a3676e8f-6f1b-45cb-9a1b-8a8b99124555" />
+Figure 2. Frequency Axis Warping of the Bilinear Transformation
+
 This method warps the frequency axis so an initial pre-warp of $\Omega = \frac{2}{T} \tan\left(\frac{\omega}{2}\right)$ must be applied to the Butterworth filter specs $\Omega_p$ and $\Omega_s$.
 
 ## Digital Architecture
 
 After either of the two methods are applied to acquire $H(z)$, the most direct implementation is as a cascaded series of biquad sections $H(z) = H_1(z)H_2(z)H_3(z) ... H_k(z)$ where each section contains two poles and zeros $$H_i(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2}}{1+ a_1 z^{-1} + a_2 z^{-2}}$$
 
-[Insert Image here]
+<img width="447" height="238" alt="image" src="https://github.com/user-attachments/assets/affbd758-6a26-4a6f-abd1-975df9b6e714" />
+Figure 3. Canonical Biquad Filter Structure
+
 Each delay element $z^{-1}$ is implemented as a register, the multiplication weights and summing junctions are combinational logic. The biquad implementation works especially well for Butterworth Filters because the poles form complex conjugate pairs which are easily represented by the real coefficients of a biquad section.
 
 ## Quantization and Noise
 
 There are two quantization choices required before the digital implementation can be finalized. Because each coefficient of $H(z)$ must be represented in fixed point format, coefficient quantization error can occur that slightly shift around the poles and zeros, thus changing the filter response. For each biquad section with poles in the complex plane $p_1, p_2 = re^{\pm j\theta}$ corresponding to $1+a_1z^{-1} + a_2z^{-2},$ the relationship can be described as $a_1 = 2r\cos\theta$ and  $a_2 = -r^2$ [2]. 
 
+<img width="472" height="505" alt="image" src="https://github.com/user-attachments/assets/17af8ccc-aa73-4e1a-9cc6-d035e387fa56" />
+Figure 4. Quantized Coefficients can only represent a finite number of possible poles. The exact Butterworth poles cannot be perfectly captured. 
+
 By differentiating with respect to $a_1$ and $a_2$, the pole location sensitivities can be modeled as $\Delta r = -\frac{\Delta a_2}{2r}$ and $\Delta \theta = -\frac{\Delta a_2}{2r\tan\theta} -\frac{\Delta a_1}{2r\sin\theta}$. This can potentially be problematic for poles near the real axis with $\theta$ close to zero, since the deviation $\Delta \theta$ grows very large [2]. Thus, simulation using MATLAB or related software is often required to verify filter performance after coefficient quantization. In particular with IIR filters that have recursive paths like in Butterworth Biquad sections, extra care must be taken to prevent instability.
 
 Finally, a decision is required after each multiplier and adder to choose the number of bits of fixed point representation that determines hardware width. This quantization step introduces Round-off noise which can degrade the signal to noise ratio of the filter output. Assuming a representation using $1+B$ bits with $B$ fractional bits, the rounding error at each adder can be modeled as a uniform distribution $q[n]$ over the range $\left[ -\frac{\Delta}{2}, \frac{\Delta}{2} \right]$ where $\Delta = \frac{1}{2^B}$ [3]. Thus, summing multiple quantized values together adds the noise variance together. A sum of $k$ quantized values has zero mean, but variance $\sigma_q^2 = k \frac{\Delta^2}{12}$. 
+
+<img width="622" height="469" alt="image" src="https://github.com/user-attachments/assets/027df98d-ee92-4920-a331-d49bc00ac514" />
+Figure 5. Round off noise introduced at each summing junction of Biquad structure.
 
 Noise variance also cascades through the biquad chain together with the input signal. So, multiplying by a large coefficient also scales up noise. Techniques such as "p-norm" based analysis and $L_2$ scaling can be used to optimize the order and placement of each biquad section [3]. These methods dynamically scale the internal signals inside the filter to make full use of all the available bit width, while minimizing noise amplification. Varying the number of fractional bits $B$ at each stage can also be considered. 
 
