@@ -110,35 +110,65 @@ While IC performance is mainly optimized via circuit design techniques, packagin
 # Extension
 ## The Shift from Monolithic to Heterogeneous Design
 
-As discussed in the historical development of IC packaging, the industry has continuously evolved to accommodate greater circuit densities and higher clock frequencies. However, modern integrated circuit design is currently facing a fundamental physical and economic barrier known as the "monolithic wall." As semiconductor manufacturing processes shrink to 5nm, 3nm, and beyond, fabricating large, monolithic System-on-Chip (SoC) dies becomes increasingly expensive and highly prone to manufacturing defects [13]. 
+As discussed in the historical development of IC packaging, the industry has continuously evolved to accommodate greater circuit densities and higher clock frequencies. However, modern integrated circuit design is currently facing a fundamental physical and economic barrier known as the "monolithic wall." As semiconductor manufacturing processes shrink to 5nm, 3nm, and beyond, fabricating large, monolithic System-on-Chip (SoC) dies becomes increasingly expensive and highly prone to manufacturing defects [1]. 
 
-<img width="1024" height="545" alt="image_83e51c" src="https://github.com/user-attachments/assets/3d7d2e66-9caf-4920-b798-4f9ac7c4acee" />
-Fig 9. A comparison between a traditional monolithic die approach and a heterogeneous chiplet architecture, illustrating the impact on performance, yield, cost, and risk.
+<p align="center">
+  <img width="1024" height="545" alt="image_83e51c" src="https://github.com/user-attachments/assets/3d7d2e66-9caf-4920-b798-4f9ac7c4acee" />
+  <br>
+  <em> Figure 1: A comparison between a traditional monolithic die approach and a heterogeneous chiplet architecture, illustrating the impact on performance, yield, cost, and risk.
+</p>
 
-The semiconductor industry has increasingly turned to system-in-package (SiP) methodologies and, more specifically, chiplet-based architectures. This paradigm shift expands upon traditional packaging by focusing heavily on advanced integration methods and heterogeneous design principles [14]. Instead of a single piece of silicon handling every function, distinct sub-systems are isolated, optimized, and packaged together.
+The semiconductor industry has increasingly turned to system-in-package (SiP) methodologies and, more specifically, chiplet-based architectures. This paradigm shift expands upon traditional packaging by focusing heavily on advanced integration methods and heterogeneous design principles [2]. Instead of a single piece of silicon handling every function, distinct sub-systems are isolated, optimized, and packaged together.
 
 ## Understanding Chiplet Architecture and Yield
-A chiplet is a small, specialized die that contains a specific subset of functionality, such as a CPU core, a GPU block, memory, or input/output (I/O) controllers. These individual pieces are then integrated alongside other chiplets within a single package. Rather than attempting to manufacture one massive silicon die, designers “stitch” together multiple smaller dies using high-speed interfaces [15].
+A chiplet is a small, specialized die that contains a specific subset of functionality, such as a CPU core, a GPU block, memory, or input/output (I/O) controllers. These individual pieces are then integrated alongside other chiplets within a single package. Rather than attempting to manufacture one massive silicon die, designers “stitch” together multiple smaller dies using high-speed interfaces [3].
 
 This approach offers significant advantages in manufacturing yield. The yield of a semiconductor die (Y) can be roughly modeled using the Poisson defect distribution equation, which is modeled in Eq (1).
 $$
 Y = e^{-A \cdot D} \quad \text{(1)}
 $$
 
-A is the die area and D is the defect density of the manufacturing process [16]. By breaking a large monolithic die into smaller chiplets, the area A of each individual piece decreases. This exponentially increases the yield Y for the manufactured components, drastically reducing waste and cost.
+A is the die area and D is the defect density of the manufacturing process [4]. By breaking a large monolithic die into smaller chiplets, the area A of each individual piece decreases. This exponentially increases the yield Y for the manufactured components, drastically reducing waste and cost.
 
 <p align="center">
-  <img width="1325" height="603" alt="image" src="https://github.com/user-attachments/assets/3664d68b-044f-4a2a-a071-07b403bab0c2" />
+  <img width="1325" height="300" alt="image" src="https://github.com/user-attachments/assets/3664d68b-044f-4a2a-a071-07b403bab0c2" />
   <br>
-  <em> Figure 10: Hypothetical yield example demonstrating how dividing a large die area into smaller chiplets generates a higher overall wafer yield (95.2% versus 81%) for the exact same number of manufacturing defects. 
+  <em> Figure 2: Hypothetical yield example demonstrating how dividing a large die area into smaller chiplets generates a higher overall wafer yield (95.2% versus 81%) for the exact same number of manufacturing defects. 
 </p>
 
 Industry leaders have widely adopted this approach. For instance, advanced server processors now routinely combine separate I/O dies and multiple core complex dies on a single substrate. By doing so, manufacturers can achieve core counts that would be physically impossible or economically unviable on a single reticle-limit-sized monolithic die. Furthermore, chiplet architectures enable true heterogeneous integration. While traditional 2.5D packaging
-sometimes offered limited heterogeneous integration, modern chiplet designs fully embrace it by combining dies fabricated on entirely different process nodes. Highly scalable logic components can be manufactured on a cutting-edge node, while analog components like I/O interfaces canremain on mature, cost-effective nodes [17].
+sometimes offered limited heterogeneous integration, modern chiplet designs fully embrace it by combining dies fabricated on entirely different process nodes. Highly scalable logic components can be manufactured on a cutting-edge node, while analog components like I/O interfaces canremain on mature, cost-effective nodes [1].
 
 ## Advanced Interconnects: TSVs and Silicon Interposers 
 The success of chiplet architectures and 3D IC packaging heavily relies on the density and speed of the interconnects bridging the dies. Traditional wire bonding or peripheral solder bumps cannot provide the necessary bandwidth for seamless chip-to-chip communication. Instead, these packages utilize highly advanced structures such as silicon interposers, redistribution layers (RDL), and Through-Silicon Vias (TSVs) [5].
 
-<img width="677" height="310" alt="image_83e887" src="https://github.com/user-attachments/assets/54d736f0-0663-4c3c-8259-57a22fd97946" />
+<p align="center">
+  <img width="677" height="310" alt="image_83e887" src="https://github.com/user-attachments/assets/54d736f0-0663-4c3c-8259-57a22fd97946" />
+  <br>
+  <em> Figure 3: Cross-sectional diagram illustrating Through-Silicon Vias (TSVs) connecting stacked dies within a 3D IC package, detailing the copper fill, barrier layer, and dielectric layer.
+</p>
 
 A TSV is a vertical electrical connection that passes completely through a silicon wafer or die. In 3D IC packaging, TSVs allow multiple dies to be stacked directly on top of one another, drastically reducing interconnect lengths compared to 2D packaging. This vertical integration minimizes parasitic capacitance, leading to reduced power consumption and enhanced signal integrity. When dies are placed side-by-side in a 2.5D arrangement, a silicon interposer (a separate layer of silicon sitting between the chiplets and the organic substrate) acts as a high-density routing bridge, utilizing microbumps and RDLs to facilitate massive inter-chip bandwidth [3].
+
+## Thermal Management and Reliability in 3D Packages
+While 3D packacing offers unparalleled footprint reduction and performance, it introduces thermal management challenges. As previously noted in this article, thermal management is essential to performance and logevity because heat acts as a primary source of mechanical stress [6].
+
+In a 3D stacked configuration, the “bottom“ or inner dies are insulated by the surrounding silicon and underfill materials, making it exceedingly difficult for heat to escape to the corresponding metal heat spreaders. To address this, advanced packaging techniques employ specialized Thermal Interface Materials (TIMs) with exceptionally high thermal conductivity. Emerging solutions to mitigate these issues include the development of microfluidic cooling channels etched directly into the silicon interposer, and the application of liquid metal or carbon-nanotube-based TIMs to significantly reduce thermal resistance between stacked layers. Ensuring reliability under these extreme thermal loads is critical to preventing the failure of delicate microbumps and TSV structures, thereby protecting the internal connections from mechanical stress and warpage [6].
+
+##Conclusion
+As Moore’s Law slows, advanced IC packaging is no longer just a supportive casing; it is a primary driver of continued performance scaling. The transition to heterogeneous integration, chiplet architectures, and 3D stacking represents a reality where packaging technology is just as vital to system capabilities, power efficiency, and economic viability as the underlying transistor logic.
+
+## References
+1. J. H. Lau, Advanced Packaging, Singapore: Springer, 2022.
+
+2. Heterogeneous Integration Roadmap (HIR), “Heterogeneous Integration Roadmap: 2023 Edition,” IEEE Electronics Packaging Society (EPS), 2023.
+
+3. K. N. Tu, Heterogeneous Integration for AI and Compute, New York, NY, USA: Wiley, 2023.
+
+4. W. Maly, “Modeling of Lithography Related Yield Losses for Complex ICs,” IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 4, no. 3, pp. 166–177, Jul. 1985.
+
+5. P. Garrou, C. Bower, and P. Ramm, Handbook of 3D Integration: Technology and Appli-
+cations of 3D Integrated Circuits. Weinheim, Germany: Wiley-VCH, 2008.
+
+6. B. Dang et al., “Thermal Management of 3D ICs,” IEEE Transactions on Components,
+Packaging and Manufacturing Technology, vol. 1, no. 1, pp. 50–62, Jan. 2011.
