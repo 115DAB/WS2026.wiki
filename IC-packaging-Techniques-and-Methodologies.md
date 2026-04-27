@@ -125,7 +125,10 @@ A chiplet is a small, specialized die that contains a specific subset of functio
 
 This approach offers significant advantages in manufacturing yield. The yield of a semiconductor die (Y) can be roughly modeled using the Poisson defect distribution equation, which is modeled in Eq (1).
 
-$$Y = e^{-A \cdot D} \quad \quad \quad \quad \quad \text{(1)}$$
+<p align="center">
+$$Y = e^{-A \cdot D}$$
+</p>
+<p align="right">(1)</p>
 
 A is the die area and D is the defect density of the manufacturing process [4]. By breaking a large monolithic die into smaller chiplets, the area A of each individual piece decreases. This exponentially increases the yield Y for the manufactured components, drastically reducing waste and cost.
 
