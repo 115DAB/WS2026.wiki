@@ -110,14 +110,31 @@ While IC performance is mainly optimized via circuit design techniques, packagin
 # Extension
 ## The Shift from Monolithic to Heterogeneous Design
 
-As discussed in the historical development of IC packaging, the industry has continuously evolved to accommodate greater circuit densities and higher clock frequencies. However, modern integrated circuit design is currently facing a fundamental physical and economic barrier known as the "monolithic wall." As semiconductor manufacturing processes shrink to 5nm, 3nm, and beyond, fabricating large, monolithic System-on-Chip (SoC) dies becomes increasingly expensive and highly prone to manufacturing defects [1]. 
+As discussed in the historical development of IC packaging, the industry has continuously evolved to accommodate greater circuit densities and higher clock frequencies. However, modern integrated circuit design is currently facing a fundamental physical and economic barrier known as the "monolithic wall." As semiconductor manufacturing processes shrink to 5nm, 3nm, and beyond, fabricating large, monolithic System-on-Chip (SoC) dies becomes increasingly expensive and highly prone to manufacturing defects [13]. 
 
 <img width="1024" height="545" alt="image_83e51c" src="https://github.com/user-attachments/assets/3d7d2e66-9caf-4920-b798-4f9ac7c4acee" />
 Fig 9. A comparison between a traditional monolithic die approach and a heterogeneous chiplet architecture, illustrating the impact on performance, yield, cost, and risk.
 
+The semiconductor industry has increasingly turned to system-in-package (SiP) methodologies and, more specifically, chiplet-based architectures. This paradigm shift expands upon traditional packaging by focusing heavily on advanced integration methods and heterogeneous design principles [14]. Instead of a single piece of silicon handling every function, distinct sub-systems are isolated, optimized, and packaged together.
 
+## Understanding Chiplet Architecture and Yield
+A chiplet is a small, specialized die that contains a specific subset of functionality, such as a CPU core, a GPU block, memory, or input/output (I/O) controllers. These individual pieces are then integrated alongside other chiplets within a single package. Rather than attempting to manufacture one massive silicon die, designers “stitch” together multiple smaller dies using high-speed interfaces [15].
 
-The semiconductor industry has increasingly turned to system-in-package (SiP) methodologies and, more specifically, chiplet-based architectures. This paradigm shift expands upon traditional packaging by focusing heavily on advanced integration methods and heterogeneous design principles [2]. Instead of a single piece of silicon handling every function, distinct sub-systems are isolated, optimized, and packaged together.
+This approach offers significant advantages in manufacturing yield. The yield of a semiconductor die (Y) can be roughly modeled using the Poisson defect distribution equation, which is modeled in Eq (1).
+$$
+Y = e^{-A \cdot D} \quad \text{(1)}
+$$
+
+A is the die area and D is the defect density of the manufacturing process [16]. By breaking a large monolithic die into smaller chiplets, the area A of each individual piece decreases. This exponentially increases the yield Y for the manufactured components, drastically reducing waste and cost.
+
+<p align="center">
+  <img width="1325" height="603" alt="image" src="https://github.com/user-attachments/assets/3664d68b-044f-4a2a-a071-07b403bab0c2" />
+  <br>
+  <em> Figure 10: Hypothetical yield example demonstrating how dividing a large die area into smaller chiplets generates a higher overall wafer yield (95.2% versus 81%) for the exact same number of manufacturing defects. 
+</p>
+
+Industry leaders have widely adopted this approach. For instance, advanced server processors now routinely combine separate I/O dies and multiple core complex dies on a single substrate. By doing so, manufacturers can achieve core counts that would be physically impossible or economically unviable on a single reticle-limit-sized monolithic die. Furthermore, chiplet architectures enable true heterogeneous integration. While traditional 2.5D packaging
+sometimes offered limited heterogeneous integration, modern chiplet designs fully embrace it by combining dies fabricated on entirely different process nodes. Highly scalable logic components can be manufactured on a cutting-edge node, while analog components like I/O interfaces canremain on mature, cost-effective nodes [17].
 
 ## Advanced Interconnects: TSVs and Silicon Interposers 
 The success of chiplet architectures and 3D IC packaging heavily relies on the density and speed of the interconnects bridging the dies. Traditional wire bonding or peripheral solder bumps cannot provide the necessary bandwidth for seamless chip-to-chip communication. Instead, these packages utilize highly advanced structures such as silicon interposers, redistribution layers (RDL), and Through-Silicon Vias (TSVs) [5].
