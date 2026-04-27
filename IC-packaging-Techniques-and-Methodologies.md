@@ -124,9 +124,10 @@ The semiconductor industry has increasingly turned to system-in-package (SiP) me
 A chiplet is a small, specialized die that contains a specific subset of functionality, such as a CPU core, a GPU block, memory, or input/output (I/O) controllers. These individual pieces are then integrated alongside other chiplets within a single package. Rather than attempting to manufacture one massive silicon die, designers “stitch” together multiple smaller dies using high-speed interfaces [3].
 
 This approach offers significant advantages in manufacturing yield. The yield of a semiconductor die (Y) can be roughly modeled using the Poisson defect distribution equation, which is modeled in Eq (1).
-$$
+
+'''math
 Y = e^{-A \cdot D} \quad \text{(1)}
-$$
+'''
 
 A is the die area and D is the defect density of the manufacturing process [4]. By breaking a large monolithic die into smaller chiplets, the area A of each individual piece decreases. This exponentially increases the yield Y for the manufactured components, drastically reducing waste and cost.
 
