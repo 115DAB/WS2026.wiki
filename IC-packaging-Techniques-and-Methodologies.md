@@ -131,7 +131,7 @@ $$
 A is the die area and D is the defect density of the manufacturing process [4]. By breaking a large monolithic die into smaller chiplets, the area A of each individual piece decreases. This exponentially increases the yield Y for the manufactured components, drastically reducing waste and cost.
 
 <p align="center">
-  <img width="1325" height="300" alt="image" src="https://github.com/user-attachments/assets/3664d68b-044f-4a2a-a071-07b403bab0c2" />
+  <img width="1325" height="400" alt="image" src="https://github.com/user-attachments/assets/3664d68b-044f-4a2a-a071-07b403bab0c2" />
   <br>
   <em> Figure 2: Hypothetical yield example demonstrating how dividing a large die area into smaller chiplets generates a higher overall wafer yield (95.2% versus 81%) for the exact same number of manufacturing defects. 
 </p>
@@ -155,7 +155,7 @@ While 3D packacing offers unparalleled footprint reduction and performance, it i
 
 In a 3D stacked configuration, the “bottom“ or inner dies are insulated by the surrounding silicon and underfill materials, making it exceedingly difficult for heat to escape to the corresponding metal heat spreaders. To address this, advanced packaging techniques employ specialized Thermal Interface Materials (TIMs) with exceptionally high thermal conductivity. Emerging solutions to mitigate these issues include the development of microfluidic cooling channels etched directly into the silicon interposer, and the application of liquid metal or carbon-nanotube-based TIMs to significantly reduce thermal resistance between stacked layers. Ensuring reliability under these extreme thermal loads is critical to preventing the failure of delicate microbumps and TSV structures, thereby protecting the internal connections from mechanical stress and warpage [6].
 
-##Conclusion
+## Conclusion
 As Moore’s Law slows, advanced IC packaging is no longer just a supportive casing; it is a primary driver of continued performance scaling. The transition to heterogeneous integration, chiplet architectures, and 3D stacking represents a reality where packaging technology is just as vital to system capabilities, power efficiency, and economic viability as the underlying transistor logic.
 
 ## References
