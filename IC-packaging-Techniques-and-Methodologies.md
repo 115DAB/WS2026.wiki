@@ -107,7 +107,7 @@ While IC performance is mainly optimized via circuit design techniques, packagin
 
 12. “Assembly and Packaging,” Semiconductor Industry Association. International Technology Roadmap for Semiconductors, 2009 Edition. https://www.semiconductors.org/wp-content/uploads/2018/09/Assembly-Packaging.pdf (accessed Feb 14, 2026).
 
-# Extension
+# Extension Team 1
 ## The Shift from Monolithic to Heterogeneous Design
 
 As discussed in the historical development of IC packaging, the industry has continuously evolved to accommodate greater circuit densities and higher clock frequencies. However, modern integrated circuit design is currently facing a fundamental physical and economic barrier known as the "monolithic wall." As semiconductor manufacturing processes shrink to 5nm, 3nm, and beyond, fabricating large, monolithic System-on-Chip (SoC) dies becomes increasingly expensive and highly prone to manufacturing defects [1]. 
